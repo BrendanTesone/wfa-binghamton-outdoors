@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Travel Reimbursement Form Guide: Travel Lessons | Binghamton Outdoors Club</title>
+<meta name="description" content="Line-by-line guide for filling out and turning in the Binghamton University Club Sports Travel Expense and Reimbursement Report.">
+<meta name="theme-color" content="#005A43">
+<link rel="icon" href="assets/img/boc-logo.png" type="image/png">
+<link rel="stylesheet" href="assets/css/site.css">
+<style>
+  .guide-main { max-width: 960px; padding-top: 32px; padding-bottom: 16px; }
+  .guide-head { margin-bottom: 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .guide-head h1 { font-size: clamp(1.7rem, 1.25rem + 1.5vw, 2.3rem); margin: 0; }
+  .guide-head .btn { flex: none; }
+  .guide-head .sub { color: var(--text-muted); margin: 0; max-width: 66ch; }
+
+  .guide-section { margin-top: 40px; }
+  .guide-section > h2 {
+    font-size: clamp(1.3rem, 1.1rem + 0.6vw, 1.55rem);
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--border);
+    margin-bottom: 14px;
+  }
+  .section-intro { color: var(--text-muted); max-width: 72ch; margin-bottom: 16px; }
+
+  .form-preview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 18px;
+    margin: 18px 0 8px;
+  }
+  .form-figure {
+    margin: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px;
+    box-shadow: var(--shadow-sm);
+  }
+  .form-figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: #fff;
+  }
+  .form-figure figcaption {
+    margin-top: 10px;
+    font-size: 0.88em;
+    color: var(--text-muted);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .form-figure figcaption strong { color: var(--text); }
+
+  .pill {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 0.74em;
+    font-weight: 700;
+    line-height: 1.55;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    border: 1px solid transparent;
+  }
+  .pill-req { background: var(--success-bg); color: var(--success); border-color: var(--success-border); }
+  .pill-good { background: var(--info-bg); color: var(--info); border-color: var(--info-border); }
+  .pill-sit { background: var(--warning-bg); color: var(--warning); border-color: var(--warning-border); }
+  .pill-blank { background: var(--surface-3); color: var(--text-muted); border-color: var(--border-strong); }
+  .pill-office { background: var(--danger-bg); color: var(--danger); border-color: var(--danger-border); }
+  .pill-pres { background: var(--primary); color: var(--primary-contrast); border-color: var(--primary); }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    align-items: center;
+    padding: 12px 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin: 14px 0 18px;
+    font-size: 0.88em;
+    color: var(--text-muted);
+  }
+  .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+
+  .line-table { font-size: 0.92em; }
+  .line-table td:first-child { width: 32%; font-weight: 600; color: var(--text); }
+  .line-table td:nth-child(2) { width: 22%; }
+  .line-table td:nth-child(3) { width: 46%; }
+  .row-highlight td { background: #FFFDF0 !important; }
+  .field-hint { display: block; font-weight: 400; font-size: 0.86em; color: var(--text-muted); margin-top: 2px; }
+  .yellow-tag {
+    display: inline-block;
+    background: #FFF176;
+    color: #3D3300;
+    font-size: 0.72em;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 4px;
+    margin-top: 4px;
+  }
+
+  .checklist {
+    list-style: none;
+    margin: 12px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+  }
+  .checklist li {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    margin: 0;
+  }
+  .check-num {
+    flex: none;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: var(--primary-contrast);
+    font-weight: 700;
+    font-size: 0.85em;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+  }
+  .checklist p { margin: 2px 0 0; color: var(--text-muted); font-size: 0.94em; }
+
+  .example-table th, .example-table td { font-size: 0.9em; }
+  .example-table tr.is-example td { font-style: italic; color: var(--text-muted); }
+  .example-table tr.is-total td { font-weight: 700; background: var(--surface-2); border-top: 2px solid var(--border-strong); }
+
+  .sim-cta {
+    background: var(--surface);
+    border: 2px solid var(--primary);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .sim-cta h2 {
+    margin: 0 0 6px;
+    font-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.4rem);
+    color: var(--primary);
+  }
+  .sim-cta p {
+    margin: 0;
+    color: var(--text-muted);
+    max-width: 58ch;
+  }
+  .sim-cta .btn { flex: none; }
+
+  @media (max-width: 720px) {
+    .line-table td:first-child,
+    .line-table td:nth-child(2),
+    .line-table td:nth-child(3) { width: auto; }
+  }
+</style>
+<script src="assets/js/nav.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-nav">
+  <div class="wrap">
+    <a class="brand" href="./"><img class="brand-logo" src="assets/img/boc-logo.png" alt="Binghamton Outdoors Club logo"><span>Binghamton Outdoors Club</span><span class="brand-sub">Leader &amp; Field Training</span></a>
+    <nav class="nav-links" aria-label="Site">
+      <a href="./">Field Medicine</a>
+      <a href="leadership">Trail Leadership</a>
+      <a href="sim">Field Sims</a>
+      <a href="travel-reimbursement" aria-current="page">Trip Forms</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap guide-main" id="main">
+
+  <nav class="forms-switcher" aria-label="Trip Forms sections">
+    <a href="travel-reimbursement" aria-current="page">Gas Forms</a>
+    <a href="roster">Roster Lessons</a>
+  </nav>
+
+  <nav class="travel-steps" aria-label="Gas Forms steps">
+    <a href="travel-reimbursement" aria-current="page">1. Instruction</a>
+    <a href="travel-reimbursement-quiz">2. Quiz</a>
+    <a href="travel-reimbursement-sim">3. Practice</a>
+  </nav>
+
+  <div class="guide-head">
+    <h1>Club Sports Travel Reimbursement Form</h1>
+  </div>
+
+  <!-- Driver Form Checklist -->
+  <section class="guide-section" id="checklist">
+    <h2>Driver Form Checklist</h2>
+    <ol class="checklist">
+      <li>
+        <span class="check-num">1</span>
+        <div>
+          <strong>Before the trip: get each active driver&rsquo;s 3 fields</strong>
+          <p>When meeting before the trip, have each active driver fill out only <strong>&ldquo;Traveler Name&rdquo;</strong>, <strong>&ldquo;Traveler Address&rdquo;</strong>, and <strong>&ldquo;Traveler Signature&rdquo;</strong> on Page 1. Getting these 3 fields early saves you from tracking drivers down at later meetings.</p>
+        </div>
+      </li>
+      <li>
+        <span class="check-num">2</span>
+        <div>
+          <strong>After the trip: club/eBoard completes the form &amp; staples the Google Maps screenshot</strong>
+          <p>Fill out the rest of Page 1 (dates, times, mileage, rates, and totals) and the Page 2 mileage table. Print a Google Maps screenshot showing the total driving mileage from Binghamton University to the destination and back, and staple it to the form.</p>
+        </div>
+      </li>
+      <li>
+        <span class="check-num">3</span>
+        <div>
+          <strong>Turn it in to the Club Presidents on the Monday after the trip</strong>
+          <p>The club/eBoard turns the completed form in to the <strong>Club Presidents on the Monday after the trip</strong> so they have time to review and submit it to Club Sports by the next Friday checkout. Exceptions are made when needed, but next Friday checkout is the ideal.</p>
+        </div>
+      </li>
+      <li>
+        <span class="check-num">4</span>
+        <div>
+          <strong>Log it on the Budget Sheet</strong>
+          <p>It goes on the Budget Sheet once it is handed to the President.</p>
+        </div>
+      </li>
+      <li>
+        <span class="check-num">5</span>
+        <div>
+          <strong>President signs and submits to Club Sports</strong>
+          <p>The President checks the math, signs <em>&ldquo;Club President Name and Authorization Signature&rdquo;</em>, and submits the packet to Club Sports (East Gym, to the right), ideally by the next Friday checkout.</p>
+        </div>
+      </li>
+      <li>
+        <span class="check-num">6</span>
+        <div>
+          <strong>Pick up the check (or watch the mail)</strong>
+          <p>Checks are ready for pickup at the Club Sports office (in the East Gym, to the right). After a long while, they may choose to mail it to the address written on Page 1.</p>
+        </div>
+      </li>
+      <li>
+        <span class="check-num">7</span>
+        <div>
+          <strong>Deposit within 90 days</strong>
+          <p>Reimbursement checks are valid for <strong>90 days</strong>. An expired check cannot be reissued without approval from a Club Sports administrator.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- Visual Blank Form Reference -->
+  <section class="guide-section" id="blank-form">
+    <h2>Blank Form Reference</h2>
+    <p class="section-intro">The reimbursement packet is double-sided (or two printed pages): Page 1 covers the traveler, trip summary, expenses, and signatures. Page 2 is the mileage statement. You can also <a href="Club%20Sports%20Forms/Travel%20Reim%20Form.pdf" target="_blank" rel="noopener">open or download the blank PDF</a>.</p>
+
+    <div class="form-preview-grid">
+      <figure class="form-figure">
+        <img src="assets/img/forms/travel-reim-p1.png" alt="Blank Page 1 of the Club Sports Travel Expense and Reimbursement Report" loading="lazy">
+        <figcaption>
+          <span><strong>Page 1</strong>: Travel Expense Report</span>
+          <a href="#page-1">Jump to breakdown</a>
+        </figcaption>
+      </figure>
+      <figure class="form-figure">
+        <img src="assets/img/forms/travel-reim-p2.png" alt="Blank Page 2 of the Statement of Travel Mileage" loading="lazy">
+        <figcaption>
+          <span><strong>Page 2</strong>: Statement of Travel Mileage</span>
+          <a href="#page-2">Jump to breakdown</a>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Page 1 Line-by-Line Breakdown -->
+  <section class="guide-section" id="page-1">
+    <h2>Line-by-Line Breakdown: Page 1</h2>
+    <p class="section-intro">Use one form per driver. This form allows for multiple stops on a longer trip. <strong>Active drivers only fill out 3 fields before the trip</strong> (&ldquo;Traveler Name&rdquo;, &ldquo;Traveler Address&rdquo;, and &ldquo;Traveler Signature&rdquo;). The club/eBoard fills out everything else.</p>
+
+    <div class="legend" aria-label="Status badge legend">
+      <strong>Status pills:</strong>
+      <span class="legend-item"><span class="pill pill-sit">Required - Driver Fills</span></span>
+      <span class="legend-item"><span class="pill pill-pres">Required - President Fills</span></span>
+      <span class="legend-item"><span class="pill pill-req">Required - eBoard Fills</span></span>
+      <span class="legend-item"><span class="pill pill-office">Campus Rec Fills In</span></span>
+      <span class="legend-item"><span class="pill pill-good">Optional</span></span>
+    </div>
+
+    <div class="table-wrapper">
+      <table class="line-table">
+        <thead>
+          <tr>
+            <th>Form Line / Section</th>
+            <th>Status</th>
+            <th>What to Put</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Club</td>
+            <td><span class="pill pill-req">Required - eBoard Fills</span></td>
+            <td>Write <strong>Outdoors Club</strong>.</td>
+          </tr>
+          <tr>
+            <td>Foundation Account</td>
+            <td><span class="pill pill-office">Campus Rec Fills In</span></td>
+            <td>Leave blank unless given an account number.</td>
+          </tr>
+          <tr class="row-highlight">
+            <td>Traveler Name</td>
+            <td><span class="pill pill-sit">Required - Driver Fills</span></td>
+            <td>Full legal name (no nicknames), before the trip.</td>
+          </tr>
+          <tr class="row-highlight">
+            <td>Traveler Address<span class="field-hint">Lines 1 &amp; 2</span></td>
+            <td><span class="pill pill-sit">Required - Driver Fills</span></td>
+            <td>Full mailing address (line 1: street/apt; line 2: city, state, ZIP), before the trip.</td>
+          </tr>
+          <tr>
+            <td>Destination City and State</td>
+            <td><span class="pill pill-req">Required - eBoard Fills</span></td>
+            <td>e.g., <em>Ithaca, NY</em>. On a multi-stop trip, just put your <strong>most prominent stop</strong> or the <strong>last stop before Binghamton</strong> (doesn&rsquo;t really matter).</td>
+          </tr>
+          <tr>
+            <td>Purpose of Trip<span class="field-hint">Single Game / Tournament vs. Multiple Teams / Other</span></td>
+            <td><span class="pill pill-req">Required - eBoard Fills</span></td>
+            <td>Circle or mark <strong>&ldquo;Other&rdquo;</strong> and write the activity (e.g., <strong>Hiking</strong>, <strong>Camping</strong>, <strong>Kayaking</strong>, etc.).</td>
+          </tr>
+          <tr>
+            <td>Departure Date &amp; Return Date</td>
+            <td><span class="pill pill-req">Required - eBoard Fills</span></td>
+            <td>MM/DD/YY.</td>
+          </tr>
+          <tr>
+            <td>Departure Time &amp; Return Time<span class="field-hint">a.m. or p.m.</span></td>
+            <td><span class="pill pill-good">Optional</span></td>
+            <td>Circle <strong>a.m.</strong> or <strong>p.m.</strong> Rough estimate is fine.</td>
+          </tr>
+          <tr>
+            <td>Total Lodging (if applicable)<span class="field-hint"># of Days Lodging, # of Room(s), Total Amount Per Room</span></td>
+            <td><span class="pill pill-good">Optional</span></td>
+            <td>Leave blank for standard driving reimbursements. Fill in only if claiming approved hotel stays, and attach original itemized receipts.</td>
+          </tr>
+          <tr>
+            <td>Mode of Transportation (if applicable)<span class="field-hint">Personal Car / Van</span></td>
+            <td><span class="pill pill-req">Required - eBoard Fills</span></td>
+            <td>Circle <strong>&ldquo;Personal Car&rdquo;</strong> for personal-vehicle mileage trips. For <strong>rental car trips</strong>, do <strong>not</strong> circle <strong>&ldquo;Van&rdquo;</strong>. Write in <strong>&ldquo;Rental Car&rdquo;</strong> (or <strong>&ldquo;Other&rdquo;</strong>) next to it and circle it.</td>
+          </tr>
+          <tr>
+            <td>Total Mileage (GAS)- Receipted (if applicable)</td>
+            <td></td>
+            <td>Do not fill this in for per-mile gas reimbursement.</td>
+          </tr>
+          <tr>
+            <td>Total Mileage- Not Receipted (if applicable)</td>
+            <td><span class="pill pill-req">Required - eBoard Fills</span></td>
+            <td>Dollar total: <strong>Total round-trip miles &times; rate</strong> (e.g., 90 mi &times; $0.25 = <strong>$22.50</strong>).</td>
+          </tr>
+          <tr>
+            <td>Total # of miles (personal vehicle only)<span class="field-hint">___ @ $ ___ cents per mile</span></td>
+            <td><span class="pill pill-req">Required - eBoard Fills</span></td>
+            <td>Write total round-trip miles and the rate: <strong>$0.25</strong> (day trip) or <strong>$0.30</strong> (multi-day). Current club rates can change with gas prices, so confirm before big trips.</td>
+          </tr>
+          <tr>
+            <td>Total Toll(s) (if applicable)</td>
+            <td><span class="pill pill-good">Optional</span></td>
+            <td>Leave blank. We don&rsquo;t do tolls because it&rsquo;s very complicated to get a receipt and credit card statement from each member. If there are tolls, we can reimburse them by bumping the mileage rate slightly (somewhat frowned upon). Never use a messy fractional rate like <strong>$0.3009&hellip;</strong>. Stick to 2 decimal places (e.g., <strong>$0.32</strong>).</td>
+          </tr>
+          <tr>
+            <td>Total &ldquo;Other&rdquo; related expenses<span class="field-hint">Item 1, Item 2, Item 3</span></td>
+            <td><span class="pill pill-good">Optional</span></td>
+            <td>Use this if you&rsquo;re doing a receipt + credit card statement and attaching a related expense for this trip (list each under &ldquo;Item 1&rdquo;&ndash;&ldquo;Item 3&rdquo;). Otherwise leave blank.</td>
+          </tr>
+          <tr>
+            <td>TOTAL TRAVEL RELATED EXPENSES</td>
+            <td><span class="pill pill-req">Required - eBoard Fills</span></td>
+            <td>Sum of dollar lines above.</td>
+          </tr>
+          <tr class="row-highlight">
+            <td>Traveler Signature &amp; Date</td>
+            <td><span class="pill pill-sit">Required - Driver Fills</span></td>
+            <td>Sign before the trip (highlighted yellow on the scan) and date.</td>
+          </tr>
+          <tr>
+            <td>OFFICE USE ONLY &rarr; Club President Name and Authorization Signature</td>
+            <td><span class="pill pill-pres">Required - President Fills</span></td>
+            <td>Print name and sign after reviewing.</td>
+          </tr>
+          <tr>
+            <td>OFFICE USE ONLY &rarr; Club Sports Administrative Authorization</td>
+            <td><span class="pill pill-office">Campus Rec Fills In</span></td>
+            <td>Leave blank.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="alert alert-info" style="margin-top: 16px;">
+      <div class="alert-title">Rental Car Trips: Receipted Gas</div>
+      <p style="margin-bottom: 0;">For a rental car trip using receipted gas, put the gas total on <strong>&ldquo;Total Mileage (GAS)- Receipted&rdquo;</strong> and attach the gas receipt (with the credit card statement). You do <strong>not</strong> need to do the mileage stuff (no per-mile calculation on Page 1 and no Page 2 mileage table).</p>
+    </div>
+  </section>
+
+  <!-- Page 2 Line-by-Line Breakdown -->
+  <section class="guide-section" id="page-2">
+    <h2>Line-by-Line Breakdown: Page 2</h2>
+    <p class="section-intro">The club/eBoard fills this out after the trip. Drivers do not handle Page 2. Every driving leg goes here so the total matches both the stapled Google Maps screenshot (showing total mileage) and the mileage line on Page 1. For practice travel, you may list multiple dates on one sheet.</p>
+
+    <div class="card">
+      <h3>The 4 Columns</h3>
+      <div class="table-wrapper" style="margin-bottom: 12px;">
+        <table class="example-table">
+          <thead>
+            <tr>
+              <th>DATE</th>
+              <th>FROM DEPARTURE SITE</th>
+              <th>TO ARRIVAL SITE</th>
+              <th>MILES TRAVELED</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="is-example">
+              <td>i.e. 1/20/08</td>
+              <td>Binghamton, NY</td>
+              <td>Ithaca, NY</td>
+              <td>45</td>
+            </tr>
+            <tr class="is-example">
+              <td>i.e. 1/20/08</td>
+              <td>Ithaca, NY</td>
+              <td>Binghamton, NY</td>
+              <td>45</td>
+            </tr>
+            <tr>
+              <td><em>(Your trip date)</em></td>
+              <td>Binghamton University</td>
+              <td><em>Destination</em></td>
+              <td><em>Leg miles</em></td>
+            </tr>
+            <tr>
+              <td><em>(Return date)</em></td>
+              <td><em>Destination</em></td>
+              <td>Binghamton University</td>
+              <td><em>Leg miles</em></td>
+            </tr>
+            <tr class="is-total">
+              <td colspan="3">TOTAL MILES TRAVELED</td>
+              <td>Sum of all rows</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li><strong>Single-day rule:</strong> Start and end at <strong>Binghamton University</strong>. One row out, one row back.</li>
+        <li><strong>Total line:</strong> Add your rows into <strong>&ldquo;TOTAL MILES TRAVELED&rdquo;</strong> at the bottom. That number must match both the stapled Google Maps screenshot showing total mileage and the <em>&ldquo;Total # of miles&rdquo;</em> line on Page 1.</li>
+      </ul>
+      <p style="margin: 12px 0 0; font-size: 0.92em; color: var(--text-muted);"><strong>International trips (especially Canada):</strong> Make sure your Google Maps screenshot shows <strong>miles, not km</strong>. Switch units in Google Maps before taking the screenshot if needed.</p>
+    </div>
+  </section>
+
+  <!-- Related Note: Trip-Associated Costs & General Reimbursement -->
+  <section class="guide-section" id="related-notes">
+    <h2>Related Note: General Reimbursement</h2>
+    <div class="alert alert-warning">
+      <div class="alert-title">Trip-Associated Costs</div>
+      <p style="margin-bottom: 0;">While you can put trip-associated costs on the travel form (with a credit card statement and receipt attached), it may take longer that way, so we tend to use a General Reimbursement form for those things.</p>
+    </div>
+  </section>
+
+  <!-- Form Builder Tool Note -->
+  <section class="guide-section" id="auto-form-tool">
+    <h2>Website Tool: Auto-Fill Form from Google Maps Links</h2>
+    <div class="card">
+      <p>We also have a tool on our website where you can paste in Google Maps links and get a fully filled-out Travel Reimbursement form, complete with stop-by-stop Google Maps screenshots already attached.</p>
+      <p style="margin-bottom: 0;">The only catch right now is that <strong>names aren&rsquo;t filled out yet</strong> on the generated form, so you&rsquo;ll still need to add those yourself.</p>
+    </div>
+  </section>
+
+  <!-- Interactive Form Simulation CTA -->
+  <section class="guide-section" id="practice-sim">
+    <div class="sim-cta">
+      <div>
+        <h2>Practice Filling Out the Form</h2>
+        <p>Walk through a step-by-step interactive simulation on the blank form scan, including the Catskills route example.</p>
+      </div>
+      <a class="btn lg" href="travel-reimbursement-sim">Start Travel Form Simulation &rarr;</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="https://github.com/owenriverk/wfa-precourse">Source on GitHub</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

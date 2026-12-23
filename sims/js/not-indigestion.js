@@ -1,4 +1,4 @@
-/* It's Not Indigestion — chest pain, denial, and the half mile that almost killed him. */
+/* At the Overlook — chest pain, denial, and the half mile that almost killed him. */
 window.WFA_SCENARIO = {
   env: '74°F · sunny · the overlook, half a mile above the lot',
   brief: '<p>Day hike with your neighbor Ray, 58, and his daughter Erin. Ray charged the last stiff pitch to the overlook to prove he still could. Now he’s leaning on a rock with a hand flat on the middle of his chest, gray around the mouth, telling everyone it’s the gas-station burrito. Erin is looking at you.</p><p>Your kit has a small bottle of aspirin. Your phone shows one bar. The car is half a mile downhill.</p>',

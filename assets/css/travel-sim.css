@@ -1,0 +1,813 @@
+/* ==========================================================================
+   travel-reimbursement-sim.html — dedicated stylesheet
+   Reuses design tokens from assets/css/site.css
+   ========================================================================== */
+
+.tsim-main {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 24px 20px 88px;
+}
+
+/* ---------- Hero / Header ---------- */
+.tsim-header {
+  margin-bottom: 18px;
+}
+.tsim-header h1 {
+  margin: 0 0 6px;
+  font-size: clamp(1.45rem, 2.6vw, 2rem);
+  color: var(--text);
+  letter-spacing: -0.015em;
+}
+.tsim-header p {
+  margin: 0;
+  color: var(--text-muted);
+  max-width: 72ch;
+}
+
+/* ---------- Toolbar ---------- */
+.tsim-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+
+.tsim-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tsim-tab {
+  appearance: none;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 7px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 140ms, border-color 140ms, color 140ms, box-shadow 140ms;
+}
+.tsim-tab:hover {
+  border-color: var(--primary);
+  color: var(--primary-strong);
+}
+.tsim-tab.active {
+  background: var(--primary);
+  border-color: var(--primary-strong);
+  color: #fff;
+  box-shadow: 0 1px 4px rgba(0, 90, 67, 0.25);
+}
+
+.tsim-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.tsim-mode-toggle {
+  display: inline-flex;
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  padding: 2px;
+}
+.tsim-mode-toggle button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 140ms, color 140ms;
+}
+.tsim-mode-toggle button.active {
+  background: var(--surface);
+  color: var(--primary-strong);
+  box-shadow: var(--shadow-sm);
+}
+
+.tsim-btn {
+  appearance: none;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background 140ms, border-color 140ms, color 140ms;
+}
+.tsim-btn:hover {
+  background: var(--surface-2);
+  border-color: var(--primary);
+}
+.tsim-btn.is-on,
+.tsim-btn[aria-pressed="true"] {
+  background: var(--primary);
+  border-color: var(--primary-strong);
+  color: #fff;
+}
+.tsim-btn-primary {
+  background: var(--primary);
+  border-color: var(--primary-strong);
+  color: #fff;
+}
+.tsim-btn-primary:hover {
+  background: var(--primary-strong);
+  color: #fff;
+}
+.tsim-btn-danger {
+  color: var(--danger);
+  border-color: rgba(180, 35, 24, 0.35);
+}
+.tsim-btn-danger:hover {
+  background: var(--danger-bg);
+  border-color: var(--danger);
+}
+
+/* ---------- Scenario Brief ---------- */
+.tsim-brief {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  padding: 16px 18px;
+  margin-bottom: 16px;
+}
+.tsim-brief h2 {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+  color: var(--text);
+}
+.tsim-brief-lead {
+  margin: 0 0 12px;
+  font-size: 0.94rem;
+  color: var(--text);
+  line-height: 1.5;
+}
+.tsim-brief-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px 14px;
+  margin-bottom: 12px;
+}
+.tsim-brief-item {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 11px;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+.tsim-brief-item strong {
+  display: block;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  margin-bottom: 2px;
+}
+
+.tsim-maps-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 13px;
+  background: var(--surface-2);
+  border: 1px solid var(--border-strong);
+  border-left: 4px solid var(--primary);
+  border-radius: 6px;
+  font-size: 0.87rem;
+}
+.tsim-maps-readout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 14px;
+}
+.tsim-maps-readout .maps-dist {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--primary-strong);
+  font-variant-numeric: tabular-nums;
+}
+.tsim-maps-readout .maps-route {
+  color: var(--text-muted);
+}
+.tsim-maps-readout .maps-meta {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* ---------- Sticky Coaching Panel ---------- */
+.tsim-coach {
+  position: sticky;
+  top: calc(var(--nav-h) + 10px);
+  z-index: 40;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-left: 5px solid var(--primary);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 12px 16px;
+  margin-bottom: 18px;
+}
+.coach-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  margin-bottom: 6px;
+}
+.coach-phase {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--primary-strong);
+  background: rgba(0, 90, 67, 0.09);
+  border: 1px solid rgba(0, 90, 67, 0.25);
+  border-radius: 999px;
+  padding: 3px 9px;
+}
+.coach-progress {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.coach-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.coach-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--border-strong);
+  transition: background 140ms, transform 140ms;
+}
+.coach-dot.done {
+  background: var(--success);
+}
+.coach-dot.active {
+  background: var(--primary);
+  transform: scale(1.28);
+}
+.coach-dot.bad {
+  background: var(--danger);
+}
+.coach-bar {
+  width: 96px;
+  height: 6px;
+  background: var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.coach-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--primary);
+  transition: width 220ms ease;
+}
+
+.coach-title {
+  margin: 2px 0 3px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.coach-tip {
+  margin: 0 0 10px;
+  font-size: 0.89rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.coach-actions {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+}
+.coach-actions .tsim-btn {
+  padding: 5px 10px;
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+.coach-actions .tsim-btn-check {
+  background: var(--primary);
+  border-color: var(--primary-strong);
+  color: #fff;
+}
+.coach-actions .tsim-btn-check:hover {
+  background: var(--primary-strong);
+}
+
+.coach-feedback {
+  margin-top: 10px;
+  padding: 8px 11px;
+  border-radius: 6px;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  border: 1px solid transparent;
+}
+.coach-feedback.ok {
+  background: var(--success-bg);
+  border-color: var(--success);
+  color: var(--text);
+}
+.coach-feedback.bad {
+  background: var(--danger-bg);
+  border-color: var(--danger);
+  color: var(--text);
+}
+.coach-feedback.warn {
+  background: var(--warning-bg);
+  border-color: var(--warning);
+  color: var(--text);
+}
+
+/* ---------- Role Legend (shown when .show-roles is active) ---------- */
+.tsim-role-legend {
+  display: none;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding: 8px 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+.show-roles .tsim-role-legend {
+  display: flex;
+}
+
+/* ---------- Scanned Form Pages ---------- */
+.tsim-page-wrap {
+  margin-bottom: 24px;
+}
+.tsim-page-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  margin: 0 auto 6px;
+  max-width: 900px;
+}
+
+.tsim-scan-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: var(--radius);
+  padding-bottom: 6px;
+}
+
+.tsim-scan {
+  position: relative;
+  min-width: 740px;
+  max-width: 900px;
+  margin: 0 auto;
+  background: #fff;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.tsim-scan img {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* ---------- Overlaid Form Inputs ---------- */
+.ov-input {
+  position: absolute;
+  box-sizing: border-box;
+  background: rgba(236, 247, 241, 0.72);
+  border: 1px solid rgba(0, 90, 67, 0.35);
+  border-radius: 3px;
+  font-family: inherit;
+  font-size: clamp(10px, 1.35vw, 13px);
+  color: #0B2219;
+  padding: 0 4px;
+  outline: none;
+  transition: border-color 140ms, background 140ms, box-shadow 140ms;
+}
+textarea.ov-input {
+  padding: 2px 4px;
+  resize: none;
+  line-height: 1.25;
+}
+.ov-input::placeholder {
+  color: rgba(11, 34, 25, 0.42);
+}
+
+@keyframes ov-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 2px rgba(0, 90, 67, 0.45), 0 0 0 5px rgba(0, 90, 67, 0.16);
+  }
+  50% {
+    box-shadow: 0 0 0 3px rgba(0, 90, 67, 0.72), 0 0 0 8px rgba(0, 90, 67, 0.24);
+  }
+}
+
+.ov-input:focus,
+.ov-active {
+  border-color: var(--primary);
+  background: rgba(236, 247, 241, 0.92);
+  box-shadow: 0 0 0 2px rgba(0, 90, 67, 0.45), 0 0 0 5px rgba(0, 90, 67, 0.16);
+  z-index: 6;
+}
+.ov-active {
+  animation: ov-pulse 1.8s ease-in-out infinite;
+}
+
+.ov-input.ov-ok {
+  border-color: var(--success);
+  border-width: 1.5px;
+  background: rgba(220, 247, 229, 0.85);
+}
+.ov-input.ov-bad {
+  border-color: var(--danger);
+  border-width: 1.5px;
+  background: rgba(254, 232, 230, 0.88);
+}
+
+/* ---------- Overlaid Circle Buttons ---------- */
+.ov-circle {
+  position: absolute;
+  box-sizing: border-box;
+  background: transparent;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  padding: 0;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 140ms, background 140ms, box-shadow 140ms;
+}
+.ov-circle:hover {
+  background: rgba(0, 90, 67, 0.08);
+  border-color: rgba(0, 90, 67, 0.35);
+}
+.ov-circle.ov-active {
+  border-color: var(--primary);
+  border-style: dashed;
+  background: rgba(0, 90, 67, 0.08);
+  animation: ov-pulse 1.8s ease-in-out infinite;
+  z-index: 6;
+}
+.ov-circle.is-selected {
+  border: 2.5px solid var(--danger);
+  background: rgba(180, 35, 24, 0.08);
+  box-shadow: 0 0 0 1px rgba(180, 35, 24, 0.25);
+}
+.ov-circle.ov-ok {
+  border: 2.5px solid var(--success);
+  background: rgba(26, 127, 55, 0.12);
+  box-shadow: 0 0 0 2px rgba(26, 127, 55, 0.2);
+}
+.ov-circle.ov-bad {
+  border: 2.5px solid var(--danger);
+  background: rgba(180, 35, 24, 0.14);
+  box-shadow: 0 0 0 2px rgba(180, 35, 24, 0.22);
+}
+
+/* ---------- Role Badges ---------- */
+.ov-role {
+  display: none;
+  position: absolute;
+  top: -13px;
+  left: 0;
+  padding: 1px 5px;
+  border-radius: 3px;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 12;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+}
+.show-roles .ov-role {
+  display: inline-block;
+}
+.ov-role.role-driver {
+  background: #005A43;
+  color: #fff;
+}
+.ov-role.role-eboard {
+  background: #1D4ED8;
+  color: #fff;
+}
+.ov-role.role-president {
+  background: #6D28D9;
+  color: #fff;
+}
+.ov-role.role-optional {
+  background: #6B7280;
+  color: #fff;
+}
+.ov-role.role-office {
+  background: #B45309;
+  color: #fff;
+}
+
+/* Legend swatch chips reusing the same colors */
+.role-chip {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #fff;
+}
+.role-chip.role-driver { background: #005A43; }
+.role-chip.role-eboard { background: #1D4ED8; }
+.role-chip.role-president { background: #6D28D9; }
+.role-chip.role-optional { background: #6B7280; }
+.role-chip.role-office { background: #B45309; }
+
+/* ---------- Google Maps Link / Screenshot Upload Card ---------- */
+.tsim-maps-upload {
+  max-width: 900px;
+  margin: 0 auto 24px;
+  background: var(--surface);
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  padding: 16px 18px;
+  transition: border-color 140ms, background 140ms;
+}
+.tsim-maps-upload.ov-active {
+  border-color: var(--primary);
+  background: rgba(236, 247, 241, 0.92);
+  box-shadow: 0 0 0 2px rgba(0, 90, 67, 0.45), 0 0 0 5px rgba(0, 90, 67, 0.16);
+}
+.tsim-maps-upload.is-ok,
+.tsim-maps-upload.ov-ok {
+  border-color: var(--success);
+  background: var(--success-bg);
+}
+.tsim-maps-upload.is-bad,
+.tsim-maps-upload.ov-bad {
+  border-color: var(--danger);
+  background: var(--danger-bg);
+}
+.tsim-maps-upload h3 {
+  margin: 0 0 4px;
+  font-size: 1rem;
+  color: var(--text);
+}
+.tsim-maps-upload p {
+  margin: 0 0 12px;
+  font-size: 0.87rem;
+  color: var(--text-muted);
+}
+.tsim-maps-upload-grid {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 12px;
+  align-items: center;
+}
+.tsim-maps-upload-or {
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  text-align: center;
+}
+.tsim-maps-upload input[type="url"],
+.tsim-maps-upload input[type="text"] {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.88rem;
+}
+.tsim-maps-upload input[type="url"]:focus,
+.tsim-maps-upload input[type="text"]:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(0, 90, 67, 0.16);
+}
+.tsim-maps-upload input[type="file"] {
+  width: 100%;
+  font-size: 0.84rem;
+  color: var(--text);
+}
+.tsim-maps-preview {
+  margin-top: 10px;
+  max-height: 180px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  display: block;
+}
+.tsim-maps-status {
+  margin-top: 10px;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+.tsim-maps-upload.is-ok .tsim-maps-status { color: var(--success); }
+.tsim-maps-upload.is-bad .tsim-maps-status { color: var(--danger); }
+
+/* ---------- Submission Packet Checklist ---------- */
+.tsim-packet {
+  max-width: 900px;
+  margin: 0 auto 24px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  padding: 16px 18px;
+}
+.tsim-packet h3 {
+  margin: 0 0 4px;
+  font-size: 1rem;
+  color: var(--text);
+}
+.tsim-packet > p {
+  margin: 0 0 12px;
+  font-size: 0.87rem;
+  color: var(--text-muted);
+}
+.tsim-packet-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.tsim-packet-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 10px 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.87rem;
+  cursor: pointer;
+  transition: border-color 140ms, background 140ms;
+}
+.tsim-packet-item:hover {
+  border-color: var(--primary);
+}
+.tsim-packet-item input[type="checkbox"] {
+  margin-top: 2px;
+  accent-color: var(--primary);
+}
+.tsim-packet-item.ov-active {
+  border-color: var(--primary);
+  background: rgba(236, 247, 241, 0.92);
+  box-shadow: 0 0 0 2px rgba(0, 90, 67, 0.45), 0 0 0 5px rgba(0, 90, 67, 0.16);
+}
+.tsim-packet-item.ov-ok {
+  background: var(--success-bg);
+  border-color: var(--success);
+}
+.tsim-packet-item.ov-bad {
+  background: var(--danger-bg);
+  border-color: var(--danger);
+}
+
+/* ---------- Submit Row & Results Card ---------- */
+.tsim-submit-row {
+  max-width: 900px;
+  margin: 0 auto 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.tsim-results {
+  max-width: 900px;
+  margin: 0 auto 28px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 18px 20px;
+}
+.tsim-results-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+.tsim-score {
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: var(--primary-strong);
+  font-variant-numeric: tabular-nums;
+}
+.tsim-results-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.tsim-issue,
+.tsim-pass {
+  padding: 9px 12px;
+  border-radius: 6px;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  border: 1px solid transparent;
+}
+.tsim-issue {
+  background: var(--danger-bg);
+  border-color: rgba(180, 35, 24, 0.35);
+  border-left: 4px solid var(--danger);
+  color: var(--text);
+}
+.tsim-pass {
+  background: var(--success-bg);
+  border-color: rgba(26, 127, 55, 0.35);
+  border-left: 4px solid var(--success);
+  color: var(--text);
+}
+.tsim-issue strong,
+.tsim-pass strong {
+  display: block;
+  margin-bottom: 2px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 720px) {
+  .tsim-main {
+    padding: 16px 12px 72px;
+  }
+  .tsim-toolbar {
+    padding: 10px 12px;
+  }
+  .tsim-coach {
+    top: calc(var(--nav-h) + 6px);
+    padding: 10px 12px;
+  }
+  .tsim-maps-upload-grid {
+    grid-template-columns: 1fr;
+  }
+  .tsim-maps-upload-or {
+    text-align: left;
+  }
+  .tsim-packet-list {
+    grid-template-columns: 1fr;
+  }
+}

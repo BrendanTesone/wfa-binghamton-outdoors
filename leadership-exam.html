@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leadership Final Exam | Binghamton Outdoors Club</title>
+<meta name="description" content="The 24-question final exam covering all five Binghamton Outdoors Club outdoor leadership lessons. Pass with 18 of 24 (75%).">
+<meta name="theme-color" content="#005A43">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/img/boc-logo.png" type="image/png">
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/nav.js" defer></script>
+</head>
+<body class="exam">
+<a class="skip-link" href="#content">Skip to exam</a>
+
+<header class="site-nav">
+  <div class="wrap">
+    <a class="brand" href="./"><img class="brand-logo" src="assets/img/boc-logo.png" alt="Binghamton Outdoors Club logo"><span>Binghamton Outdoors Club</span><span class="brand-sub">Leader &amp; Field Training</span></a>
+    <nav class="nav-links" aria-label="Site">
+      <a href="./">Field Medicine</a>
+      <a href="leadership" aria-current="page">Trail Leadership</a>
+      <a href="sim">Field Sims</a>
+      <a href="travel-reimbursement">Trip Forms</a>
+    </nav>
+  </div>
+</header>
+
+<header class="lesson-head">
+  <div class="wrap">
+    <div class="eyebrow"><span>Leadership Final Exam</span><span class="dot">24 questions</span><span class="dot">Passing: 18/24 (75%)</span></div>
+    <h1>Leadership Final Exam</h1>
+    <p class="lead">24 scenario questions covering Leadership Lessons 1 to 5. Score 18/24 (75%) or higher to pass.</p>
+  </div>
+</header>
+
+<main id="content" class="wrap exam-main">
+
+  <div class="alert alert-info">
+    <div class="alert-title">About this exam</div>
+    <strong>24 multiple-choice questions</strong> covering Leadership Lessons 1 to 5. A score of <strong>18/24 (75%)</strong> or higher is passing. Answer choices shuffle each attempt, and you can retake the exam whenever you want.
+  </div>
+
+  <div class="prev-banner" id="prev-banner">
+    <strong>Previous result on file:</strong> <span id="prev-text"></span>
+    <div class="actions">
+      <a class="btn small" href="leadership-certify">Get Record of Completion PDF →</a>
+      <button class="btn small secondary" type="button" onclick="startRetake()">Retake exam</button>
+    </div>
+  </div>
+
+  <div class="card name-row">
+    <label for="student-name">Your full name (required)</label>
+    <input type="text" id="student-name" autocomplete="name" placeholder="e.g., Jordan Rivera">
+    <div class="name-error" id="name-error" role="alert">Please enter your name before submitting the exam.</div>
+  </div>
+
+  <form id="exam-form" onsubmit="return false;">
+    <div id="questions"></div>
+    <div class="submit-bar">
+      <button class="btn lg" type="button" onclick="submitExam()">Submit exam</button>
+    </div>
+  </form>
+
+  <div id="results" style="display:none;">
+    <div class="score-banner">
+      <h3 id="score-text"></h3>
+      <div class="status" id="status-text"></div>
+      <p id="score-sub"></p>
+    </div>
+
+    <div id="missed-wrap" class="card" style="display:none;">
+      <h3>Questions to review</h3>
+      <ul class="missed-list" id="missed-list"></ul>
+    </div>
+
+    <div class="submit-bar no-print">
+      <a class="btn" id="certify-btn" href="leadership-certify">Get Record of Completion PDF →</a>
+      <button class="btn secondary" type="button" onclick="startRetake()">Retake exam</button>
+    </div>
+  </div>
+
+  <p class="no-print" style="margin-top:30px;"><a href="leadership">&larr; Back to Leadership Lessons</a></p>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="https://github.com/owenriverk/wfa-precourse">Source on GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// 24 scenario-based multiple-choice questions across Leadership Lessons 1 to 5 (4 for Lesson 3, 5 for all others).
+// Options are shuffled per question on every attempt.
+var QUESTIONS = [
+  // Lesson 1: How Great Outdoor Leaders Think (Q1-Q5)
+  { s: "Lesson 1: How Great Outdoor Leaders Think",
+    q: "Your group reaches a steep Class 3 rock scramble five miles from the trailhead. Light rain has made the ledges slick, and there is no cell service. How does club doctrine classify this situation?",
+    o: [
+      "Tolerable risk, because Class 3 scrambling is allowed when leaders spot hikers from below",
+      "Intolerable risk, because wet Class 3 rock is banned under club rules regardless of group grit",
+      "Tolerable discomfort, because members can test their balance as long as they move slowly",
+      "Individual discretion, because only Class 4 scrambling and above are prohibited by club rules"
+    ],
+    a: 1,
+    why: "Club rules ban Class 3 scrambling whenever the route is wet or icy. Miles from care without cell service, slick ledges carry a catastrophic fall consequence, which is intolerable risk."
+  },
+  { q: "After driving three hours to the trailhead, your group finds freezing wind and sleet on the ridge. A co-leader says, 'We drove all this way and did this trail last fall in drizzle, so let's push on.' Which two FACETS traps are showing up?",
+    o: [
+      "Consistency (Sunk Cost) and Familiarity with the trail",
+      "Expert Halo and Acceptance from the general body",
+      "Tracks / Scarcity and Social Facilitation in the group",
+      "Acceptance (Peer Pressure) and Tracks / Scarcity on the ridge"
+    ],
+    a: 0,
+    why: "Pushing on because you already drove three hours is Consistency (Sunk Cost). Assuming today's freezing wind matches last fall's drizzle is Familiarity."
+  },
+  { q: "Two E-Board co-leaders disagree in a huddle about whether to continue to a windy overlook or turn back early. Under our conservative decision-making rule, how should they resolve the debate?",
+    o: [
+      "Put all options on the table against real conditions, then side with the safest opinion",
+      "Take a quick majority vote among everyone on the trip, including general body members",
+      "Defer to whichever E-Board member has led more trips in that region before",
+      "Automatically cancel the entire trip whenever any member expresses mild hesitation about wind"
+    ],
+    a: 0,
+    why: "The NOLS Protocol means you consider all options openly against real conditions, then side with the more conservative opinion when leaders disagree on a safety call."
+  },
+  { q: "Two miles into a hot out-and-back hike, a hiker feels mildly tired and wants to keep going. By mile five, she is extremely dizzy and overheated. When does member autonomy end?",
+    o: [
+      "At the trailhead, because leaders must approve every member's pace, layers, and snack breaks",
+      "Only after a hiker loses consciousness or explicitly asks the E-Board to call rescue",
+      "When a choice cuts into group safety margin, breaks a Hard Rule, or risks real injury",
+      "Whenever a hiker falls more than five minutes behind the front leader on a climb"
+    ],
+    a: 2,
+    why: "Autonomy holds for minor, reversible discomfort. It ends the moment a choice risks real injury, crosses a Hard Rule, cannot be undone safely, or pulls the whole group into a rescue."
+  },
+  { q: "You notice a general body member stepping toward an icy drop-off for a photo while another co-leader is distracted talking to the group. What is the right protocol to use right now?",
+    o: [
+      "Call a quiet Sidebar with your co-leader first so you can align through Consensus",
+      "Call '[NAME]... Red Light' to pause the activity immediately",
+      "Wait until the photo is taken, then bring it up during the evening debrief",
+      "Use Consultation mode for 30 seconds before asking the member to step back"
+    ],
+    a: 1,
+    why: "A Sidebar is for low-to-moderate issues when you have time to huddle. Red Light is a unilateral Command stop for immediate safety hazards where seconds matter."
+  },
+
+  // Lesson 2: Preparing a Safe Trip Before Leaving Campus (Q6-Q10)
+  { s: "Lesson 2: Preparing a Safe Trip Before Leaving Campus",
+    q: "A newly elected E-Board member has hiked for years and asks what training is required before leading club trips. What do our leader training rules mandate?",
+    o: [
+      "Organized first aid and leadership training (together or separate), plus internal scenario training once a semester",
+      "A quick gear walkthrough with the club president before their first trip, with no refreshers required",
+      "Online first aid videos for new leaders only, while returning E-Board members skip semesterly training",
+      "Hands-on medical training only for leaders who plan to lead overnight winter camping trips"
+    ],
+    a: 0,
+    why: "Club rules require every new leader to complete some form of organized first aid and leadership training (together or separate), and require internal first aid and scenario training once a semester."
+  },
+  { q: "On the Fall 2026 trip, a hiker with a peanut allergy broke out in hives after eating oatmeal mixed with protein powder made in a peanut facility. What two lessons does that incident teach?",
+    o: [
+      "A verbal heads-up works if leaders cook separately, and hives alone always require an immediate EpiPen",
+      "Use the dietary intake form for cross-contact and meds, and give epi now if hives pair with airway, breathing, or GI signs",
+      "Let allergic hikers pack separate meals without a form, and treat any reaction with Benadryl before calling for help",
+      "Skip the dietary form on short weekend trips, and end the entire hike whenever mild hives appear at camp"
+    ],
+    a: 1,
+    why: "The detailed dietary intake form catches hidden cross-contact and medication needs. Hives alone that clear with Benadryl are not anaphylaxis, while hives with airway, breathing, or GI involvement require epinephrine immediately."
+  },
+  { q: "Your E-Board is leading an easy 1.5-mile sunset walk at a local park ten minutes from campus. How do club rules apply to medical kits?",
+    o: [
+      "Skip the kit on walks under two miles since EMS can reach the parking lot quickly",
+      "Carry one of the three standardized kits, collected and handed off weekly by one assigned owner",
+      "Pack a small personal pouch with bandages so the standardized club kits stay saved for camping",
+      "Leave the kit locked in the car trunk so leaders can travel light on short walks"
+    ],
+    a: 1,
+    why: "Club rules require carrying a first aid kit on any activity, no matter how small, keeping three standardized kits identical, and assigning one weekly owner at the E-Board meeting."
+  },
+  { q: "Before a weekend trip departs, which plan properly covers itinerary distribution?",
+    o: [
+      "Send the itinerary to Club Sports on Monday after returning, and skip sending it to parents",
+      "Post the itinerary only in the E-Board chat, and update parents only if weather changes",
+      "Send the latest itinerary to Club Sports Friday before leaving, and tell members to send it to parents",
+      "Hand the itinerary only to the carpool drivers, and file it with Club Sports on Monday"
+    ],
+    a: 2,
+    why: "Club rules require sending the latest itinerary to Club Sports the Friday before leaving and telling members at the pre-trip meeting to send it to parents."
+  },
+  { q: "You are leading a day hike in a gorge where cell reception drops after the first mile. Which navigation and communications setup satisfies club rules?",
+    o: [
+      "One leader downloads the AllTrails map offline, and the group relies on trailhead cell signal if needed",
+      "Print the AllTrails map, have every E-Board member download it offline, and bring a Garmin inReach",
+      "Screenshot the map in the group chat, and save the Garmin inReach strictly for overnight camping trips",
+      "Bring a printed map for the front leader, and download offline maps only if rain is forecasted"
+    ],
+    a: 1,
+    why: "Club rules require a printed AllTrails map for every hike, require every E-Board member to download it offline beforehand, and mandate a Garmin inReach on all camping trips and any day trip outside cell service."
+  },
+
+  // Lesson 3: Running the Trail and Handling Emergencies (Q11-Q14)
+  { s: "Lesson 3: Running the Trail and Handling Emergencies",
+    q: "On Spring Break 2026, your group lands in Las Vegas at 2 a.m. EST after waking up at 8 a.m. The rental car driver is exhausted, and groceries are still on the list. How do our driving safety rules, AAA sleep data, and rental rules guide your call?",
+    o: [
+      "Finish the grocery stop tonight to stay on schedule, since rental contracts prohibit any driver swap",
+      "Cut groceries until morning, rest or swap drivers (weighing the rental contract with the renter, safety first), and avoid drowsy driving",
+      "Drink coffee and drive four hours straight, since highway studies show night driving risk stays flat for rested adults",
+      "Hand the keys to an unlisted driver automatically without asking the renter, then stop for groceries before the motel"
+    ],
+    a: 1,
+    why: "AAA data shows crash risk jumps to 4.3x with 4 to 5 hours of sleep and 11.5x under 4 hours, and Sagaspe et al. found night driving risk rises 6.0x to 24.3x. Club rules require tired drivers to swap. With a rental car, the renter decides and the contract is one factor to consider, while safety comes first and groceries can wait."
+  },
+  { q: "You are launching a camping-trip hike from the trailhead at 10:00 a.m. AllTrails lists the route at 4 to 5.5 hours. How do club launch-check rules govern your departure?",
+    o: [
+      "Verify every hiker physically has a headlamp, and base your turnaround time on 5.5 hours plus buffer",
+      "Confirm at least two leaders carry headlamps, and base your turnaround time on the 4-hour average estimate",
+      "Remind hikers to grab headlamps if they finish late, and decide a turnaround time at the halfway viewpoint",
+      "Check headlamps only if sunset is within three hours, and let the front group set the turnaround pace"
+    ],
+    a: 0,
+    why: "Club rules require verifying every member physically has a headlamp on camping trip hikes before leaving the trailhead, and setting a firm turnaround time at the trailhead using the highest AllTrails estimate plus buffer for breaks and regrouping."
+  },
+  { q: "While climbing toward a ridge, thunder rolls 20 seconds after a lightning flash, and a swollen stream crosses your descent trail. What do our hazard rules require?",
+    o: [
+      "Finish the last 10 minutes to the ridge before descending, and keep pack hip belts buckled across the stream",
+      "Move to safer lower terrain now, wait 30 minutes after the last thunder, and unbuckle pack straps before crossing",
+      "Wait 20 minutes under the tallest tree on the slope, and take off hiking boots so they stay dry",
+      "Crouch on the open ridge until rain slows, and cross knee-deep fast water only if everyone links arms"
+    ],
+    a: 1,
+    why: "Under the 30/30 Lightning Rule, thunder within 30 seconds means move to safer lower terrain immediately and wait 30 full minutes after the last thunder. For stream crossings, unbuckle hip belts and sternum straps, keep shoes on, and turn back if water is fast, deep, or above knee height."
+  },
+  { q: "A hiker slips on a wet root and cannot put weight on their ankle while cold rain begins to fall. Three E-Board members are present. After Scene Size-Up, how should they split EAP roles?",
+    o: [
+      "All three leaders stay with the injured hiker to splint the ankle while general body members wait nearby",
+      "One runs Patient Care, one acts as Group Manager to keep bystanders warm and calm, and one handles Comms and Scribe",
+      "Two leaders hike ahead immediately to find cell service while one leader treats the patient and manages the group",
+      "One leader treats the patient while the other two pack up everyone's gear and start marching the group back alone"
+    ],
+    a: 1,
+    why: "Splitting into Patient Care Lead, Group Manager, and Comms and Scribe prevents unmanaged bystanders from developing hypothermia while the injured hiker is treated and logged."
+  },
+
+  // Lesson 4: Camp Culture, Stewardship, and Learning From Every Trip (Q15-Q19)
+  { s: "Lesson 4: Camp Culture, Stewardship, and Learning From Every Trip",
+    q: "At a backcountry campsite with no privy, a member asks where to dig a cathole, dump dishwater, and toss an apple core. What is the right Leave No Trace answer?",
+    o: [
+      "Dig a 6-to-8-inch cathole and scatter strained gray water 200 feet from water, and pack out the apple core",
+      "Dig a 4-inch cathole 50 feet from camp, dump gray water in the fire ring, and toss the core in bushes",
+      "Dig a 6-to-8-inch cathole 100 feet from water, rinse pots in the stream with biodegradable soap, and bury the core",
+      "Bury waste under rocks 200 feet from camp, pour dishwater beside the tent, and pack out only plastic wrappers"
+    ],
+    a: 0,
+    why: "Catholes go 6 to 8 inches deep at least 200 feet from water, trails, and camp. Strain food scraps out of gray water and scatter it 200 feet from water, and pack out all fruit cores and peels."
+  },
+  { q: "On Day 2 of a chilly, rainy backpacking trip, hikers grow quiet and snappy during a long climb. When should norm-setting talks have started, and what should you check first right now?",
+    o: [
+      "Wait until Storming fades on Day 3, and push faster now so the group reaches camp sooner",
+      "Set expectations during upbeat Forming, and address physical triggers first: snacks, water, warm layers, and rest",
+      "Hold norm talks only if conflict erupts, and cancel the hike immediately whenever morale drops in rain",
+      "Address pace norms after returning to campus, and ignore the mood dip so nobody focuses on the cold"
+    ],
+    a: 1,
+    why: "Hold norm-setting talks during Forming before Storming hits. When a Morale Dip strikes, fix physical triggers first (snacks, water, warm layers, and a quick rest) before frustration turns into subjective hazards."
+  },
+  { q: "On a two-night camping trip, everyone is tired after dinner and wants to crawl straight into their tents. Under club camping rules, what must the E-Board still do before bed?",
+    o: [
+      "Hold a brief nighttime sidebar to set morning wake-up and leave times and review any close calls",
+      "Send a morning schedule text to the group chat and save close-call discussions for Monday's E-Board meeting",
+      "Wake the whole group up early for a camp meeting so general body members vote on the leave time",
+      "Skip the huddle if nobody got injured today, and let each tent pack up at its own pace"
+    ],
+    a: 0,
+    why: "Club rules require a Camping Nighttime Sidebar to align on wake-up and leave times, and to review close calls or issues while details are fresh so small errors do not carry into the next day."
+  },
+  { q: "After a trip, when do you use our 3-question incident Google Form versus the Club Sports incident report form?",
+    o: [
+      "Use the Google Form only for hospital visits, and use the Club Sports form for every minor near-miss on trail",
+      "Log all incidents and close calls on the Google Form; add the Club Sports form for injuries, medical problems, or major multi-person issues if VP of HR agrees",
+      "Use the Club Sports form for all routine trip debrief notes, and skip the Google Form whenever everyone hikes out safely",
+      "Use the Google Form only when a member complains, and file the Club Sports form only if emergency rescue was called"
+    ],
+    a: 1,
+    why: "Our incident logging rule records every incident and close call on the 3-question Google Form so near-misses are never forgotten. The Club Sports incident report form is added for actual injuries, medical problems, or major interpersonal issues affecting multiple people when the VP of HR thinks filing it benefits the club."
+  },
+  { q: "During the whole-E-Board post-trip discussion, you need to give a close friend constructive feedback about skipping a trailhead check. How do Appreciative Debriefing and optional SBI help?",
+    o: [
+      "Focus solely on what went right so nobody feels uncomfortable, and skip logging the close call",
+      "Pair recognition of what worked well with Situation, Behavior, and Impact to describe observable facts without guessing motives",
+      "Explain why your friend probably felt rushed, and handle the review privately with only the trip lead",
+      "Use SBI to assign individual blame during the meeting so newer E-Board members avoid similar mistakes"
+    ],
+    a: 1,
+    why: "Appreciative Debriefing pairs honest safety review with recognition of good calls. SBI (Situation, Behavior, Impact) keeps peer feedback grounded in observable facts and safety impact rather than guessing motives."
+  },
+
+  // Lesson 5: Case Study: Matthew Potel (Q20-Q24)
+  { s: "Lesson 5: Case Study: Matthew Potel",
+    q: "Why does Lesson 5 stress that the go/no-go decision for Mount Colden's Trap Dike had to happen at the base before entering?",
+    o: [
+      "Because the Trap Dike is an irreversible commitment with no safe mid-dike down-climb once you enter",
+      "Because Mount Colden has no marked foot trail, leaving the Trap Dike as the only way up",
+      "Because cell reception works clearly at the base of the gully but disappears above the first waterfall",
+      "Because hikers can easily turn around halfway up only if they carry trekking poles and headlamps"
+    ],
+    a: 0,
+    why: "Once a group enters the Trap Dike, down-climbing steep, wet rock is not a safe bailout, so the only practical way out is up. Our weather-check and terrain rules (no Class 4+ scrambling, and no wet or icy Class 3 scrambling) force that no-go call at the base before committing."
+  },
+  { q: "At the rainy, foggy base of the Trap Dike, co-leader Dylan McCoy privately hoped nothing happened because 50-foot fog would block a helicopter rescue. Which trap kept doubts unspoken, and which club rule solves that?",
+    o: [
+      "Expert Halo and Acceptance kept doubts quiet; calling a Sidebar or Red Light gives any leader flat veto power",
+      "Tracks / Scarcity caused the silence; club rules require calling Club Sports before changing any route",
+      "Social Facilitation alone caused the silence; club rules let the front group wait until fog clears",
+      "Familiarity kept doubts quiet; our conservative decision-making rule lets only the club president call a safety stop"
+    ],
+    a: 0,
+    why: "Matthew's genuine expertise (Expert Halo) and high group spirits (Acceptance) made speaking up hard. The Unilateral Veto Right, Sidebar, and Red Light give any E-Board member flat authority to speak up or stop the group regardless of seniority."
+  },
+  { q: "After Matthew fell from the wet crux pitch and struck Dylan McCoy below him, McCoy recovered his grip and saw Matt lying unresponsive below. Why did McCoy and Kaila Pfister lead the 7 survivors upward instead of climbing down to Matt?",
+    o: [
+      "They assumed another hiking group below the waterfall would reach Matt faster than they could",
+      "Down-climbing slick Class IV rock without a rope risked a second casualty, so Scene Size-Up came first",
+      "They believed Matt was responsive and simply needed them to hike ahead for spare warm layers",
+      "They wanted to descend the lower dike immediately, which is faster than climbing toward the summit"
+    ],
+    a: 1,
+    why: "Scene safety means one patient never becomes two. Facing a slippery, unroped down-climb after a fatal fall, McCoy and Pfister protected the 7 survivors by climbing out with compass navigation to reach the foot trail and call for help."
+  },
+  { q: "Even though the 7 survivors still had to climb up out of the Trap Dike to exit safely, what specific gap would a Garmin inReach have closed during the emergency?",
+    o: [
+      "It would have cleared the 50-foot fog so a rescue helicopter could land directly inside the gully",
+      "It would have sent immediate two-way SOS messages and exact GPS coordinates instead of waiting for a spotty summit 911 call",
+      "It would have replaced the need for compass navigation above the dike in low visibility",
+      "It would have allowed the group to down-climb safely without ropes by guiding each footstep"
+    ],
+    a: 1,
+    why: "Without satellite comms, the survivors could not contact dispatch until reaching broken cell signal past Colden's summit, leaving Ranger vanLaer with only a vague location. A Garmin inReach provides immediate two-way SOS and exact GPS coordinates."
+  },
+  { q: "Rain fell on September 29 while the group camped at Beaver Point Lean-to, and most hikers left their packs behind the next morning. Which pair of club rules would have widened their safety margin before Day 2 started?",
+    o: [
+      "Hold a Camping Nighttime Sidebar to pivot to the foot trail, and carry med kits and core gear",
+      "Leave packs at camp to move faster through the dike, and wait until reaching the summit to check weather",
+      "Skip the evening check-in so everyone sleeps earlier, and rely on two lunch packs for eight hikers",
+      "Assign all E-Board leaders to the very front on Day 2, and leave printed maps at the lean-to"
+    ],
+    a: 0,
+    why: "A calm Camping Nighttime Sidebar on the rainy evening of September 29 was the ideal Consensus window to switch to Colden's foot trail, and our first aid kit rule keeps standardized medical gear and core layers with the group on every activity."
+  }
+];
+
+var LETTERS = ["A", "B", "C", "D"];
+var TOTAL = QUESTIONS.length;
+var PASS_MARK = 18;
+var STORE_KEY = "wfa_leadership_exam";
+var OPTION_ORDERS = [];
+
+function esc(s) {
+  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function shuffleArray(arr) {
+  var a = arr.slice();
+  for (var i = a.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var tmp = a[i];
+    a[i] = a[j];
+    a[j] = tmp;
+  }
+  return a;
+}
+
+function buildExam() {
+  var box = document.getElementById("questions");
+  var html = "";
+  OPTION_ORDERS = [];
+  QUESTIONS.forEach(function (item, qi) {
+    var order = shuffleArray([0, 1, 2, 3]);
+    OPTION_ORDERS.push(order);
+    if (item.s) html += '<div class="section-divider">' + esc(item.s) + "</div>";
+    html += '<div class="exam-q" id="q-card-' + qi + '"><div class="stem"><span class="qnum">Q' + (qi + 1) + ".</span> " + esc(item.q) + "</div>";
+    order.forEach(function (origIdx, dispIdx) {
+      html += '<label class="opt"><input type="radio" name="q' + qi + '" value="' + dispIdx + '"><span><strong>' + LETTERS[dispIdx] + ".</strong> " + esc(item.o[origIdx]) + "</span></label>";
+    });
+    html += "</div>";
+  });
+  box.innerHTML = html;
+}
+
+function getSelected(qi) {
+  var checked = document.querySelector('input[name="q' + qi + '"]:checked');
+  return checked ? parseInt(checked.value, 10) : null;
+}
+
+function localISODate(d) {
+  var m = String(d.getMonth() + 1).padStart(2, "0");
+  var day = String(d.getDate()).padStart(2, "0");
+  return d.getFullYear() + "-" + m + "-" + day;
+}
+
+function longDate(d) {
+  return d.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+}
+
+function longDateFromISO(iso) {
+  var p = iso.split("-");
+  return longDate(new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10)));
+}
+
+function submitExam() {
+  var nameInput = document.getElementById("student-name");
+  var name = nameInput.value.trim();
+  var nameError = document.getElementById("name-error");
+  if (!name) {
+    nameError.style.display = "block";
+    nameInput.focus();
+    nameInput.scrollIntoView({ behavior: "smooth", block: "center" });
+    return;
+  }
+  nameError.style.display = "none";
+
+  var unanswered = [];
+  for (var i = 0; i < TOTAL; i++) {
+    if (getSelected(i) === null) unanswered.push(i + 1);
+  }
+  if (unanswered.length > 0) {
+    var ok = confirm("You have " + unanswered.length + " unanswered question(s): Q" + unanswered.join(", Q") +
+      ".\n\nUnanswered questions are scored as incorrect. Submit anyway?");
+    if (!ok) return;
+  }
+
+  var score = 0;
+  var missed = [];
+  for (var qi = 0; qi < TOTAL; qi++) {
+    var selDisp = getSelected(qi);
+    var order = OPTION_ORDERS[qi];
+    var correctOrig = QUESTIONS[qi].a;
+    var correctDisp = order.indexOf(correctOrig);
+    if (selDisp === correctDisp) {
+      score++;
+    } else {
+      missed.push({ n: qi + 1, selDisp: selDisp, correctDisp: correctDisp, correctOrig: correctOrig });
+    }
+  }
+  var pct = Math.round((score / TOTAL) * 100);
+  var passed = score >= PASS_MARK;
+  var now = new Date();
+
+  document.getElementById("score-text").textContent = "You scored " + score + " / " + TOTAL + " (" + pct + "%)";
+  var statusEl = document.getElementById("status-text");
+  statusEl.textContent = passed ? "Complete: Passing" : "Complete: Below passing";
+  statusEl.className = "status " + (passed ? "pass" : "fail");
+  document.getElementById("score-sub").textContent = passed
+    ? "Strong work. Review any missed questions below, then open your Record of Completion PDF."
+    : "You need " + PASS_MARK + "/" + TOTAL + " (75%) to pass. Review the missed questions below, revisit those lessons, and retake the exam.";
+
+  var missedWrap = document.getElementById("missed-wrap");
+  var missedList = document.getElementById("missed-list");
+  if (missed.length === 0) {
+    missedWrap.style.display = "none";
+    missedList.innerHTML = "";
+  } else {
+    missedWrap.style.display = "block";
+    missedList.innerHTML = missed.map(function (m) {
+      var q = QUESTIONS[m.n - 1];
+      var yours = m.selDisp === null ? "no answer" : LETTERS[m.selDisp];
+      return "<li><strong>Q" + m.n + "</strong> (your answer: " + yours + "). Correct: <strong>" +
+        LETTERS[m.correctDisp] + ".</strong> " + esc(q.o[m.correctOrig]) +
+        '<span class="why">' + esc(q.why) + "</span></li>";
+    }).join("");
+  }
+
+  try {
+    localStorage.setItem(STORE_KEY, JSON.stringify({
+      name: name,
+      score: score,
+      total: TOTAL,
+      pct: pct,
+      date: localISODate(now),
+      passed: passed
+    }));
+  } catch (e) { /* storage unavailable; result still shown on screen */ }
+
+  document.getElementById("results").style.display = "block";
+  document.getElementById("prev-banner").style.display = "none";
+  document.getElementById("results").scrollIntoView({ behavior: "smooth" });
+}
+
+function loadStored() {
+  try {
+    var raw = localStorage.getItem(STORE_KEY);
+    if (!raw) return null;
+    var r = JSON.parse(raw);
+    if (!r || typeof r.score !== "number") return null;
+    return r;
+  } catch (e) { return null; }
+}
+
+function startRetake() {
+  document.getElementById("results").style.display = "none";
+  document.getElementById("prev-banner").style.display = "none";
+  buildExam();
+  var nameInput = document.getElementById("student-name");
+  nameInput.scrollIntoView({ behavior: "smooth", block: "center" });
+  nameInput.focus();
+}
+
+buildExam();
+
+(function initPrev() {
+  var r = loadStored();
+  if (!r) return;
+  document.getElementById("prev-text").textContent =
+    r.name + " | " + r.score + "/" + r.total + " (" + r.pct + "%) | " +
+    (r.passed ? "Passing" : "Below passing") + " | " + longDateFromISO(r.date) + ".";
+  document.getElementById("prev-banner").style.display = "block";
+  if (r.name) document.getElementById("student-name").value = r.name;
+})();
+</script>
+</body>
+</html>

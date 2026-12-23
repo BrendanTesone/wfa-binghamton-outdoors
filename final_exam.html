@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wilderness First Aid Final Exam | OpenWFA</title>
 <meta name="description" content="The 40-question final exam for the free online wilderness first aid course. Answer scenario questions, pass with 30 of 40, and print a completion record.">
-<meta name="theme-color" content="#1B4F8A">
+<meta name="theme-color" content="#005A43">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://openwfa.com/final_exam">
 <meta property="og:type" content="website">
@@ -17,19 +17,21 @@
 <meta property="og:image:height" content="630">
 <meta property="og:site_name" content="Wilderness First Aid — free online course">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/boc-logo.png" type="image/png">
 <link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/nav.js" defer></script>
 </head>
 <body class="exam">
 <a class="skip-link" href="#content">Skip to exam</a>
 
 <header class="site-nav">
   <div class="wrap">
-    <a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="2" y="2" width="28" height="28" rx="7" fill="currentColor" opacity="0.12"/><path d="M6 23 L12 12 L16 18 L19 14 L26 23 Z" fill="currentColor" opacity="0.85"/><path d="M16 6 v6 M13 9 h6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>Wilderness First Aid</span><span class="brand-sub">Free online course</span></a>
-    <nav class="nav-links" aria-label="Course navigation">
-      <a href="/#lessons">All lessons</a>
-      <a href="final_exam" aria-current="page">Final exam</a>
-      <a class="save-btn" href="account">Save progress</a>
+    <a class="brand" href="./"><img class="brand-logo" src="assets/img/boc-logo.png" alt="Binghamton Outdoors Club logo"><span>Binghamton Outdoors Club</span><span class="brand-sub">Leader &amp; Field Training</span></a>
+    <nav class="nav-links" aria-label="Site">
+      <a href="./">Field Medicine</a>
+      <a href="leadership">Trail Leadership</a>
+      <a href="sim">Field Sims</a>
+      <a href="travel-reimbursement">Trip Forms</a>
     </nav>
   </div>
 </header>
@@ -46,12 +48,7 @@
 
   <div class="alert alert-info">
     <div class="alert-title">About this exam</div>
-    <strong>40 multiple-choice questions</strong> covering lessons 1–14. A score of <strong>30/40 (75%)</strong> or higher is passing. When you submit, your result is saved in this browser as a <strong>record of completion</strong> with your name, score, and date &mdash; a personal study record, <em>not</em> a certification. You may retake the exam at any time; retaking overwrites your previous record.
-  </div>
-
-  <div class="alert alert-warning">
-    <div class="alert-title">Educational use only</div>
-    This course supports wilderness first aid training. It does not replace hands-on instruction or professional medical care.
+    <strong>40 multiple-choice questions</strong> covering lessons 1–14. A score of <strong>30/40 (75%)</strong> or higher is passing. When you submit, your result is saved as a <strong>record of completion</strong> with your name, score, and date &mdash; a personal study record, <em>not</em> a certification. You may retake the exam at any time; retaking overwrites your previous record.
   </div>
 
   <div class="prev-banner" id="prev-banner">
@@ -97,7 +94,7 @@
         <div class="fact"><div class="fact-label">Result</div><div class="fact-value" id="record-result"></div></div>
         <div class="fact"><div class="fact-label">Date</div><div class="fact-value" id="record-date"></div></div>
       </div>
-      <div class="record-note">This record documents completion of the online course final exam (passing standard: 30/40, 75%). It is a study record only &mdash; not a certification &mdash; and does not replace hands-on instruction or professional medical care.</div>
+      <div class="record-note">This record documents completion of the online course final exam (passing standard: 30/40, 75%). It is a study record only &mdash; not a certification.</div>
     </div>
 
     <div class="submit-bar no-print">
@@ -106,18 +103,14 @@
     </div>
   </div>
 
-  <p class="no-print" style="margin-top:30px;"><a href="/#lessons">&larr; Back to all lessons</a></p>
+  <p class="no-print" style="margin-top:30px;"><a href="first-aid">&larr; Back to all lessons</a></p>
 </main>
 
 <footer class="site-footer">
   <div class="wrap">
     <div class="foot-links">
-      <a href="/">Home</a>
-      <a href="/#lessons">All lessons</a>
-      <a href="account">Save progress</a>
       <a href="https://github.com/owenriverk/wfa-precourse">Source on GitHub</a>
     </div>
-    <p class="foot-disclaimer">Educational use only. This course teaches lay-rescuer wilderness first aid and does not replace hands-on training or professional medical care. In an emergency, call your local emergency number.</p>
   </div>
 </footer>
 
@@ -522,6 +515,5 @@ buildExam();
   if (r.name) document.getElementById("student-name").value = r.name;
 })();
 </script>
-<script src="assets/js/sync.js" defer></script>
 </body>
 </html>

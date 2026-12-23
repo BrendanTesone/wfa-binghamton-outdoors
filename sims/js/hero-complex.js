@@ -1,4 +1,4 @@
-/* Hero Complex — scene safety before patient contact. */
+/* Below the Scree — scene safety before patient contact. */
 window.WFA_SCENARIO = {
   nlp: { vitals: 'pulse|heart rate', spine: 'neck|back pain|tingling' },
   env: '62°F · clear · scree still moving',

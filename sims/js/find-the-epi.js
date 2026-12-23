@@ -1,4 +1,4 @@
-/* Find the Epi — anaphylaxis: epinephrine first and early, and know where it lives before lunch. */
+/* Lunch Below the Crag — anaphylaxis: epinephrine first and early, and know where it lives before lunch. */
 /* Pixel crag rising behind the lunch ledge — stepped granite tiers, two-tone
    shaded, with a couple of ledge/crack strata replacing the old ink strokes. */
 function epiCrag() {

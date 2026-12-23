@@ -1,0 +1,342 @@
+## [Title] Outdoors Club E-Board Leadership Guide
+A 4-Article Online Field Series for Effective Outdoor Leadership
+## [Heading2] Series Overview and Roadmap
+This guide is organized as four standalone online articles designed to be read in 5 to 7 minutes each before a trip or during E-Board training. Every section starts with a real trail scenario, defines each new concept in plain English, shows how to apply it on club trips, locks in any non-negotiable Hard Rules ("ALWAYS" / "DO NOT" mandates), and ties back to the larger decision system.
+Article
+Core Focus
+Embedded Hard Rules
+Article 1: How Great Outdoor Leaders Think
+Hazards, Risk Tolerance, Wilderness Context, Margin, Rule of Three, FACETS, Normalization of Deviance, Decision Loop, Autonomy, 4 Leadership Roles, Decision Modes
+Weather and Route Assessment, Conservative Decision-Making, Veto Protocol (Sidebar and Red Light)
+Article 2: Preparing a Safe Trip Before Leaving Campus
+Baseline Readiness, Screening, Briefings, Redundant Navigation and Satellite Comms
+Certifications and Training, Medical Gear Management, Drug Policy, Member Screening, Itinerary Distribution, Pre-Trip Meeting, Navigation Preparation, Garmin inReach Mandate
+Article 3: Running the Trail and Handling Emergencies
+Driving Safety, Time Estimation, Expedition Behavior, Accordion Effect Solutions, Heat/Lightning/Water Hazards, EAP Role Delegation, Evacuation Criteria
+Tired Drivers, Blackout Communication Protocol, Trailhead Check, E-Board Positioning, Group Pacing, Report Deviations
+Article 4: Camp Culture, Stewardship, and Learning From Every Trip
+Practical Leave No Trace, Group Development (Pre-Storming Conversations), Morale Dip, Appreciative Debriefing, Peer Feedback (SBI Option)
+Camping Nighttime Sidebar, Incident Reporting and Review
+## [Heading1] Article 1: How Great Outdoor Leaders Think
+What You'll Learn (TL;DR):
+* How to separate normal outdoor discomfort from catastrophic danger using Wilderness Context and Margin for Error.
+* How mental traps (FACETS) and small unchallenged shortcuts (Normalization of Deviance) cause accidents—and how the 4-Step Decision Loop stops them.
+* How a flat E-Board divides roles, shifts Decision Modes, and uses Sidebars and Red Lights to stay united.
+## [Heading2] Reading the Mountain: Hazards, Risk Tolerance, and Wilderness Context
+Scenario Hook: Two miles up a rocky trail, freezing rain moves in and turns the ledges slick. Half the group is wet and annoyed, while a few strong hikers want to scramble the final steep pitch anyway. How do you know whether to push on or turn around?
+Definitions:
+Objective Hazards: Physical, environment-driven dangers that exist regardless of who is on the trail (such as weather, icy rock, darkness, or river crossings). You cannot negotiate with objective hazards—you can only recognize, avoid, or mitigate them.
+Subjective Hazards: Human-driven pressures, biases, and ego that distort how a group responds to the environment (such as summit fever, sunk-cost drive time, or rushing to get back to campus).
+Tolerable Risk: High-probability, low-consequence discomfort (cold rain, wet socks, mild fatigue). Navigating tolerable risk builds member grit and resilience.
+Intolerable Risk: Low-probability, catastrophic-consequence danger (hypothermia, unroped falls, lightning on an exposed ridge). Even if the odds feel small, the outcome is unacceptable.
+Wilderness Context: The practice of shifting your medical and safety threshold based on how far you are from definitive medical care. Wilderness Context is what determines where the line between tolerable and intolerable risk sits on a given day.
+Practical Application: Wet socks 15 minutes from a trailhead with cell service are tolerable risk; soaked clothes and slick rock five miles deep in freezing wind with no signal quickly become intolerable risk. Filter out intolerable dangers immediately, while letting members work through safe, tolerable discomfort.
+HARD RULE: WEATHER AND ROUTE ASSESSMENT
+* ALWAYS check the weather beforehand to decide if a hike is a go or no-go.* DO NOT allow Class 4 scrambling or above.* DO NOT allow Class 3 scrambling if the route is known to be wet or icy.* Leave all other terrain to individual discretion.
+Tie-Back: Setting clear terrain and weather cutoffs before leaving campus protects your safety buffer before subjective pressures ever kick in.
+## [Heading2] Why Three Small Mistakes Beat One Big One: Margin and the Rule of Three
+Scenario Hook: Nobody plans to hike down a mountain in the dark with a shivering beginner. It starts with leaving campus 30 minutes late, skipping a layer break in cold wind, and discovering one dead headlamp at sunset.
+Definitions:
+Margin for Error: Your safety buffer—the distance between your group's current state and an actual emergency. Daylight, spare warm layers, extra food and water, conservative routes, and rested leaders all widen your margin.
+The Rule of Three: The pattern that major outdoor accidents rarely stem from one big mistake; instead, they typically happen when three or more small errors stack up and erase your safety margin (for example: late start + cold wind + dead headlamp).
+Practical Application: Do not wait for a crisis to act. Treat Error #1 (falling behind schedule) or Error #2 (rising wind and cold members) as your trigger to stop, call a Sidebar, and actively rebuild margin—layer up, eat snacks, or adjust the turnaround time—before Error #3 pushes the group into intolerable risk.
+Tie-Back: Every pre-trip checklist in Article 2 and trailhead check in Article 3 exists to widen your Margin for Error before the hike even starts.
+## [Heading2] Beating Human Traps: FACETS and Normalization of Deviance
+Scenario Hook: You drove three hours to reach a famous peak, and other hikers' tracks lead straight up an icy chute. Nobody wants to be the person who ruins the trip by calling it off.
+Definitions:
+FACETS (Heuristic Traps): Six mental shortcuts that trick people into ignoring or rationalizing real danger:
+Familiarity: Lowering your guard because you have done the trail before, ignoring that today's conditions or group ability are different.
+Acceptance (Peer Pressure): Staying silent or agreeing to a risky push to fit in, seem tough, or avoid disappointing the group.
+Consistency (Sunk Cost): Sticking to the original plan despite worsening conditions because you already invested time, effort, or a long drive.
+Expert Halo: Deferring blindly to the most experienced or loudest voice instead of checking objective facts.
+Tracks / Scarcity: Pushing past safety limits because a rare view or summit feels scarce, or assuming a route is safe just because other hikers went ahead.
+Social Facilitation: Taking bigger risks because a group is watching, or assuming safety in numbers when everyone thinks someone else is watching out for hazards.
+Normalization of Deviance: The gradual drift that happens when a group bends a rule or shrugs off a close call without consequence, causing that unsafe shortcut to become accepted as the new "normal."
+Practical Application: Name FACETS traps out loud during leader check-ins ("Are we pushing because it's safe, or because we drove three hours?"). Fight Normalization of Deviance by treating Hard Rules as non-negotiable even on easy, sunny days.
+Tie-Back: Recognizing subjective traps in your own head is Step 2 of the Decision Loop below—and the reason we review every close call in Article 4.
+## [Heading2] Putting It Together: The 4-Step Decision Loop and When Autonomy Ends
+Scenario Hook: A member insists they are fine hiking in a soaked cotton hoodie because they "run hot," even as the temperature drops and the group still has three miles to go.
+Definitions:
+The 4-Step Decision Loop: A repeatable field cycle that links hazard spotting, mental checks, margin tracking, and action:
+1. Scan the Mountain (Objective + Tolerance): Identify physical hazards and filter out intolerable dangers immediately while letting members build grit through tolerable discomfort.
+2. Check the Mind (Subjective + FACETS): Ask whether any FACETS trap is tempting the group to rationalize an objective danger.
+3. Measure Your Buffer (Margin + Rule of Three): Watch how minor setbacks eat away at your margin. When Error #1 or #2 shrinks your buffer, call a Sidebar to decide what to do and rebuild it (layer up, eat, adjust turnaround time) before Error #3 hits.
+4. Act at the Right Speed (Roles + Decision Modes): Use Front/Middle/Back positioning to spot issues early, and shift smoothly from Consensus (camp) to Consultation (tight trail calls) to Command / Red Light (immediate safety stops).
+When Autonomy Ends: The boundary between member freedom and leader intervention—members control their own pace and personal comfort, but E-Board overrides personal preference whenever a member's choice threatens the group's safety margin.
+HARD RULE: CONSERVATIVE DECISION-MAKING (NOLS PROTOCOL)
+* ALWAYS choose the more conservative option during open debates over safety-relevant decisions.
+Tie-Back: When a debate splits the E-Board, the NOLS Protocol removes ego from the tie-breaker and protects the group's margin automatically.
+## [Heading2] Flat E-Board Leadership: The 4 Roles, Decision Modes, and Veto Protocol
+Scenario Hook: Three E-Board peers disagree at a trail junction about whether to cut a loop short, while twelve general body members stand two feet away watching the debate unfold.
+Definitions:
+The 4 Leadership Roles: Four shifting roles that make a flat team work without relying on one permanent boss:
+Designated Leader: The person formally holding the call for a specific phase or decision (trip point person, front navigator at a fork, or Patient Care Lead in an emergency).
+Peer Leader: Co-leaders on E-Board not holding the primary call, responsible for watching the group's margin, running caboose, calling a Sidebar if needed, and presenting a united front once a call is made.
+Active Follower: General body members (or co-leaders following another's call) who actively contribute—watching the person behind them, helping at camp, and speaking up early—rather than acting like passive passengers.
+Self-Leader: Managing your own readiness first (eating, hydrating, layering, checking your ego, and swapping out when too tired to drive) so you stay capable of leading others.
+Decision Modes: Three speeds of decision-making matched to the urgency of the moment:
+Consensus: Full discussion and full agreement among E-Board when time allows (planning, camp decisions).
+Consultation: Quick 30-second input from co-leaders followed by a single clear call (tight trail decisions).
+Command: Unilateral Red Light / Veto for immediate safety hazards where seconds matter.
+Sidebar: A brief, private E-Board-to-E-Board huddle used to align on low-to-moderate severity issues away from the general body.
+Red Light: A verbal command ("[NAME]... Red Light") that immediately pauses an activity and vetoes an action when safety is at stake.
+Practical Application: Rotate Designated Leader intentionally and state at the trailhead who holds the call for timing or navigation. Use Consensus and Consultation inside a Sidebar so E-Board works out disagreements privately and returns to members with a united front. During every Sidebar, ensure every person gets a word in—actively invite quieter leaders to speak, since quiet voices often catch hazards or FACETS traps louder voices miss.
+HARD RULE: VETO PROTOCOL
+* Unilateral Veto Right: Any E-Board member has the right to unilaterally veto any action.* E-Board to E-Board ("Sidebar"): Any E-Board member can call a "Sidebar" at any point for issues of low to moderate severity.* E-Board to E-Board or E-Board to General Body ("Red Light"): Any E-Board member can call "[NAME]... Red Light" to immediately pause an activity and veto an action.
+Tie-Back: Practicing Sidebars and clear role handoffs on routine hikes ensures your Decision Modes work instinctively during an Article 3 emergency.
+## [Heading2] Test Yourself: What Would You Do?
+Scenario 1: You are 45 minutes from a summit, clouds are darkening, and a co-leader says, "We already drove two hours, let's just hustle up." Answer: Name the Consistency (Sunk Cost) FACETS trap, call a Sidebar, make sure every E-Board member speaks, and apply the Conservative Decision-Making rule to turn around before weather becomes an intolerable hazard.
+Scenario 2: A hiker starts climbing a wet Class 3 rock slab ahead of the group. Answer: Shift immediately to Command mode—call "[NAME]... Red Light" to pause the activity, enforce the hard rule against wet Class 3 scrambling, and redirect the group.
+## [Heading1] Article 2: Preparing a Safe Trip Before Leaving Campus
+What You'll Learn (TL;DR):
+* The non-negotiable baseline standards for leader certification, standardized medical kits, and our substance-free policy.
+* How pre-trip screening, itinerary sharing, and member briefings eliminate preventable trail emergencies.
+* How redundant navigation and satellite comms protect your safety margin when cell service disappears.
+## [Heading2] Baseline Leader Readiness: Training, Med Kits, and Substance Standards
+Scenario Hook: A "short, easy" two-mile local hike turns serious when a hiker slips on a wet root and slices their forearm open—and the leader realizes the first aid kit was left in someone else's dorm room.
+Definitions:
+Baseline Readiness: The non-negotiable training, medical gear, and behavioral standards maintained before any trip is scheduled, ensuring every leader starts from a dependable safety floor.
+Practical Application: Emergencies never give you time to look up basic first aid or wonder what is inside a pouch. Standardizing all three club kits means any E-Board member can grab a kit and immediately know where supplies are, and handing them off during weekly E-Board meetings eliminates gear falling through the cracks.
+HARD RULE: CERTIFICATIONS AND TRAINING
+* ALWAYS certify every new leader in Outdoor First Aid (SurvivalMed).* ALWAYS conduct internal first aid and scenario training once a semester.
+HARD RULE: MEDICAL GEAR MANAGEMENT
+* ALWAYS maintain three standardized medical kits.* ALWAYS assign one team member to collect the kits after each hike during the E-Board meeting and hand them off to the next week's leaders.* Leaders MUST carry the first aid kit on any activity, no matter how small.
+HARD RULE: DRUG POLICY
+* ENFORCE A STRICT BAN on alcohol and substance use from first pickup to last dropoff.
+Tie-Back: Baseline readiness is the foundation of your Margin for Error—without training, a med kit, and clear-headed leaders, minor trail mishaps escalate rapidly under the Rule of Three.
+## [Heading2] Screening Members and Sharing the Plan
+Scenario Hook: Halfway up a strenuous winter peak, a member mentions they have never hiked more than two miles before—and reveals a severe peanut allergy right as everyone pulls out trail mix.
+Definitions:
+Member Screening: Verifying participant experience, fitness, and medical/dietary needs before departure so the group matches the objective difficulty of the trip.
+Itinerary Distribution: The safety-net practice of putting exact trip routes, times, and locations in the hands of outside contacts (Club Sports and parents) so someone knows where to look if a group goes overdue.
+Practical Application: Screen honestly before confirming spots on hard trips—saying "try an easier hike first" protects both the individual and the whole group's safety margin. Once the roster is locked, review every dietary intake form so leaders know about food allergies and medications before packing food or leaving campus.
+HARD RULE: MEMBER SCREENING
+* ALWAYS check for relevant experience before placing members on a hard trip.* Once members are committed, ALWAYS use the detailed dietary intake form to learn how to deal with people's food allergies and any medications they take.
+HARD RULE: ITINERARY DISTRIBUTION
+* ALWAYS send the most up-to-date itinerary to Club Sports the Friday before leaving.* ALWAYS tell members to send the itinerary to their parents at the pre-trip meeting.
+Tie-Back: Accurate itineraries only work if E-Board updates them when plans change—which connects directly to the Report Deviations rule in Article 3.
+## [Heading2] The Pre-Trip Meeting: Setting Expectations Before the Trailhead
+Scenario Hook: On a crisp fall morning, three members show up in cotton hoodies and running shoes with half a bottle of water each, and nobody knows what to do if they fall behind at a fork.
+Definitions:
+Pre-Trip Meeting: The mandatory pre-departure briefing where leaders align members on environmental hazards, required gear, and open trail communication before anyone gets in a car.
+Practical Application: Keep the briefing concrete and welcoming so beginners feel comfortable asking questions rather than hiding missing gear. Remind members explicitly that speaking up early about cold, blisters, or fatigue helps the whole group. Give every member our Separated Hiker One-Liner: "If you ever get separated from the group, stop on the trail and wait—do not wander or cut off-trail."
+HARD RULE: PRE-TRIP MEETING
+At every pre-trip meeting, leaders MUST:* Inform members about bear, water, and temperature safety.* Remind members to tell the E-Board about any concerns on the trail.* Discuss required gear and clothing.
+Tie-Back: A clear pre-trip meeting turns general body members into Active Followers (Article 1) and prevents avoidable temperature and pacing emergencies (Article 3).
+## [Heading2] Redundant Navigation and Satellite Comms
+Scenario Hook: Your phone battery drops from 40% to 0% in cold weather right as the trail splits in a cell-service dead zone.
+Definitions:
+Redundant Navigation: Carrying both offline digital maps and a physical printed backup so a dead phone, cold battery, or lost cell signal never leaves the group guessing where to go.
+Satellite Communication (Garmin inReach): Two-way satellite messaging and SOS capability used whenever cell coverage is unreliable or absent.
+Practical Application: Do not assume one leader's phone will stay charged or that trailhead cell service will last past the first mile. Print the paper map, verify every E-Board member has the offline download saved before leaving Wi-Fi, and pack the Garmin inReach charged and accessible.
+HARD RULE: NAVIGATION PREPARATION
+* ALWAYS print the AllTrails map for every hike.* Each E-Board member MUST download the AllTrails map before the trip.
+HARD RULE: GARMIN INREACH MANDATE
+* MANDATE that a Garmin inReach be brought on all camping trips and on any day trip out of range of cell service.
+Tie-Back: Having both printed maps and a Garmin inReach is what makes the Emergency Action Plan and SOS protocols in Article 3 possible when cell towers disappear.
+## [Heading2] Test Yourself: What Would You Do?
+Scenario 1: You are leading a quick 1-mile sunset walk at a nearby park and a co-leader says, "We don't need to grab a med kit for this." Answer: Enforce the Medical Gear Management Hard Rule—leaders must carry the first aid kit on any activity, no matter how small.
+Scenario 2: Two days before a hard 12-mile mountain trip, a brand-new member signs up with no prior hiking experience. Answer: Apply the Member Screening rule—check relevant experience before placing them on a hard trip, and steer them toward an appropriate starter trip to protect the group's safety margin.
+## [Heading1] Article 3: Running the Trail and Handling Emergencies
+What You'll Learn (TL;DR):
+* How to manage driving fatigue, cell blackout areas, trailhead checks, and realistic AllTrails hike time estimates.
+* How Expedition Behavior (Front and Caboose) and four practical Accordion Effect fixes keep the group together.
+* Concrete field mechanics for heat loss, lightning, and stream crossings—plus our full Emergency Action Plan (EAP) and Evacuation Criteria.
+## [Heading2] Getting There Safely: Driving Fatigue and Blackout Comms
+Scenario Hook: It is 9:30 PM on the drive back from a long mountain weekend, the highway is dark, and the driver has been behind the wheel for three straight hours while the rest of the car is asleep.
+Definitions:
+Transit Risk: The reality that driving to and from trailheads is often the highest-probability objective hazard on any outdoor trip, magnified by post-hike fatigue.
+Blackout Area: A stretch of road or trailhead with zero cell reception where caravan vehicles or leaders cannot call or text each other normally.
+Practical Application: Treat driving as an active leadership phase, not downtime. Practice Self-Leadership (Article 1) by admitting early when you are drowsy, and agree on vehicle meeting points, turn-by-turn directions, and check-in plans before entering a blackout zone.
+HARD RULE: TIRED DRIVERS
+* ENFORCE a driving break every two hours to avoid tiredness.* REQUIRE any driver who is too tired to drive to swap with another licensed driver.
+HARD RULE: BLACKOUT COMMUNICATION PROTOCOL
+* ALWAYS establish a standardized communication plan for driving and communicating in blackout areas.
+Tie-Back: Swapping tired drivers and planning blackout comms keeps your safety margin intact from first pickup to last dropoff.
+## [Heading2] Trailhead Launch: Lights, Time Estimates, and Turnaround Times
+Scenario Hook: A camping hike leaves at 1:00 PM without a set turnaround time; by 5:00 PM the sun is dropping fast and two hikers realize their headlamps are still back in their tents.
+Definitions:
+Turnaround Time: A pre-agreed clock deadline at which the entire group turns back toward the trailhead or camp—regardless of how close the summit or destination is—to guarantee returning with daylight and margin to spare.
+Practical Application: To estimate realistic hike duration when setting your turnaround time, use the highest AllTrails time estimate for the route and add extra buffer time for breaks, regrouping, and dilly-dallying in between. Confirm every member physically has their headlamp before stepping onto the trail on camping hikes.
+HARD RULE: TRAILHEAD CHECK
+Before leaving the trailhead:* ALWAYS ensure every member has a headlamp or light on any camping trip hike.* ALWAYS discuss and set a turnaround time at the trailhead.
+Tie-Back: Setting a firm turnaround time at the trailhead defeats the Consistency (Sunk Cost) FACETS trap hours later when everyone is tempted to push past sunset.
+## [Heading2] Group Management on the Trail: Expedition Behavior and the Accordion Effect
+Scenario Hook: The front of the hike hits a trail junction, rests for ten minutes, and starts walking the exact second the caboose catches up—leaving the back hikers exhausted and falling further behind after every climb.
+Definitions:
+Expedition Behavior: Putting the group's safety, cohesion, and shared success ahead of individual ego—starting on the trail with structured Front and Caboose leadership.
+The Accordion Effect: The pacing breakdown that happens when faster hikers rest at the front and resume moving the moment slower hikers arrive, depriving the back of the group of any real recovery time and stretching the line further apart.
+Practical Application: Front and caboose positioning lets E-Board monitor both ends of the group and spot early fatigue (Error #1). To solve The Accordion Effect, choose the option that best fits the trail and group:
+Give the caboose a real rest: Wait an extra 3 to 5 minutes after the back of the group catches up before moving again so everyone actually recovers.
+Put a steady pace-setter near the front: Have a moderate-paced hiker walk right behind the front leader so the front naturally matches the group's real pace.
+Use shorter, more frequent regroups: Pause briefly every 15 to 20 minutes or at obvious landmarks instead of letting a massive gap open up.
+Give fast hikers a bounded outlet (when safe): On clear, low-risk trails, let antsy front hikers explore a short, clearly defined side spur or loop back to the caboose rather than stretching the main line.
+HARD RULE: E-BOARD POSITIONING
+* ENFORCE a front and caboose E-Board member on every hike.* If there is only one E-Board member on a hike, STAY TOWARD THE BACK BY DEFAULT and move to the front to direct the group at trail forks or difficult navigation points.
+HARD RULE: GROUP PACING
+* Based on E-Board discretion, the front group may wait at trail forks for the rest of the group to catch up.* IF HIKING IN THE DARK: Keep the entire group together regardless of speed and call waits frequently.
+HARD RULE: REPORT DEVIATIONS
+* Whenever deviating from the itinerary in a significant way (such as a changed trail or campsite), ALWAYS send the updated plans to the E-Board chat.
+Tie-Back: Active Front/Caboose management is how you spot small problems early in Step 4 of the Decision Loop—and keeping the E-Board chat updated ensures our Article 2 itinerary safety net stays accurate.
+## [Heading2] Managing Objective Trail Hazards: Heat Loss, Lightning, and Water Crossings
+Scenario Hook: A hiker sweats heavily through their fleece on a steep climb, stops on a windy summit without adding a shell, and starts fumbling with their zipper twenty minutes later while dark storm clouds build on the horizon.
+Definitions:
+Thermoregulation: Managing how the body gains and loses heat to prevent hypothermia or heat exhaustion. The body loses heat through 4 Heat-Loss Pathways:
+Conduction: Heat lost through direct contact with cold surfaces (like sitting on bare snow or wet rock instead of a pack or foam pad).
+Convection: Wind stripping warm air away from the body (blocked by putting on a wind or rain shell early).
+Evaporation: Sweat or wet clothes pulling heat off the skin as moisture evaporates (prevented by avoiding cotton and following "Be Bold, Start Cold"—shedding layers before sweating uphill).
+Radiation: Heat escaping from uncovered skin (reduced by wearing a warm hat and neck layer when stopped).
+Early Hypothermia ("The Umbles"): The classic early warning signs that cold is impairing a hiker's brain and coordination—stumbles, mumbles, fumbles, and grumbles.
+The 30/30 Lightning Rule: A storm-safety threshold stating that if thunder follows lightning by 30 seconds or less, lightning is close enough to strike and the group must move to safer lower terrain immediately—waiting 30 full minutes after the last thunder before returning to exposed ground.
+Practical Application:
+Cold and Wet: Coach members to start hikes slightly cool so they do not sweat through base layers, throw on shells immediately at windy rest stops, and eat/warm up at the very first sign of "the umbles."
+Lightning: Watch building clouds and get off exposed ridges, summits, and open water early—before storms arrive. Avoid isolated tall trees and high points; spread out slightly in uniform low-elevation trees if caught out.
+Stream and River Crossings: Before stepping into moving water, unbuckle pack hip belts and sternum straps so you can ditch the pack instantly if you slip (a buckled pack can pin a hiker underwater). Keep shoes on for traction, use trekking poles or cross together for stability, and turn back if water is fast, deep, or above knee height.
+Tie-Back: Catching evaporative heat loss or building storm clouds early keeps your group firmly in Tolerable Risk rather than triggering an Emergency Action Plan.
+## [Heading2] Emergency Action Plan (EAP) and Evacuation Decision-Making
+Scenario Hook: Three miles from the trailhead, a hiker slips on a descent, hears a pop in their ankle, and cannot put any weight on it while temperatures begin dropping.
+Definitions:
+Emergency Action Plan (EAP): A structured, rehearsed sequence for managing a real injury or medical emergency so one patient never escalates into a group-wide crisis.
+Scene Size-Up: The first-60-seconds check (from Outdoor First Aid) to confirm the area is safe from rockfall, ice, traffic, or lightning before rushing in to help.
+Practical Application — Immediate Role Delegation: Never let every leader crowd around one patient while the rest of the group stands around getting cold and anxious. Split E-Board roles immediately:
+Patient Care Lead: Runs hands-on assessment and treatment using the standardized medical kit, keeping the patient warm, calm, and stabilized.
+Group Manager: Moves all other members to a safe spot, gets them into warm layers, hands out food and water, sets up shelter if needed, and keeps morale steady. Unmanaged bystanders are the fastest way a single injury turns into multiple hypothermia cases.
+Comms and Scribe: Logs the timeline, vitals, symptoms, and treatments; manages phone or Garmin inReach messaging; and updates the E-Board chat (and emergency services if triggered).
+Solo E-Board Fallback: Focus on Patient Care and critical calls while immediately assigning a calm, capable general body member (Active Follower) to act as Group Manager or Scribe.
+Option
+When to Choose It
+Immediate Actions
+Treat and Continue
+Minor, fully stabilized issue (blister, mild scrape) with zero threat to safety margin.
+Document internally, monitor closely, and adjust pacing if needed.
+Self-Evacuate (Bail Out)
+Patient can move safely with assistance or a lightened pack, condition needs clinic care or rest, or continuing would erase your safety margin.
+Distribute the patient's pack weight among the group, escort out with E-Board support, and send the updated deviation plan to the E-Board chat.
+Trigger Garmin inReach SOS / Call 911
+Life-, limb-, or eyesight-threatening emergency; non-ambulatory patient; rapidly deteriorating vitals; suspected head/spine trauma; severe hypothermia; or imminent environmental danger.
+Activate SOS immediately—do not wait until dark hoping it improves. Prepare shelter and insulation for a long wait, keep the Group Manager caring for bystanders, and maintain clear comms.
+What to Send Over Garmin inReach: Keep emergency messages concise and actionable: (1) Exact GPS coordinates or trail location, (2) Nature of injury/illness and patient status (awake, breathing, mobile or non-ambulatory), (3) Total group size, (4) Available shelter, warmth, food, and water, and (5) Current weather and remaining daylight.
+Tie-Back: Every emergency or bail-out feeds directly into the post-trip Incident Reporting and Review process in Article 4 so the whole club learns from it.
+## [Heading2] Test Yourself: What Would You Do?
+Scenario 1: You are hiking out 30 minutes after sunset and faster hikers start pulling ahead because they want to reach the vans sooner. Answer: Enforce the Group Pacing Hard Rule—when hiking in the dark, keep the entire group together regardless of speed and call waits frequently.
+Scenario 2: Two leaders are with a group of ten when a member twists their knee and cannot walk. Answer: Complete a quick Scene Size-Up, immediately split roles (Leader 1 = Patient Care Lead; Leader 2 = Group Manager getting the other nine hikers warm and fed, plus assigning a calm Active Follower as Scribe), and evaluate Garmin inReach SOS since the patient is non-ambulatory.
+## [Heading1] Article 4: Camp Culture, Stewardship, and Learning From Every Trip
+What You'll Learn (TL;DR):
+* Concrete trail and camp habits (Practical Leave No Trace) that protect the places we hike and camp.
+* What to expect as group dynamics shift on multi-day trips, how to prevent friction before Storming hits, and how to handle a Morale Dip.
+* How Nighttime Sidebars, Appreciative Debriefing, optional SBI feedback, and Incident Reviews stop Normalization of Deviance.
+## [Heading2] Practical Field Stewardship (Leave No Trace in Action)
+Scenario Hook: At lunch, a member tosses an apple core into the bushes saying "it's biodegradable," and at camp someone starts washing a soapy pot directly in the stream everyone is filtering drinking water from.
+Definitions:
+Practical Field Stewardship (Leave No Trace): Protecting trails, water, wildlife, and campsites through concrete, everyday field habits rather than memorized slogans.
+Cathole: A 6-to-8-inch-deep hole dug at least 200 feet from water, trails, and camp for burying human waste when no privy exists.
+Gray Water: Used dishwashing or cooking water that must be strained of food scraps and scattered at least 200 feet away from lakes and streams.
+Practical Application — On the Trail:
+Walk through mud, not around it: Stepping around puddles widens trails and kills fragile plants. Stay single-file in the middle of the trail even when wet.
+Pack out everything—including "biodegradable" scraps: Banana peels, orange rinds, apple cores, and nut shells take months or years to decompose and attract wildlife to human food. If you carried it in, carry it out.
+Yield and keep noise reasonable: Step aside on durable ground (rock or dirt, not plants) when letting others pass, and use headphones instead of speakers.
+Practical Application — Around Camp, Water, and Waste:
+Camp on durable surfaces: Pitch tents on established pads, bare dirt, rock, or gravel—never on fragile alpine vegetation or within 200 feet (about 70 adult steps) of water.
+Human waste: Dig catholes 6 to 8 inches deep at least 200 feet from water, trails, and camp; bury waste completely and pack out toilet paper and hygiene products in a sealed bag unless local rules explicitly allow burying plain TP.
+Dishwashing: Carry water 200 feet from lakes/streams, use biodegradable soap sparingly (or none), strain food bits into your trash bag, and scatter gray water widely over soil.
+Food and wildlife: Store all food, trash, and scented items (toothpaste, lip balm, sunscreen) properly overnight (bear canister, bear box, or proper bear hang), never feed wildlife, and keep a wide distance.
+Campfires: Use existing fire rings only where permitted, burn only small dead-and-down wood from the ground, and drown fires with water and stir until ashes are cold to the touch before sleeping or leaving.
+Tie-Back: Modeling clean food storage and water practices at camp backs up your Article 2 pre-trip bear and water briefings and keeps wildlife encounters from becoming objective hazards.
+## [Heading2] Group Dynamics: Pre-Storming Conversations and the Morale Dip
+Scenario Hook: On Day 2 of a cold, damp camping trip, everyone is snappy, camp chores are getting ignored, and two hikers are frustrated about how slow the group moved all afternoon.
+Definitions:
+Group Development (Forming, Storming, Norming, Performing): The predictable cycle groups move through on multi-day or demanding trips:
+Forming: Early excitement, politeness, and high energy at the start of the trip.
+Storming: The middle stretch where fatigue, discomfort, or mismatched expectations trigger friction or short tempers.
+Norming: Settling into shared habits and mutual understanding once expectations are clear.
+Performing: Working smoothly together as a cohesive team.
+Morale Dip: A predictable drop in group energy and attitude triggered by tolerable discomfort like cold rain, hunger, fatigue, or a long climb.
+Practical Application:
+Have the key conversations BEFORE Storming hits: Do not wait until everyone is tired and irritated to set expectations. During the upbeat Forming stage (at the pre-trip meeting, trailhead, or first evening in camp), talk openly about pace expectations, sharing camp chores, quiet hours, how people like to be checked on when tired, and how to voice concerns early.
+Manage the Morale Dip early: Spot physical triggers first (snacks, water, warm layers, a quick rest) before frustration turns into subjective hazards like rushing or skipping checks. Acknowledge the discomfort honestly without letting it panic the group, and lean on Expedition Behavior.
+Tie-Back: Preventing friction early and catching morale dips before they spread keeps small annoyances from eroding your safety margin on Day 2 and Day 3.
+## [Heading2] Nighttime Alignment at Camp
+Scenario Hook: Morning arrives at camp and half the E-Board thought wake-up was 6:30 AM while the other half planned to sleep until 7:30 AM, starting the day rushed and behind schedule.
+Definitions:
+Camping Nighttime Sidebar: A brief, mandatory evening E-Board huddle in camp used to align on the next morning's schedule and surface any subtle close calls from the day while details are still fresh.
+Practical Application: Evenings in camp are the ideal window for Consensus decision-making (Article 1). Taking five minutes before bed keeps the E-Board united the next morning and catches small mistakes before they repeat.
+HARD RULE: CAMPING NIGHTTIME SIDEBAR
+* ALWAYS hold an E-Board nighttime sidebar on camping trips to decide the wake-up time and leave time.* ALWAYS discuss any close calls or issues from the day.
+Tie-Back: Reviewing close calls every night stops Error #1 and Error #2 from carrying over into the next day's hike.
+## [Heading2] Closing the Learning Loop: Appreciative Debriefing, Peer Feedback, and Incident Review
+Scenario Hook: A trip returns safely, even though the group almost missed its turnaround time and one hiker got mildly chilled. Because nobody got hurt, it is tempting to shrug it off and move on.
+Definitions:
+Appreciative Debriefing: A structured post-trip reflection that pairs honest safety review with explicit recognition of what the team did well—reinforcing strong judgment, effective Sidebars, and good Expedition Behavior so leaders repeat those habits.
+SBI (Situation–Behavior–Impact): One practical, optional structure for giving clear, non-personal peer-to-peer feedback—anchoring the Situation (when/where), describing the observable Behavior (without guessing motives), and stating the Impact on safety margin or the group.
+Practical Application: Giving constructive feedback to friends on a flat E-Board can feel awkward. There is no single mandatory script—use whatever direct, respectful phrasing fits your team. SBI is simply one helpful tool when a conversation feels tricky:
+Situation: "At the second trail junction this afternoon..."
+Behavior: "...the front group kept hiking for ten minutes before checking back for the caboose."
+Impact: "...which left two tired hikers unsure which fork to take and stretched our group too far apart."
+Pair constructive critique with Appreciative Debriefing so leaders leave knowing both what worked and what to tighten up next time. Most importantly, document every close call honestly so Normalization of Deviance (Article 1) never takes root across the club.
+HARD RULE: INCIDENT REPORTING AND REVIEW
+* ALWAYS hold a post-trip discussion with the whole E-Board after each trip to review incidents.* ALWAYS use the 3-question incident Google Form to document any incidents.
+Tie-Back: Honest post-trip reviews turn every trip's close calls into better judgment for the next semester's E-Board—completing the loop back to Article 1.
+## [Heading2] Test Yourself: What Would You Do?
+Scenario 1: On Day 1 of a 3-day trip, everyone is excited and getting along great, so a co-leader suggests skipping any talk about camp chores or morning pace. Answer: Have those norm-setting conversations now during the Forming stage—before fatigue triggers Storming on Day 2.
+Scenario 2: A trip had a near-miss where the group hiked 20 minutes past dark without calling frequent waits, though nobody got hurt. Answer: Fight Normalization of Deviance—discuss it in the Camping Nighttime Sidebar (if overnight), bring it to the whole-E-Board post-trip discussion, and log it on the 3-question incident Google Form.
+## [Heading1] Appendix: Quick-Reference Hard Rules Summary
+Article
+Rule Name
+Core Mandate (ALWAYS / DO NOT / MANDATE)
+Article 1
+Weather and Route Assessment
+Check weather for go/no-go; DO NOT allow Class 4+ scrambling; DO NOT allow Class 3 if wet or icy; other terrain to individual discretion.
+Article 1
+Conservative Decision-Making
+ALWAYS choose the more conservative option during open debates over safety-relevant decisions (NOLS Protocol).
+Article 1
+Veto Protocol
+Any E-Board member holds unilateral veto; call "Sidebar" (E-Board to E-Board, low/moderate issues); call "[NAME]... Red Light" (immediate pause/veto to E-Board or General Body).
+Article 2
+Certifications and Training
+Certify every new leader in Outdoor First Aid (SurvivalMed); run internal first aid and scenario training once a semester.
+Article 2
+Medical Gear Management
+Maintain 3 standardized medical kits; assign one member to collect/hand off kits at E-Board meetings; leaders MUST carry a kit on every activity, no matter how small.
+Article 2
+Drug Policy
+Strict ban on alcohol and substance use from first pickup to last dropoff.
+Article 2
+Member Screening
+Check relevant experience before hard trips; use detailed dietary intake form for allergies and medications once committed.
+Article 2
+Itinerary Distribution
+Send up-to-date itinerary to Club Sports the Friday before leaving; tell members at pre-trip meeting to send it to parents.
+Article 2
+Pre-Trip Meeting
+Cover bear, water, and temperature safety; remind members to voice trail concerns to E-Board; review required gear and clothing.
+Article 2
+Navigation Preparation
+Print AllTrails map for every hike; every E-Board member MUST download the AllTrails map before the trip.
+Article 2
+Garmin inReach Mandate
+MANDATE a Garmin inReach on all camping trips and any day trip out of cell service range.
+Article 3
+Tired Drivers
+Enforce driving break every 2 hours; require any tired driver to swap with another licensed driver.
+Article 3
+Blackout Communication Protocol
+Establish a standardized plan for driving and communicating in blackout areas.
+Article 3
+Trailhead Check
+Ensure every member has a headlamp/light on camping trip hikes; discuss and set turnaround time at trailhead.
+Article 3
+E-Board Positioning
+Enforce front and caboose E-Board members on every hike; if solo E-Board, stay near back by default and move to front at forks or hard navigation points.
+Article 3
+Group Pacing
+Front group waits at forks at E-Board discretion; IF HIKING IN THE DARK, keep group together regardless of speed and call waits frequently.
+Article 3
+Report Deviations
+Send updated plans to E-Board chat whenever deviating significantly from itinerary (changed trail, campsite, etc.).
+Article 4
+Camping Nighttime Sidebar
+Decide wake-up and leave times; discuss any close calls or issues from the day.
+Article 4
+Incident Reporting and Review
+Hold whole-E-Board post-trip discussion to review incidents; document incidents using the 3-question incident Google Form.

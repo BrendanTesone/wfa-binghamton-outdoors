@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leadership Lessons | Binghamton Outdoors Club</title>
+<meta name="description" content="Five self-paced outdoor leadership lessons covering decision-making, trip preparation, trail management, emergencies, camp culture, and a real-world case study.">
+<meta name="theme-color" content="#005A43">
+<link rel="icon" href="assets/img/boc-logo.png" type="image/png">
+<link rel="stylesheet" href="assets/css/site.css">
+<style>
+  .home-main { padding-top: 32px; }
+  .home-head { margin-bottom: 20px; }
+  .home-head h1 { font-size: clamp(1.6rem, 1.2rem + 1.5vw, 2.2rem); margin: 0 0 6px; }
+  .home-head .sub { color: var(--text-muted); margin: 0; max-width: 64ch; }
+  .home .progress-card { margin-top: 0; box-shadow: var(--shadow-sm); }
+  .home #lessons.section-block { padding-top: 36px; }
+  .card-progress { display: flex; align-items: center; gap: 10px; padding: 0 18px 12px; margin-top: auto; }
+  .card-progress-bar { flex: 1; height: 6px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+  .card-progress-fill { height: 100%; width: 0%; background: var(--accent); border-radius: 999px; transition: width 400ms ease; }
+  .card-progress-label { flex: none; font-size: 0.78em; font-weight: 600; color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .card-completed .card-progress-fill { background: var(--success); }
+  .card-completed .card-progress-label { color: var(--success); }
+  .card-in-progress .card-progress-label { color: var(--primary); }
+  .card-num-exam { font-size: 0.72em; letter-spacing: 0.04em; }
+  .card-footer { margin-top: 0; justify-content: flex-end; }
+</style>
+<script src="assets/js/nav.js" defer></script>
+</head>
+<body class="home">
+<a class="skip-link" href="#lessons">Skip to lessons</a>
+
+<header class="site-nav">
+  <div class="wrap">
+    <a class="brand" href="./"><img class="brand-logo" src="assets/img/boc-logo.png" alt="Binghamton Outdoors Club logo"><span>Binghamton Outdoors Club</span><span class="brand-sub">Leader &amp; Field Training</span></a>
+    <nav class="nav-links" aria-label="Site">
+      <a href="./">Field Medicine</a>
+      <a href="leadership" aria-current="page">Trail Leadership</a>
+      <a href="sim">Field Sims</a>
+      <a href="travel-reimbursement">Trip Forms</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap home-main">
+
+  <div class="home-head">
+    <h1>Leadership Lessons</h1>
+    <p class="sub">5 self-paced outdoor leadership lessons adapting core principles from NOLS (National Outdoor Leadership School) alongside Binghamton Outdoors Club policies and real trip experiences. Pick one to start or continue where you left off.</p>
+  </div>
+
+  <div class="progress-card" id="progress-card">
+    <div>
+      <h2>Your progress</h2>
+      <p>Finish a lesson's quiz to mark it complete.</p>
+      <div class="progress-bar-container" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" aria-labelledby="progress-label"><div class="progress-bar" id="progress-bar"></div></div>
+      <div class="progress-label" id="progress-label">0 of 5 lessons completed</div>
+    </div>
+    <a class="btn" href="leadership/01_How_Leaders_Think" id="continue-btn">Start Lesson 1 →</a>
+  </div>
+
+  <section class="section-block" id="lessons" aria-label="Leadership Lessons">
+    <div class="lesson-grid">
+      <a href="leadership/01_How_Leaders_Think" class="lesson-card" id="card-lead_01">
+        <div class="card-top">
+          <div class="card-num" aria-hidden="true">01</div>
+          <div class="card-meta"><h3>How Great Outdoor Leaders Think</h3><p>Risk vs. reward, FACETS traps, decision loop, flat E-Board roles, Sidebar, and Red Light.</p></div>
+        </div>
+        <div class="card-progress"><div class="card-progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Leadership Lesson 1 progress"><div class="card-progress-fill"></div></div><span class="card-progress-label">0%</span></div>
+        <div class="card-footer"><span class="card-arrow" aria-hidden="true">→</span></div>
+      </a>
+      <a href="leadership/02_Preparing_a_Safe_Trip" class="lesson-card" id="card-lead_02">
+        <div class="card-top">
+          <div class="card-num" aria-hidden="true">02</div>
+          <div class="card-meta"><h3>Preparing a Safe Trip Before Leaving Campus</h3><p>Certifications, med kits, substance-free policy, screening, itineraries, pre-trip meetings, maps, and Garmin inReach.</p></div>
+        </div>
+        <div class="card-progress"><div class="card-progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Leadership Lesson 2 progress"><div class="card-progress-fill"></div></div><span class="card-progress-label">0%</span></div>
+        <div class="card-footer"><span class="card-arrow" aria-hidden="true">→</span></div>
+      </a>
+      <a href="leadership/03_Running_the_Trail" class="lesson-card" id="card-lead_03">
+        <div class="card-top">
+          <div class="card-num" aria-hidden="true">03</div>
+          <div class="card-meta"><h3>Running the Trail and Handling Emergencies</h3><p>Driving safety, turnaround times, group management, trail hazards, EAP roles, evacuation options, and SOS.</p></div>
+        </div>
+        <div class="card-progress"><div class="card-progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Leadership Lesson 3 progress"><div class="card-progress-fill"></div></div><span class="card-progress-label">0%</span></div>
+        <div class="card-footer"><span class="card-arrow" aria-hidden="true">→</span></div>
+      </a>
+      <a href="leadership/04_Camp_Culture_Stewardship" class="lesson-card" id="card-lead_04">
+        <div class="card-top">
+          <div class="card-num" aria-hidden="true">04</div>
+          <div class="card-meta"><h3>Camp Culture, Stewardship, and Learning From Every Trip</h3><p>Leave No Trace, group development, morale dips, nighttime alignment, debriefs, and incident review.</p></div>
+        </div>
+        <div class="card-progress"><div class="card-progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Leadership Lesson 4 progress"><div class="card-progress-fill"></div></div><span class="card-progress-label">0%</span></div>
+        <div class="card-footer"><span class="card-arrow" aria-hidden="true">→</span></div>
+      </a>
+      <a href="leadership/05_Matthew_Potel_Case_Study" class="lesson-card" id="card-lead_05">
+        <div class="card-top">
+          <div class="card-num" aria-hidden="true">05</div>
+          <div class="card-meta"><h3>Case Study: Matthew Potel</h3><p>Chronological timeline tying every turning point back to leadership concepts, standalone rules, and field decisions.</p></div>
+        </div>
+        <div class="card-progress"><div class="card-progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Leadership Lesson 5 progress"><div class="card-progress-fill"></div></div><span class="card-progress-label">0%</span></div>
+        <div class="card-footer"><span class="card-arrow" aria-hidden="true">→</span></div>
+      </a>
+      <a href="leadership-exam" class="lesson-card" id="card-lead-exam">
+        <div class="card-top">
+          <div class="card-num card-num-exam" aria-hidden="true">EXAM</div>
+          <div class="card-meta"><h3>Final Exam</h3><p>24-question exam covering Lessons 1 to 5. Pass mark: 18/24 (75%).</p></div>
+        </div>
+        <div class="card-progress"><div class="card-progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Final Exam progress"><div class="card-progress-fill"></div></div><span class="card-progress-label">0%</span></div>
+        <div class="card-footer"><span class="card-arrow" aria-hidden="true">→</span></div>
+      </a>
+      <a href="leadership-certify" class="lesson-card" id="card-lead-cert">
+        <div class="card-top">
+          <div class="card-num card-num-exam" aria-hidden="true">PDF</div>
+          <div class="card-meta"><h3>Record of Completion</h3><p>Download your 11 × 8.5 printable PDF record for Outdoors Club Leadership Training.</p></div>
+        </div>
+        <div class="card-footer" style="margin-top:auto;"><span class="card-arrow" aria-hidden="true">→</span></div>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="https://github.com/owenriverk/wfa-precourse">Source on GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var lessons = [
+    { id: 'lead_01', num: 1, sections: 8, href: 'leadership/01_How_Leaders_Think', title: 'How Great Outdoor Leaders Think' },
+    { id: 'lead_02', num: 2, sections: 8, href: 'leadership/02_Preparing_a_Safe_Trip', title: 'Preparing a Safe Trip Before Leaving Campus' },
+    { id: 'lead_03', num: 3, sections: 9, href: 'leadership/03_Running_the_Trail', title: 'Running the Trail and Handling Emergencies' },
+    { id: 'lead_04', num: 4, sections: 7, href: 'leadership/04_Camp_Culture_Stewardship', title: 'Camp Culture, Stewardship, and Learning From Every Trip' },
+    { id: 'lead_05', num: 5, sections: 6, href: 'leadership/05_Matthew_Potel_Case_Study', title: 'Case Study: Matthew Potel' }
+  ];
+  var store = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } } };
+  var done = 0, firstInProgress = null, firstIncomplete = null;
+  lessons.forEach(function (l) {
+    var card = document.getElementById('card-' + l.id);
+    var completed = store.get('wfa_completed_' + l.id) === 'true';
+    var score = store.get('wfa_score_' + l.id);
+    var total = store.get('wfa_total_' + l.id) || '10';
+    var visitedCount = 0;
+    try {
+      var visited = JSON.parse(store.get('wfa_sections_' + l.id) || '{}');
+      if (visited && typeof visited === 'object') visitedCount = Object.keys(visited).length;
+    } catch (e) { visitedCount = 0; }
+
+    var pct = 0, label = '0%';
+    if (completed) {
+      done++;
+      pct = 100;
+      label = score ? 'Completed · ' + score + '/' + total : 'Completed';
+      if (card) card.classList.add('card-completed');
+    } else if (score !== null && score !== '') {
+      pct = Math.min(99, Math.round(parseInt(score, 10) / parseInt(total, 10) * 100));
+      label = pct + '% · ' + score + '/' + total;
+      if (card) card.classList.add('card-in-progress');
+      if (!firstInProgress) firstInProgress = l;
+    } else if (visitedCount > 0) {
+      pct = Math.min(90, Math.max(10, Math.round(visitedCount / l.sections * 100)));
+      label = pct + '%';
+      if (card) card.classList.add('card-in-progress');
+      if (!firstInProgress) firstInProgress = l;
+    }
+
+    if (!completed && !firstIncomplete) firstIncomplete = l;
+
+    if (card) {
+      var bar = card.querySelector('.card-progress-bar');
+      var fill = card.querySelector('.card-progress-fill');
+      var lbl = card.querySelector('.card-progress-label');
+      if (bar) bar.setAttribute('aria-valuenow', pct);
+      if (fill) fill.style.width = pct + '%';
+      if (lbl) lbl.textContent = label;
+    }
+  });
+  var overallPct = Math.round(done / lessons.length * 100);
+  document.getElementById('progress-bar').style.width = overallPct + '%';
+  document.querySelector('#progress-card [role="progressbar"]').setAttribute('aria-valuenow', done);
+  document.getElementById('progress-label').textContent = done === lessons.length
+    ? 'All 5 lessons complete'
+    : done + ' of ' + lessons.length + ' lessons completed' + (done ? ' (' + overallPct + '%)' : '');
+  var cont = document.getElementById('continue-btn');
+  var nextLesson = firstInProgress || firstIncomplete;
+  if (done === lessons.length) {
+    cont.href = 'leadership/01_How_Leaders_Think';
+    cont.textContent = 'Review Lesson 1 →';
+  } else if ((done > 0 || firstInProgress) && nextLesson) {
+    cont.href = nextLesson.href;
+    cont.textContent = 'Continue: Lesson ' + nextLesson.num + ' →';
+  }
+  var examCard = document.getElementById('card-lead-exam');
+  if (examCard) {
+    var examRaw = store.get('wfa_leadership_exam');
+    if (examRaw) {
+      try {
+        var ex = JSON.parse(examRaw);
+        if (ex && typeof ex.score === 'number') {
+          var exTotal = ex.total || 24;
+          var exPct = typeof ex.pct === 'number' ? ex.pct : Math.round(ex.score / exTotal * 100);
+          var exBarPct = 0, exLabel = '0%';
+          if (ex.passed) {
+            examCard.classList.add('card-completed');
+            exBarPct = 100;
+            exLabel = 'Passed · ' + ex.score + '/' + exTotal;
+          } else {
+            examCard.classList.add('card-in-progress');
+            exBarPct = Math.min(99, Math.max(0, exPct));
+            exLabel = exPct + '% · ' + ex.score + '/' + exTotal;
+          }
+          var exBar = examCard.querySelector('.card-progress-bar');
+          var exFill = examCard.querySelector('.card-progress-fill');
+          var exLbl = examCard.querySelector('.card-progress-label');
+          if (exBar) exBar.setAttribute('aria-valuenow', exBarPct);
+          if (exFill) exFill.style.width = exBarPct + '%';
+          if (exLbl) exLbl.textContent = exLabel;
+        }
+      } catch (e) { /* malformed storage */ }
+    }
+  }
+})();
+</script>
+<script>
+window.addEventListener('wfa-sync-applied', function () {
+  try {
+    if (!sessionStorage.getItem('wfa_sync_reloaded')) { sessionStorage.setItem('wfa_sync_reloaded', '1'); location.reload(); }
+  } catch (e) { /* storage unavailable */ }
+});
+</script>
+</body>
+</html>

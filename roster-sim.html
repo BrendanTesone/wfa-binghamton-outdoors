@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roster Builder Practice: Roster Lessons | Binghamton Outdoors Club</title>
+<meta name="description" content="Interactive Green, Yellow, and Red roster builder practice for Binghamton Outdoors Club trip leaders.">
+<meta name="theme-color" content="#005A43">
+<link rel="icon" href="assets/img/boc-logo.png" type="image/png">
+<link rel="stylesheet" href="assets/css/site.css">
+<style>
+  .sim-main { max-width: 1120px; padding-top: 28px; padding-bottom: 24px; }
+
+  .sim-head { margin-bottom: 18px; }
+  .sim-head h1 { font-size: clamp(1.65rem, 1.2rem + 1.4vw, 2.25rem); margin: 0; }
+
+  /* Live dashboard */
+  .roster-dash {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    margin: 0 0 16px;
+    box-shadow: var(--shadow);
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .dash-stat {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 8px 11px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    transition: background var(--ease), border-color var(--ease);
+  }
+  .dash-label {
+    font-size: 0.72em;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+  }
+  .dash-val {
+    font-size: 1.08em;
+    font-weight: 750;
+    color: var(--text);
+    line-height: 1.25;
+  }
+  .dash-note {
+    font-size: 0.76em;
+    color: var(--text-muted);
+    line-height: 1.3;
+  }
+  .dash-stat.is-good { background: var(--success-bg); border-color: var(--success-border); }
+  .dash-stat.is-good .dash-val { color: var(--success); }
+  .dash-stat.is-warn { background: var(--warning-bg); border-color: var(--warning-border); }
+  .dash-stat.is-warn .dash-val { color: var(--warning); }
+  .dash-stat.is-over { background: var(--danger-bg); border-color: var(--danger-border); }
+  .dash-stat.is-over .dash-val { color: var(--danger); }
+
+  @media (max-width: 1000px) {
+    .roster-dash { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 600px) {
+    .roster-dash {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      padding: 10px 12px;
+    }
+  }
+
+  /* GroupMe poll summary card */
+  .gm-poll {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin: 0 0 12px;
+    box-shadow: var(--shadow-sm);
+    max-width: 640px;
+  }
+  .gm-poll-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .gm-poll-title {
+    margin: 0;
+    font-size: 0.96em;
+    font-weight: 750;
+    color: var(--text);
+  }
+  .gm-poll-meta {
+    font-size: 0.78em;
+    font-weight: 600;
+    color: var(--text-muted);
+    letter-spacing: 0.02em;
+  }
+  .gm-poll-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 9px;
+  }
+  .gm-poll-opt {
+    display: grid;
+    gap: 4px;
+  }
+  .gm-poll-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 0.89em;
+  }
+  .gm-poll-label {
+    font-weight: 700;
+    color: var(--text);
+  }
+  .gm-poll-count {
+    font-size: 0.82em;
+    font-weight: 700;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .gm-poll-bar {
+    height: 7px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .gm-poll-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: var(--primary);
+  }
+  .gm-poll-opt.is-drive .gm-poll-fill { background: var(--success); }
+  .gm-poll-opt.is-no .gm-poll-fill { background: var(--text-faint); }
+  .gm-poll-voters {
+    font-size: 0.83em;
+    color: var(--text-muted);
+    line-height: 1.35;
+  }
+  .gm-poll-opt.is-no .gm-poll-voters {
+    font-style: italic;
+  }
+
+  /* Table section headings */
+  .table-section { margin: 0 0 22px; }
+  .table-section h2 { font-size: 1.12em; margin: 0 0 4px; color: var(--primary); }
+  .table-section .table-sub { margin: 0 0 10px; font-size: 0.9em; color: var(--text-muted); }
+
+  /* Roster table */
+  .roster-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--shadow-sm);
+  }
+  .roster-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0;
+    border: 0;
+    font-size: 0.88em;
+    min-width: 820px;
+  }
+  .roster-table th {
+    background: var(--surface-2);
+    color: var(--text);
+    font-weight: 700;
+    padding: 10px 10px;
+    border-bottom: 2px solid var(--border-strong);
+    white-space: nowrap;
+    font-size: 0.86em;
+  }
+  .roster-table td {
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+    transition: background var(--ease);
+  }
+  .roster-table tbody tr:nth-child(even) td { background: transparent; }
+
+  .roster-table tr.status-green td { background: #ECF9F1; }
+  .roster-table tr.status-yellow td { background: #FFFBEA; }
+  .roster-table tr.status-red td { background: #FEF2F2; }
+
+  .roster-table tr.status-green td:first-child { box-shadow: inset 4px 0 0 var(--success); }
+  .roster-table tr.status-yellow td:first-child { box-shadow: inset 4px 0 0 #D97706; }
+  .roster-table tr.status-red td:first-child { box-shadow: inset 4px 0 0 var(--danger); }
+
+  .col-ts { color: var(--text-muted); white-space: nowrap; font-variant-numeric: tabular-nums; font-size: 0.9em; }
+  .col-name { font-weight: 650; color: var(--text); white-space: nowrap; }
+  .col-email { font-family: var(--font-mono); font-size: 0.86em; color: var(--text-muted); white-space: nowrap; }
+  .col-prio { font-weight: 700; text-align: center; font-variant-numeric: tabular-nums; }
+
+  /* Compact pills inside table */
+  .tag-pill {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.8em;
+    font-weight: 700;
+    line-height: 1.45;
+    white-space: nowrap;
+    border: 1px solid transparent;
+  }
+  .tag-eboard { background: #E4F3EC; color: var(--primary-strong); border-color: #A8D7BE; }
+  .tag-member { background: var(--surface-2); color: var(--text-muted); border-color: var(--border); }
+  .tag-driver { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .tag-first { background: #E0F2FE; color: #075985; border-color: #BAE6FD; }
+  .tag-no { color: var(--text-faint); }
+
+  /* Row status segmented control */
+  .status-toggle {
+    display: inline-flex;
+    gap: 4px;
+    background: rgba(255, 255, 255, 0.85);
+    padding: 3px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+  .st-btn {
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 0.82em;
+    font-weight: 700;
+    padding: 5px 9px;
+    border-radius: 6px;
+    cursor: pointer;
+    line-height: 1.2;
+    transition: background var(--ease), color var(--ease), border-color var(--ease);
+  }
+  .st-btn:hover { background: var(--surface-2); color: var(--text); }
+  .st-btn.is-green[aria-pressed="true"] {
+    background: var(--success);
+    color: #fff;
+    border-color: var(--success);
+  }
+  .st-btn.is-yellow[aria-pressed="true"] {
+    background: #D97706;
+    color: #fff;
+    border-color: #D97706;
+  }
+  .st-btn.is-red[aria-pressed="true"] {
+    background: var(--danger);
+    color: #fff;
+    border-color: var(--danger);
+  }
+
+  /* Simulated Roster Template 2026 */
+  .template-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  .template-header .table-sub { margin: 0; }
+  .template-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .th-sub {
+    display: block;
+    font-size: 0.78em;
+    font-weight: 500;
+    color: var(--text-muted);
+    margin-top: 2px;
+    white-space: normal;
+  }
+  .th-sub.is-warn { color: #B45309; }
+  .col-auto {
+    color: var(--text);
+    white-space: nowrap;
+  }
+  .col-travel {
+    font-weight: 600;
+    color: var(--text);
+    white-space: nowrap;
+  }
+  .roster-table tr.roster-empty td {
+    text-align: center;
+    padding: 22px 14px;
+    color: var(--text-muted);
+    font-style: italic;
+    background: var(--bg);
+  }
+
+  /* Action buttons */
+  .sim-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin: 18px 0 22px;
+  }
+
+  /* Validation feedback panel */
+  .feedback-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    margin: 18px 0 12px;
+    box-shadow: var(--shadow-sm);
+  }
+  .feedback-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 16px;
+    border-radius: var(--radius-sm);
+    margin-bottom: 16px;
+    border: 1px solid;
+  }
+  .feedback-banner.all-pass {
+    background: var(--success-bg);
+    border-color: var(--success-border);
+    color: var(--success);
+  }
+  .feedback-banner.has-issues {
+    background: var(--danger-bg);
+    border-color: var(--danger-border);
+    color: var(--danger);
+  }
+  .feedback-banner h3 {
+    margin: 0;
+    font-size: 1.15em;
+    color: inherit;
+  }
+  .feedback-banner p {
+    margin: 0;
+    font-size: 0.92em;
+    color: var(--text);
+  }
+
+  .rule-results {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+  }
+  .rule-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 12px 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    border-left-width: 4px;
+    font-size: 0.93em;
+  }
+  .rule-item.pass {
+    background: var(--success-bg);
+    border-color: var(--success-border);
+    border-left-color: var(--success);
+  }
+  .rule-item.fail {
+    background: var(--danger-bg);
+    border-color: var(--danger-border);
+    border-left-color: var(--danger);
+  }
+  .rule-icon {
+    flex: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.85em;
+    margin-top: 1px;
+  }
+  .rule-item.pass .rule-icon { background: var(--success); color: #fff; }
+  .rule-item.fail .rule-icon { background: var(--danger); color: #fff; }
+  .rule-body strong { display: block; margin-bottom: 2px; color: var(--text); }
+  .rule-body p { margin: 0; color: var(--text-muted); }
+  .rule-body .coach-note {
+    margin-top: 5px;
+    color: var(--primary-strong);
+    font-size: 0.92em;
+  }
+</style>
+<script src="assets/js/nav.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-nav">
+  <div class="wrap">
+    <a class="brand" href="./"><img class="brand-logo" src="assets/img/boc-logo.png" alt="Binghamton Outdoors Club logo"><span>Binghamton Outdoors Club Training</span></a>
+    <nav class="nav-links" aria-label="Site">
+      <a href="first-aid">WFA Field Medicine Course</a>
+      <a href="leadership">NOLS Leadership Course</a>
+      <a href="sim">Field Sims</a>
+      <a href="travel-reimbursement" aria-current="page">Trip Forms</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap sim-main" id="main">
+
+  <nav class="forms-switcher" aria-label="Trip Forms sections">
+    <a href="travel-reimbursement">Gas Forms</a>
+    <a href="roster" aria-current="page">Roster Lessons</a>
+  </nav>
+
+  <nav class="travel-steps" aria-label="Roster Lessons steps">
+    <a href="roster">1. Instruction</a>
+    <a href="roster-quiz">2. Quiz</a>
+    <a href="roster-sim" aria-current="page">3. Practice</a>
+  </nav>
+
+  <div class="sim-head">
+    <h1>Green / Yellow / Red Roster Builder</h1>
+  </div>
+
+  <!-- Live dashboard -->
+  <section class="roster-dash" aria-label="Live roster counters" aria-live="polite">
+    <div class="dash-stat" id="stat-unassigned">
+      <span class="dash-label">Unassigned</span>
+      <span class="dash-val" id="val-unassigned">18</span>
+      <span class="dash-note" id="note-unassigned">Everyone needs a color</span>
+    </div>
+    <div class="dash-stat" id="stat-drivers">
+      <span class="dash-label">Drivers &middot; Capacity</span>
+      <span class="dash-val" id="val-drivers">2 &middot; 10 seats</span>
+      <span class="dash-note" id="note-drivers">0 / 2 drivers Green</span>
+    </div>
+    <div class="dash-stat" id="stat-green">
+      <span class="dash-label">Green (Going)</span>
+      <span class="dash-val" id="val-green">0 / 10</span>
+      <span class="dash-note" id="note-green">Need 10 going</span>
+    </div>
+    <div class="dash-stat" id="stat-yellow">
+      <span class="dash-label">Yellow (Waitlist)</span>
+      <span class="dash-val" id="val-yellow">0 / 5</span>
+      <span class="dash-note" id="note-yellow">Target 5 waitlisted</span>
+    </div>
+    <div class="dash-stat" id="stat-red">
+      <span class="dash-label">Red (Not Going)</span>
+      <span class="dash-val" id="val-red">0</span>
+      <span class="dash-note" id="note-red">Target 3 cut</span>
+    </div>
+  </section>
+
+  <!-- E-Board poll -->
+  <section class="table-section" aria-labelledby="eboard-heading">
+    <h2 id="eboard-heading">E-Board GroupMe poll</h2>
+    <div class="gm-poll" id="eboard-poll-card" aria-label="E-Board GroupMe poll summary"></div>
+    <p class="table-sub">Assign colors below to the E-Board members who answered Yes or Yes and driving. Tip: E-Board drivers and non-drivers go Green first.</p>
+    <div class="roster-wrap">
+      <table class="roster-table" aria-label="E-Board GroupMe poll respondents">
+        <thead>
+          <tr>
+            <th>Timestamp</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Driver?</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="eboard-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- General-body respondent sheet -->
+  <section class="table-section" aria-labelledby="gb-heading">
+    <h2 id="gb-heading">General-body respondent sheet</h2>
+    <p class="table-sub">General-body members, including the commitment-form driver. Tip: after the drivers and E-Board, Green the first-timers, then returning members by priority. Then the 5 Yellows, then Red for everyone else.</p>
+    <div class="roster-wrap">
+      <table class="roster-table" aria-label="Jones Park Hike practice general-body respondents">
+        <thead>
+          <tr>
+            <th>Timestamp</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Driver?</th>
+            <th>First Trip?</th>
+            <th style="text-align:center;">Priority</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="roster-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Simulated Roster Template 2026 -->
+  <section class="table-section" aria-labelledby="sim-roster-heading">
+    <div class="template-header">
+      <div>
+        <h2 id="sim-roster-heading">Simulated Roster (Roster Template 2026)</h2>
+        <p class="table-sub">Preview of the outgoing Club Sports sheet. Click Build Roster to clear this table and pull Green (Going) rows first, then Yellow (Waitlist) rows from both tables above.</p>
+      </div>
+      <div class="template-actions">
+        <button type="button" class="btn" id="btn-build-roster">Build Roster (Move Green &amp; Yellow)</button>
+        <button type="button" class="btn ghost" id="btn-clear-roster">Clear Roster</button>
+      </div>
+    </div>
+    <div class="roster-wrap">
+      <table class="roster-table" aria-label="Simulated Roster Template 2026">
+        <thead>
+          <tr>
+            <th>Full Name<span class="th-sub">Col A</span></th>
+            <th>First Name<span class="th-sub">Col B (auto-filled)</span></th>
+            <th>Last Name<span class="th-sub">Col C (auto-filled)</span></th>
+            <th>Email<span class="th-sub is-warn">Col D (delete before emailing Club Sports)</span></th>
+            <th>Travel Roster Name<span class="th-sub">Col E (auto-filled)</span></th>
+            <th>Driver?<span class="th-sub">Col F</span></th>
+          </tr>
+        </thead>
+        <tbody id="sim-roster-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Action buttons -->
+  <div class="sim-actions">
+    <button type="button" class="btn lg" id="btn-check">Check Roster</button>
+    <button type="button" class="btn secondary" id="btn-ideal">Fill in everything</button>
+    <button type="button" class="btn ghost" id="btn-reset">Reset everything</button>
+  </div>
+
+  <!-- Feedback panel -->
+  <section class="feedback-panel" id="feedback-panel" hidden aria-live="polite"></section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="https://github.com/owenriverk/wfa-precourse">Source on GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var CAPACITY_PER_DRIVER = 5;
+  var TARGET_WAITLIST = 5;
+
+  // 18 fictional practice respondents (chronological order, starting Unassigned)
+  var RESPONDENTS = [
+    { id: 1,  ts: 'Mon 7:02 PM', order: 1,  name: 'Maya Chen',       email: 'mchen42@binghamton.edu',   role: 'E-Board', driver: true,  firstTrip: false, priority: 6, gender: 'F' },
+    { id: 2,  ts: 'Mon 7:05 PM', order: 2,  name: 'Tessa Gallagher', email: 'tgallag5@binghamton.edu',  role: 'E-Board', driver: false, firstTrip: false, priority: 7, gender: 'F' },
+    { id: 3,  ts: 'Mon 7:09 PM', order: 3,  name: 'Omar Al-Mansoor', email: 'oalmans2@binghamton.edu',  role: 'E-Board', driver: false, firstTrip: false, priority: 5, gender: 'M' },
+    { id: 4,  ts: 'Mon 7:12 PM', order: 4,  name: 'Hannah Kowalski', email: 'hkowals4@binghamton.edu',  role: 'Member',  driver: false, firstTrip: false, priority: 5, gender: 'F' },
+    { id: 5,  ts: 'Mon 7:15 PM', order: 5,  name: 'Devon Brooks',    email: 'dbrooks18@binghamton.edu', role: 'Member',  driver: true,  firstTrip: false, priority: 4, gender: 'M' },
+    { id: 6,  ts: 'Mon 7:19 PM', order: 6,  name: 'Priya Nair',      email: 'pnair11@binghamton.edu',   role: 'Member',  driver: false, firstTrip: true,  priority: 1, gender: 'F' },
+    { id: 7,  ts: 'Mon 7:24 PM', order: 7,  name: 'Lucas Morales',   email: 'lmorale9@binghamton.edu',  role: 'Member',  driver: false, firstTrip: true,  priority: 1, gender: 'M' },
+    { id: 8,  ts: 'Mon 7:28 PM', order: 8,  name: 'Jordan Patel',    email: 'jpatel83@binghamton.edu',  role: 'Member',  driver: false, firstTrip: false, priority: 4, gender: 'M' },
+    { id: 9,  ts: 'Mon 7:31 PM', order: 9,  name: 'Chloe Okafor',    email: 'cokafor3@binghamton.edu',  role: 'Member',  driver: false, firstTrip: true,  priority: 1, gender: 'F' },
+    { id: 10, ts: 'Mon 7:36 PM', order: 10, name: 'Caleb Foster',    email: 'cfoster21@binghamton.edu', role: 'Member',  driver: false, firstTrip: false, priority: 3, gender: 'M' },
+    { id: 11, ts: 'Mon 7:42 PM', order: 11, name: 'Ethan Park',      email: 'epark27@binghamton.edu',   role: 'Member',  driver: false, firstTrip: true,  priority: 1, gender: 'M' },
+    { id: 12, ts: 'Mon 7:48 PM', order: 12, name: 'Gabe Sullivan',   email: 'gsulliv8@binghamton.edu',  role: 'Member',  driver: false, firstTrip: false, priority: 2, gender: 'M' },
+    { id: 13, ts: 'Mon 7:55 PM', order: 13, name: 'Sofia Delgado',   email: 'sdelgad6@binghamton.edu',  role: 'Member',  driver: false, firstTrip: false, priority: 4, gender: 'F' },
+    { id: 14, ts: 'Mon 8:04 PM', order: 14, name: 'Naomi Sato',      email: 'nsato14@binghamton.edu',   role: 'Member',  driver: false, firstTrip: false, priority: 3, gender: 'F' },
+    { id: 15, ts: 'Mon 8:11 PM', order: 15, name: 'Rachel Lin',      email: 'rlin52@binghamton.edu',    role: 'Member',  driver: false, firstTrip: false, priority: 2, gender: 'F' },
+    { id: 16, ts: 'Mon 8:22 PM', order: 16, name: 'Tyler Nguyen',    email: 'tnguyen39@binghamton.edu', role: 'Member',  driver: false, firstTrip: false, priority: 1, gender: 'M' },
+    { id: 17, ts: 'Mon 8:40 PM', order: 17, name: 'Avery Coleman',   email: 'acolema7@binghamton.edu',  role: 'Member',  driver: false, firstTrip: false, priority: 1, gender: 'F' },
+    { id: 18, ts: 'Tue 9:14 AM', order: 18, name: 'Benji Ortiz',     email: 'bortiz16@binghamton.edu',  role: 'Member',  driver: false, firstTrip: false, priority: 0, gender: 'M' }
+  ];
+
+  var TOTAL_DRIVERS = RESPONDENTS.filter(function (r) { return r.driver; }).length;
+  var TARGET_GREEN = TOTAL_DRIVERS * CAPACITY_PER_DRIVER;
+  var TARGET_RED = RESPONDENTS.length - TARGET_GREEN - TARGET_WAITLIST;
+
+  var state = {};
+
+  function resetState() {
+    for (var i = 0; i < RESPONDENTS.length; i++) {
+      state[RESPONDENTS[i].id] = 'unassigned';
+    }
+  }
+
+  // Display-only E-Board members who voted No (not in RESPONDENTS, ignored by counts/validation)
+  var EBOARD_NO_DISPLAY = ['Samira Hassan', 'Noah Lindholm'];
+
+  var tbody = document.getElementById('roster-tbody');
+  var eboardPollCard = document.getElementById('eboard-poll-card');
+  var eboardTbody = document.getElementById('eboard-tbody');
+  var simRosterTbody = document.getElementById('sim-roster-tbody');
+  var feedbackPanel = document.getElementById('feedback-panel');
+
+  function escHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function statusRank(st) {
+    if (st === 'green') return 0;
+    if (st === 'yellow') return 1;
+    if (st === 'red') return 2;
+    return 3;
+  }
+
+  function isEboard(r) { return r.role === 'E-Board'; }
+
+  function renderRows(rows, eboardTable) {
+    var html = '';
+    for (var i = 0; i < rows.length; i++) {
+      var r = rows[i];
+      var st = state[r.id];
+      var driverTag = r.driver
+        ? '<span class="tag-pill tag-driver">Yes' + (eboardTable ? '' : ' (commitment form)') + '</span>'
+        : '<span class="tag-no">No</span>';
+      var firstTag = r.firstTrip
+        ? '<span class="tag-pill tag-first">Yes</span>'
+        : '<span class="tag-no">No</span>';
+
+      html += '<tr class="status-' + st + '" data-id="' + r.id + '">' +
+        '<td class="col-ts">' + escHtml(r.ts) + '</td>' +
+        '<td class="col-name">' + escHtml(r.name) + '</td>' +
+        '<td class="col-email">' + escHtml(r.email) + '</td>' +
+        '<td>' + driverTag + '</td>' +
+        (eboardTable ? '' : '<td>' + firstTag + '</td><td class="col-prio">' + r.priority + '</td>') +
+        '<td>' +
+          '<div class="status-toggle" role="group" aria-label="Status for ' + escHtml(r.name) + '">' +
+            '<button type="button" class="st-btn is-green" data-action="green" aria-pressed="' + (st === 'green') + '">Green</button>' +
+            '<button type="button" class="st-btn is-yellow" data-action="yellow" aria-pressed="' + (st === 'yellow') + '">Yellow</button>' +
+            '<button type="button" class="st-btn is-red" data-action="red" aria-pressed="' + (st === 'red') + '">Red</button>' +
+          '</div>' +
+        '</td>' +
+      '</tr>';
+    }
+    return html;
+  }
+
+  function renderEboardPoll() {
+    var eboardYes = RESPONDENTS.filter(function (r) { return isEboard(r) && !r.driver; });
+    var eboardDrive = RESPONDENTS.filter(function (r) { return isEboard(r) && r.driver; });
+    var totalVotes = eboardYes.length + eboardDrive.length + EBOARD_NO_DISPLAY.length;
+
+    var options = [
+      { label: 'Yes', names: eboardYes.map(function (r) { return r.name; }), cls: 'is-yes' },
+      { label: 'Yes and driving', names: eboardDrive.map(function (r) { return r.name; }), cls: 'is-drive' },
+      { label: 'No', names: EBOARD_NO_DISPLAY.slice(), cls: 'is-no' }
+    ];
+
+    var html = '<div class="gm-poll-head">' +
+      '<p class="gm-poll-title">GroupMe Poll: Going to Jones Park Hike?</p>' +
+      '<span class="gm-poll-meta">' + totalVotes + ' votes &middot; E-Board chat</span>' +
+    '</div>' +
+    '<ul class="gm-poll-list">';
+
+    for (var i = 0; i < options.length; i++) {
+      var opt = options[i];
+      var pct = totalVotes > 0 ? Math.round((opt.names.length / totalVotes) * 100) : 0;
+      var suffix = opt.cls === 'is-no' ? ' (not rostered)' : '';
+      html += '<li class="gm-poll-opt ' + opt.cls + '">' +
+        '<div class="gm-poll-row">' +
+          '<span class="gm-poll-label">' + escHtml(opt.label) + '</span>' +
+          '<span class="gm-poll-count">' + opt.names.length + ' (' + pct + '%)</span>' +
+        '</div>' +
+        '<div class="gm-poll-bar" aria-hidden="true"><div class="gm-poll-fill" style="width:' + pct + '%"></div></div>' +
+        '<div class="gm-poll-voters">' + escHtml(opt.names.join(', ')) + escHtml(suffix) + '</div>' +
+      '</li>';
+    }
+
+    html += '</ul>';
+    eboardPollCard.innerHTML = html;
+  }
+
+  function renderTable() {
+    renderEboardPoll();
+    eboardTbody.innerHTML = renderRows(RESPONDENTS.filter(isEboard), true);
+    tbody.innerHTML = renderRows(RESPONDENTS.filter(function (r) { return !isEboard(r); }), false);
+  }
+
+  function splitFullName(fullName) {
+    var trimmed = String(fullName || '').trim();
+    var spaceIdx = trimmed.indexOf(' ');
+    if (spaceIdx === -1) {
+      return { first: trimmed, last: '', travel: trimmed };
+    }
+    var first = trimmed.slice(0, spaceIdx).trim();
+    var last = trimmed.slice(spaceIdx + 1).trim();
+    return { first: first, last: last, travel: last + ', ' + first };
+  }
+
+  function clearSimulatedRoster(message) {
+    var text = message || 'No rows in the simulated roster yet. Click Build Roster (Move Green & Yellow) to populate it.';
+    simRosterTbody.innerHTML = '<tr class="roster-empty"><td colspan="6">' + escHtml(text) + '</td></tr>';
+  }
+
+  function buildSimulatedRoster() {
+    simRosterTbody.innerHTML = '';
+
+    var eboardRows = RESPONDENTS.filter(isEboard);
+    var gbRows = RESPONDENTS.filter(function (r) { return !isEboard(r); });
+    var combined = eboardRows.concat(gbRows);
+
+    var going = combined.filter(function (r) { return state[r.id] === 'green'; });
+    var waitlist = combined.filter(function (r) { return state[r.id] === 'yellow'; });
+    var rows = going.concat(waitlist);
+
+    if (rows.length === 0) {
+      clearSimulatedRoster('No Green or Yellow rows selected yet. Assign colors above, then click Build Roster again.');
+      return;
+    }
+
+    var html = '';
+    for (var i = 0; i < rows.length; i++) {
+      var r = rows[i];
+      var st = state[r.id];
+      var parts = splitFullName(r.name);
+      var driverCell = r.driver
+        ? '<span class="tag-pill tag-driver">Yes</span>'
+        : '<span class="tag-no">No</span>';
+
+      html += '<tr class="status-' + st + '">' +
+        '<td class="col-name">' + escHtml(r.name) + '</td>' +
+        '<td class="col-auto">' + escHtml(parts.first) + '</td>' +
+        '<td class="col-auto">' + escHtml(parts.last) + '</td>' +
+        '<td class="col-email">' + escHtml(r.email) + '</td>' +
+        '<td class="col-travel">' + escHtml(parts.travel) + '</td>' +
+        '<td>' + driverCell + '</td>' +
+      '</tr>';
+    }
+    simRosterTbody.innerHTML = html;
+  }
+
+  function updateDashboard() {
+    var green = 0, yellow = 0, red = 0, unassigned = 0;
+    var greenDrivers = 0;
+
+    for (var i = 0; i < RESPONDENTS.length; i++) {
+      var r = RESPONDENTS[i];
+      var st = state[r.id];
+      if (st === 'green') {
+        green++;
+        if (r.driver) greenDrivers++;
+      } else if (st === 'yellow') {
+        yellow++;
+      } else if (st === 'red') {
+        red++;
+      } else {
+        unassigned++;
+      }
+    }
+
+    var statUnassigned = document.getElementById('stat-unassigned');
+    document.getElementById('val-unassigned').textContent = String(unassigned);
+    if (unassigned === 0) {
+      document.getElementById('note-unassigned').textContent = 'Everyone decided';
+      statUnassigned.className = 'dash-stat is-good';
+    } else {
+      document.getElementById('note-unassigned').textContent = 'Greens first, then Yellows, then Reds';
+      statUnassigned.className = 'dash-stat is-warn';
+    }
+
+    var statDrivers = document.getElementById('stat-drivers');
+    var statGreen = document.getElementById('stat-green');
+    var statYellow = document.getElementById('stat-yellow');
+    var statRed = document.getElementById('stat-red');
+
+    document.getElementById('val-drivers').textContent = TOTAL_DRIVERS + ' \u00b7 ' + TARGET_GREEN + ' seats';
+    document.getElementById('note-drivers').textContent = greenDrivers + ' / ' + TOTAL_DRIVERS + ' drivers Green';
+    statDrivers.className = 'dash-stat ' + (greenDrivers === TOTAL_DRIVERS ? 'is-good' : 'is-warn');
+
+    document.getElementById('val-green').textContent = green + ' / ' + TARGET_GREEN;
+    if (green === TARGET_GREEN) {
+      document.getElementById('note-green').textContent = 'Capacity full';
+      statGreen.className = 'dash-stat is-good';
+    } else if (green > TARGET_GREEN) {
+      document.getElementById('note-green').textContent = (green - TARGET_GREEN) + ' over capacity';
+      statGreen.className = 'dash-stat is-over';
+    } else {
+      document.getElementById('note-green').textContent = (TARGET_GREEN - green) + ' spots left';
+      statGreen.className = 'dash-stat';
+    }
+
+    document.getElementById('val-yellow').textContent = yellow + ' / ' + TARGET_WAITLIST;
+    if (yellow === TARGET_WAITLIST) {
+      document.getElementById('note-yellow').textContent = 'Waitlist set (15 on sheet)';
+      statYellow.className = 'dash-stat is-good';
+    } else if (yellow > TARGET_WAITLIST) {
+      document.getElementById('note-yellow').textContent = (yellow - TARGET_WAITLIST) + ' extra in Yellow';
+      statYellow.className = 'dash-stat is-warn';
+    } else {
+      document.getElementById('note-yellow').textContent = (TARGET_WAITLIST - yellow) + ' short of 5';
+      statYellow.className = 'dash-stat is-warn';
+    }
+
+    document.getElementById('val-red').textContent = String(red);
+    if (red === TARGET_RED) {
+      document.getElementById('note-red').textContent = 'Matches 3 cuts';
+      statRed.className = 'dash-stat is-good';
+    } else if (red > TARGET_RED) {
+      document.getElementById('note-red').textContent = (red - TARGET_RED) + ' too many cut';
+      statRed.className = 'dash-stat is-over';
+    } else {
+      document.getElementById('note-red').textContent = 'Target ' + TARGET_RED + ' cut';
+      statRed.className = 'dash-stat';
+    }
+  }
+
+  function joinNames(list) {
+    return list.map(function (r) { return r.name; }).join(', ');
+  }
+
+  function validateRoster() {
+    var results = [];
+
+    var greenList = RESPONDENTS.filter(function (r) { return state[r.id] === 'green'; });
+
+    // 1. Rostered M/F ratio (informational only)
+    var greenM = greenList.filter(function (r) { return r.gender === 'M'; }).length;
+    var greenF = greenList.filter(function (r) { return r.gender === 'F'; }).length;
+    results.push({
+      title: '1. Rostered M/F ratio (info)',
+      pass: true,
+      text: greenList.length === 0
+        ? 'No one marked Green yet.'
+        : 'Current Green (rostered, not waitlist) M/F ratio: ' + greenM + ' M / ' + greenF + ' F. Informational only.'
+    });
+
+    // 2. All drivers (E-Board + commitment form) are Green
+    var drivers = RESPONDENTS.filter(function (r) { return r.driver; });
+    var missedDrivers = drivers.filter(function (r) { return state[r.id] !== 'green'; });
+    results.push({
+      title: '2. All drivers are Green',
+      pass: missedDrivers.length === 0,
+      text: missedDrivers.length === 0
+        ? 'Both drivers (' + joinNames(drivers) + ') are Green, giving you 2 cars x 5 seats = 10 going spots.'
+        : 'Every confirmed driver needs a Green spot first. Still not Green: ' + joinNames(missedDrivers) + '.'
+    });
+
+    // 3. All E-Board non-drivers are Green
+    var eboardNonDrivers = RESPONDENTS.filter(function (r) { return r.role === 'E-Board' && !r.driver; });
+    var missedEboard = eboardNonDrivers.filter(function (r) { return state[r.id] !== 'green'; });
+    results.push({
+      title: '3. All E-Board non-drivers are Green',
+      pass: missedEboard.length === 0,
+      text: missedEboard.length === 0
+        ? 'Both E-Board non-drivers (' + joinNames(eboardNonDrivers) + ') are locked in as Green.'
+        : 'E-Board members running the trip go Green ahead of general-body members. Still not Green: ' + joinNames(missedEboard) + '.'
+    });
+
+    // 4. Nobody left unassigned
+    var undecided = RESPONDENTS.filter(function (r) { return state[r.id] !== 'green' && state[r.id] !== 'yellow' && state[r.id] !== 'red'; });
+    results.push({
+      title: '4. Everyone has a color',
+      pass: undecided.length === 0,
+      text: undecided.length === 0
+        ? 'Every respondent is Green, Yellow, or Red.'
+        : 'Not decided yet (' + undecided.length + ' left): ' + joinNames(undecided) + '. Pick the Greens first, then the 5 Yellows, then Red for everyone else.'
+    });
+
+    // 5. Exact counts: 10 Green, 5 Yellow, 3 Red
+    var yellowList = RESPONDENTS.filter(function (r) { return state[r.id] === 'yellow'; });
+    var redList = RESPONDENTS.filter(function (r) { return state[r.id] === 'red'; });
+    var countsOk = greenList.length === TARGET_GREEN && yellowList.length === TARGET_WAITLIST && redList.length === TARGET_RED;
+    results.push({
+      title: '5. Exact counts (10 Green, 5 Yellow, 3 Red)',
+      pass: countsOk,
+      text: countsOk
+        ? 'Spot on: 10 Green (going) + 5 Yellow (waitlist) = 15 on the Club Sports sheet, with 3 Red (cut).'
+        : 'Current counts are ' + greenList.length + ' Green, ' + yellowList.length + ' Yellow, ' + redList.length + ' Red, and ' + undecided.length + ' Unassigned. With 2 drivers you need exactly 10 Green, 5 Yellow, and 3 Red.'
+    });
+
+    // 6. First-timers prioritized ahead of returning members
+    var firstTimers = RESPONDENTS.filter(function (r) { return r.role === 'Member' && !r.driver && r.firstTrip; });
+    var returningMembers = RESPONDENTS.filter(function (r) { return r.role === 'Member' && !r.driver && !r.firstTrip; });
+    var skippedFirstTimers = firstTimers.filter(function (ft) {
+      var ftRank = statusRank(state[ft.id]);
+      if (ftRank === 0 || ftRank === 3) return false;
+      return returningMembers.some(function (ret) {
+        return statusRank(state[ret.id]) < ftRank;
+      });
+    });
+    var firstTimersNotGreen = firstTimers.filter(function (ft) { return state[ft.id] !== 'green'; });
+    var firstOk = skippedFirstTimers.length === 0 && firstTimersNotGreen.length === 0;
+    var firstMsg = '';
+    if (firstOk) {
+      firstMsg = 'All 4 first-timers (' + joinNames(firstTimers) + ') are Green ahead of returning general-body members.';
+    } else if (skippedFirstTimers.length > 0) {
+      firstMsg = 'First-timers go ahead of returning general-body members regardless of priority score. Check: ' + joinNames(skippedFirstTimers) + '.';
+    } else {
+      firstMsg = 'You have room for all 4 first-timers in the 10 Green spots. Still not Green: ' + joinNames(firstTimersNotGreen) + '.';
+    }
+    results.push({
+      title: '6. First-timers prioritized ahead of returning members',
+      pass: firstOk,
+      text: firstMsg
+    });
+
+    // 7. Higher priority scores prioritized among returning members (+ timestamp tie-breaker note)
+    var priorityViolations = [];
+    for (var i = 0; i < returningMembers.length; i++) {
+      for (var j = 0; j < returningMembers.length; j++) {
+        var hi = returningMembers[i];
+        var lo = returningMembers[j];
+        if (hi.priority > lo.priority && statusRank(state[hi.id]) > statusRank(state[lo.id]) && statusRank(state[hi.id]) < 3) {
+          priorityViolations.push(hi.name + ' (Priority ' + hi.priority + ') is behind ' + lo.name + ' (Priority ' + lo.priority + ')');
+        }
+      }
+    }
+    var prioOk = priorityViolations.length === 0;
+
+    var coachNote = '';
+    if (state[8] === 'green' && state[13] === 'yellow') {
+      coachNote = 'Nice tie-breaker on Priority 4: Jordan Patel signed up earlier (Mon 7:28 PM vs. Sofia Delgado at Mon 7:55 PM).';
+    } else if (state[13] === 'green' && state[8] === 'yellow') {
+      coachNote = 'Note on the Priority 4 tie: Jordan Patel (Mon 7:28 PM) signed up before Sofia Delgado (Mon 7:55 PM).';
+    } else if (state[8] === 'unassigned' || state[13] === 'unassigned') {
+      coachNote = 'Finish the Greens first. Jordan Patel and Sofia Delgado share Priority 4, so use the earlier timestamp to break the tie.';
+    } else {
+      coachNote = 'When two returning members share the same priority score (like Jordan Patel and Sofia Delgado at Priority 4), use the earlier timestamp to break the tie.';
+    }
+
+    results.push({
+      title: '7. Returning members ordered by priority score',
+      pass: prioOk,
+      text: prioOk
+        ? 'Returning members follow priority score order from highest (Green) to middle (Yellow) to lowest (Red).'
+        : 'Higher priority scores should sit ahead of lower ones among returning members. Fix: ' + priorityViolations.slice(0, 3).join('; ') + (priorityViolations.length > 3 ? ' (and ' + (priorityViolations.length - 3) + ' more).' : '.'),
+      note: coachNote
+    });
+
+    renderFeedback(results);
+  }
+
+  function renderFeedback(results) {
+    var passed = results.filter(function (r) { return r.pass; }).length;
+    var allPass = passed === results.length;
+
+    var html = '<div class="feedback-banner ' + (allPass ? 'all-pass' : 'has-issues') + '">' +
+      '<div>' +
+        '<h3>' + (allPass ? 'Roster Ready to Send (' + passed + ' / ' + results.length + ' checks passed)' : passed + ' / ' + results.length + ' Checks Passed') + '</h3>' +
+        '<p>' + (allPass
+          ? 'Clean work. Your drivers, E-Board, first-timers, and returning priorities are all squared away.'
+          : 'Review the red items below, adjust the rows (Greens first, then Yellows, then Reds), and run Check Roster again.') + '</p>' +
+      '</div>' +
+    '</div>';
+
+    html += '<ul class="rule-results">';
+    for (var i = 0; i < results.length; i++) {
+      var item = results[i];
+      html += '<li class="rule-item ' + (item.pass ? 'pass' : 'fail') + '">' +
+        '<span class="rule-icon" aria-hidden="true">' + (item.pass ? '\u2713' : '!') + '</span>' +
+        '<div class="rule-body">' +
+          '<strong>' + escHtml(item.title) + '</strong>' +
+          '<p>' + escHtml(item.text) + '</p>' +
+          (item.note ? '<p class="coach-note">' + escHtml(item.note) + '</p>' : '') +
+        '</div>' +
+      '</li>';
+    }
+    html += '</ul>';
+
+    feedbackPanel.innerHTML = html;
+    feedbackPanel.hidden = false;
+    feedbackPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  // Row status clicks (shared across E-Board poll and general-body sheet)
+  function handleStatusClick(e) {
+    var btn = e.target.closest('.st-btn');
+    if (!btn) return;
+    var tr = btn.closest('tr');
+    if (!tr) return;
+    var id = Number(tr.getAttribute('data-id'));
+    var nextStatus = btn.getAttribute('data-action');
+    if (!id || !nextStatus) return;
+
+    state[id] = nextStatus;
+
+    tr.className = 'status-' + nextStatus;
+    var btns = tr.querySelectorAll('.st-btn');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].setAttribute('aria-pressed', String(btns[i].getAttribute('data-action') === nextStatus));
+    }
+    updateDashboard();
+  }
+
+  eboardTbody.addEventListener('click', handleStatusClick);
+  tbody.addEventListener('click', handleStatusClick);
+
+  // Check Roster
+  document.getElementById('btn-check').addEventListener('click', function () {
+    validateRoster();
+  });
+
+  // Fill in suggested roster (E-Board drivers, commitment-form drivers, E-Board non-drivers, first-timers, priority desc, timestamp asc)
+  function suggestedTier(r) {
+    if (isEboard(r) && r.driver) return 0;
+    if (!isEboard(r) && r.driver) return 1;
+    if (isEboard(r) && !r.driver) return 2;
+    if (r.firstTrip) return 3;
+    return 4;
+  }
+
+  function fillSuggestedRoster() {
+    var ranked = RESPONDENTS.slice().sort(function (a, b) {
+      var ta = suggestedTier(a);
+      var tb = suggestedTier(b);
+      if (ta !== tb) return ta - tb;
+      if (ta === 4 && a.priority !== b.priority) return b.priority - a.priority;
+      return a.order - b.order;
+    });
+    for (var i = 0; i < ranked.length; i++) {
+      if (i < TARGET_GREEN) {
+        state[ranked[i].id] = 'green';
+      } else if (i < TARGET_GREEN + TARGET_WAITLIST) {
+        state[ranked[i].id] = 'yellow';
+      } else {
+        state[ranked[i].id] = 'red';
+      }
+    }
+  }
+
+  // Simulated Roster Template 2026 buttons
+  document.getElementById('btn-build-roster').addEventListener('click', function () {
+    buildSimulatedRoster();
+  });
+
+  document.getElementById('btn-clear-roster').addEventListener('click', function () {
+    clearSimulatedRoster('Simulated roster cleared. Click Build Roster (Move Green & Yellow) to rebuild.');
+  });
+
+  document.getElementById('btn-ideal').addEventListener('click', function () {
+    fillSuggestedRoster();
+    renderTable();
+    updateDashboard();
+    buildSimulatedRoster();
+    validateRoster();
+  });
+
+  // Reset everything
+  document.getElementById('btn-reset').addEventListener('click', function () {
+    resetState();
+    feedbackPanel.hidden = true;
+    feedbackPanel.innerHTML = '';
+    renderTable();
+    updateDashboard();
+    clearSimulatedRoster();
+  });
+
+  // Initial render
+  resetState();
+  renderTable();
+  updateDashboard();
+  clearSimulatedRoster();
+})();
+</script>
+</body>
+</html>

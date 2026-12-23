@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roster Lessons: Trip Forms | Binghamton Outdoors Club</title>
+<meta name="description" content="Step-by-step guide for building, checking, and submitting Binghamton Outdoors Club trip rosters.">
+<meta name="theme-color" content="#005A43">
+<link rel="icon" href="assets/img/boc-logo.png" type="image/png">
+<link rel="stylesheet" href="assets/css/site.css">
+<style>
+  .guide-main { max-width: 960px; padding-top: 32px; padding-bottom: 16px; }
+  .guide-head { margin-bottom: 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .guide-head h1 { font-size: clamp(1.7rem, 1.25rem + 1.5vw, 2.3rem); margin: 0; }
+  .guide-head .sub { color: var(--text-muted); margin: 6px 0 0; max-width: 66ch; }
+
+  .section-switch {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 5px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 14px;
+  }
+  .section-switch a {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 16px;
+    border-radius: var(--radius-sm);
+    font-weight: 650;
+    font-size: 0.92em;
+    text-decoration: none;
+    color: var(--text-muted);
+    transition: background var(--ease), color var(--ease);
+  }
+  .section-switch a:hover { background: var(--surface-2); color: var(--text); }
+  .section-switch a[aria-current="page"] { background: var(--primary); color: var(--primary-contrast); }
+
+  .guide-section { margin-top: 40px; }
+  .guide-section > h2 {
+    font-size: clamp(1.3rem, 1.1rem + 0.6vw, 1.55rem);
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--border);
+    margin-bottom: 14px;
+  }
+  .section-intro { color: var(--text-muted); max-width: 72ch; margin-bottom: 16px; }
+
+  .deadline-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    margin-top: 12px;
+  }
+  .deadline-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--primary);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    box-shadow: var(--shadow-sm);
+  }
+  .deadline-card .kicker {
+    font-size: 0.76em;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--primary);
+    margin-bottom: 4px;
+  }
+  .deadline-card .when {
+    font-size: 1.25em;
+    font-weight: 750;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+  .deadline-card p { margin: 0; font-size: 0.94em; color: var(--text-muted); }
+
+  .checklist {
+    list-style: none;
+    margin: 12px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+  }
+  .checklist li {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    margin: 0;
+  }
+  .check-num {
+    flex: none;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: var(--primary-contrast);
+    font-weight: 700;
+    font-size: 0.85em;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2px;
+  }
+  .checklist p { margin: 2px 0 0; color: var(--text-muted); font-size: 0.94em; }
+
+  .math-box {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 14px;
+    align-items: center;
+    background: var(--info-bg);
+    border: 1px solid var(--info-border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    margin: 16px 0;
+    font-size: 0.98em;
+  }
+  .math-eq {
+    font-weight: 750;
+    color: var(--primary);
+    background: var(--surface);
+    border: 1px solid var(--info-border);
+    border-radius: var(--radius-sm);
+    padding: 6px 12px;
+  }
+
+  .score-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px;
+    margin: 14px 0 6px;
+  }
+  .score-chip {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    font-size: 0.94em;
+  }
+  .score-chip strong {
+    display: block;
+    font-size: 1.15em;
+    color: var(--primary);
+    margin-bottom: 2px;
+  }
+
+  .color-workflow {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+    margin: 14px 0;
+  }
+  .color-step {
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    border: 1.5px solid;
+  }
+  .color-step .swatch {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    margin-right: 6px;
+    vertical-align: middle;
+  }
+  .color-step .step-title { font-weight: 750; margin-bottom: 4px; }
+  .color-step p { margin: 0; font-size: 0.92em; color: var(--text); }
+  .color-yellow { background: #FFFBEB; border-color: #EAB308; }
+  .color-yellow .swatch { background: #EAB308; }
+  .color-green { background: #ECFDF3; border-color: #16A34A; }
+  .color-green .swatch { background: #16A34A; }
+  .color-red { background: #FEF2F2; border-color: #DC2626; }
+  .color-red .swatch { background: #DC2626; }
+
+  .pill {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 0.74em;
+    font-weight: 700;
+    line-height: 1.55;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    border: 1px solid transparent;
+  }
+  .pill-edit { background: var(--success-bg); color: var(--success); border-color: var(--success-border); }
+  .pill-auto { background: var(--danger-bg); color: var(--danger); border-color: var(--danger-border); }
+  .pill-check { background: var(--warning-bg); color: var(--warning); border-color: var(--warning-border); }
+
+  .line-table { font-size: 0.92em; }
+  .line-table td:first-child { width: 28%; font-weight: 600; color: var(--text); }
+  .line-table td:nth-child(2) { width: 22%; }
+  .line-table td:nth-child(3) { width: 50%; }
+  .field-hint { display: block; font-weight: 400; font-size: 0.86em; color: var(--text-muted); margin-top: 2px; }
+
+  .sim-cta {
+    background: var(--surface);
+    border: 2px solid var(--primary);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .sim-cta h2 {
+    margin: 0 0 6px;
+    font-size: clamp(1.2rem, 1.05rem + 0.5vw, 1.4rem);
+    color: var(--primary);
+  }
+  .sim-cta p {
+    margin: 0;
+    color: var(--text-muted);
+    max-width: 58ch;
+  }
+  .cta-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+  @media (max-width: 720px) {
+    .line-table td:first-child,
+    .line-table td:nth-child(2),
+    .line-table td:nth-child(3) { width: auto; }
+  }
+</style>
+<script src="assets/js/nav.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-nav">
+  <div class="wrap">
+    <a class="brand" href="./"><img class="brand-logo" src="assets/img/boc-logo.png" alt="Binghamton Outdoors Club logo"><span>Binghamton Outdoors Club</span><span class="brand-sub">Leader &amp; Field Training</span></a>
+    <nav class="nav-links" aria-label="Site">
+      <a href="./">Field Medicine</a>
+      <a href="leadership">Trail Leadership</a>
+      <a href="sim">Field Sims</a>
+      <a href="travel-reimbursement" aria-current="page">Trip Forms</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap guide-main" id="main">
+
+  <nav class="section-switch" aria-label="Trip form guides">
+    <a href="travel-reimbursement">Gas Forms</a>
+    <a href="roster" aria-current="page">Roster Lessons</a>
+  </nav>
+
+  <nav class="travel-steps" aria-label="Roster Lessons steps">
+    <a href="roster" aria-current="page">1. Instruction</a>
+    <a href="roster-quiz">2. Quiz</a>
+    <a href="roster-sim">3. Practice</a>
+  </nav>
+
+  <div class="guide-head">
+    <div>
+      <h1>Trip Roster Guide</h1>
+      <p class="sub">How to pick drivers and members, calculate capacity with the waitlist, and submit the roster spreadsheet to Club Sports.</p>
+    </div>
+  </div>
+
+  <!-- 1. Deadlines & Who Gets It -->
+  <section class="guide-section" id="deadlines">
+    <h2>1. Deadlines &amp; Who Gets It</h2>
+    <div class="deadline-grid">
+      <div class="deadline-card">
+        <div class="kicker">Send to Club Sports</div>
+        <div class="when">Wednesday at 10:00 a.m.</div>
+        <p>Finish and email the <strong>.xlsx</strong> sheet to <a href="mailto:clubsprt@binghamton.edu"><strong>clubsprt@binghamton.edu</strong></a> (Graduate Advisor) by Wednesday at 10:00 a.m. at the latest for weekend trips. Earlier is better.</p>
+      </div>
+      <div class="deadline-card">
+        <div class="kicker">Email Members</div>
+        <div class="when">Thursday at Midnight</div>
+        <p>Email every member who filled out the commitment form (<strong>rostered, waitlisted, or rejected</strong>) no later than Thursday at midnight so people can plan their weekend.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Exact Adding Order & Capacity Math -->
+  <section class="guide-section" id="order-and-capacity">
+    <h2>2. Exact Adding Order &amp; Capacity Math</h2>
+    <p class="section-intro">Add people to the roster in this exact order every time.</p>
+
+    <ol class="checklist">
+      <li>
+        <span class="check-num">1</span>
+        <div>
+          <strong>E-Board drivers</strong>
+          <p>Start with E-Board members who can drive, pulled from the GroupMe poll.</p>
+        </div>
+      </li>
+      <li>
+        <span class="check-num">2</span>
+        <div>
+          <strong>Drivers from the commitment form</strong>
+          <p>Add as many drivers as possible from the commitment form (car registered on B-Engaged and willing to drive).</p>
+        </div>
+      </li>
+      <li>
+        <span class="check-num">3</span>
+        <div>
+          <strong>E-Board non-drivers</strong>
+          <p>Add E-Board members who are going as passengers, pulled from the GroupMe poll.</p>
+        </div>
+      </li>
+      <li>
+        <span class="check-num">4</span>
+        <div>
+          <strong>Fill remaining seats up to driver capacity</strong>
+          <p>Use <strong>Drivers &times; 5 = max people going</strong>. Every driver (including E-Board drivers) counts inside this cap.</p>
+        </div>
+      </li>
+      <li>
+        <span class="check-num">5</span>
+        <div>
+          <strong>Add 5 extra people as a waitlist on top of full driver capacity</strong>
+          <p>Pick 5 more members after the trip is full and list them on the spreadsheet too.</p>
+        </div>
+      </li>
+    </ol>
+
+    <div class="math-box" aria-label="Capacity math example">
+      <span class="math-eq">Drivers &times; 5 = max people going</span>
+      <span>Example: <strong>2 drivers</strong> = <strong>10 going</strong> + <strong>5 waitlist</strong> = <strong>15 listed</strong> on the sheet sent to Club Sports.</span>
+    </div>
+
+    <div class="alert alert-info">
+      <div class="alert-title">Why the 5 Waitlisted People Stay on the Sheet</div>
+      <p style="margin-bottom: 0;">Whoever is on the roster, Club Sports considers legally cleared for the trip. Keeping 5 waitlisted members on the sheet gives us backups if someone drops. We still only take 10 on the trip, and we never have to ask Club Sports to add someone last minute.</p>
+    </div>
+  </section>
+
+  <!-- 3. Picking General-Body Members -->
+  <section class="guide-section" id="selection">
+    <h2>3. Picking General-Body Members</h2>
+    <div class="card-grid">
+      <div class="card">
+        <h3>Day Trips</h3>
+        <ul>
+          <li><strong>First-timers first:</strong> Prioritize <code>Yes (welcome)</code> responses if we have that info.</li>
+          <li><strong>Then priority score:</strong> Highest score goes next.</li>
+          <li><strong>Gender ratio:</strong> Aim for an even gender ratio. Treat it as an ideal, not always exact.</li>
+          <li><strong>Tie-breaker:</strong> Among equal candidates, use the form <strong>timestamp</strong> (personal preference).</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Camping Trips</h3>
+        <p style="margin-bottom: 0;">Selection is less formulaic than day trips. Weigh <strong>skill</strong> and <strong>previous camping rejections</strong> more heavily when building the list.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Priority Score</h3>
+      <div class="score-grid">
+        <div class="score-chip"><strong>+1</strong>Per rejection</div>
+        <div class="score-chip"><strong>&minus;1</strong>Per roster spot</div>
+        <div class="score-chip"><strong>+something</strong>For helping or volunteering</div>
+      </div>
+    </div>
+
+    <div class="alert alert-warning">
+      <div class="alert-title">Unfinished B-Engaged Forms</div>
+      <p style="margin-bottom: 0;">If someone answered <code>Pending...</code> or <code>No, doing it right now</code>, <strong>still add them</strong>. That column is just a reminder for members to finish their form, not an automatic rejection.</p>
+    </div>
+  </section>
+
+  <!-- 4. Green / Yellow / Red Row Workflow -->
+  <section class="guide-section" id="color-workflow">
+    <h2>4. Green / Yellow / Red Row Workflow</h2>
+    <p class="section-intro">Color-code rows on your working commitment sheet as you pick people so nothing gets mixed up before copying names into the roster template. Work in this order: greens, then yellows, then reds.</p>
+
+    <div class="color-workflow">
+      <div class="color-step color-green">
+        <div class="step-title"><span class="swatch" aria-hidden="true"></span>1. Going: Green</div>
+        <p>First, pick the drivers and members going on the trip and mark them <strong>Green</strong>.</p>
+      </div>
+      <div class="color-step color-yellow">
+        <div class="step-title"><span class="swatch" aria-hidden="true"></span>2. Waitlist: 5 Yellow</div>
+        <p>Next, pick <strong>5 Yellow</strong> rows as the waitlist on top of full driver capacity.</p>
+      </div>
+      <div class="color-step color-red">
+        <div class="step-title"><span class="swatch" aria-hidden="true"></span>3. Rejected: Red</div>
+        <p>Last, mark everyone else <strong>Red</strong> (not going / rejected).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Filling Out Roster Template 2026 -->
+  <section class="guide-section" id="template">
+    <h2>5. Filling Out <code>Roster Template 2026</code></h2>
+    <ol class="checklist">
+      <li>
+        <span class="check-num">1</span>
+        <div>
+          <strong>Copy, rename, and save in the semester folder</strong>
+          <p>Make a copy of <code>Roster Template 2026</code>, title it <code>Semester Event</code> (for example, <code>Fall 2026 Treman Hike</code>), and save it in the semester folder.</p>
+        </div>
+      </li>
+      <li>
+        <span class="check-num">2</span>
+        <div>
+          <strong>Edit the title and itinerary block</strong>
+          <p>Update the sheet title and double-click the <strong>itinerary</strong> block to fill in the trip details.</p>
+        </div>
+      </li>
+      <li>
+        <span class="check-num">3</span>
+        <div>
+          <strong>Paste only into the editable columns</strong>
+          <p>Follow the column table below so the built-in formulas stay intact.</p>
+        </div>
+      </li>
+      <li>
+        <span class="check-num">4</span>
+        <div>
+          <strong>Update, export, and send</strong>
+          <p>Update the priority list and download the roster as <strong>.xlsx</strong>. <strong>Delete the Email column (Column D) before sending.</strong> It is for our reference only and Club Sports does not want to see it. Then email <a href="mailto:clubsprt@binghamton.edu"><strong>clubsprt@binghamton.edu</strong></a>, then email members (rostered, waitlisted, or rejected).</p>
+        </div>
+      </li>
+    </ol>
+
+    <div class="table-wrapper" style="margin-top: 18px;">
+      <table class="line-table">
+        <thead>
+          <tr>
+            <th>Column</th>
+            <th>Action</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Full Name<span class="field-hint">Column A</span></td>
+            <td><span class="pill pill-edit">Paste Here</span></td>
+            <td>Paste every <strong>Green</strong> (going) and <strong>5 Yellow</strong> (waitlist) name here.</td>
+          </tr>
+          <tr>
+            <td>First Name<span class="field-hint">Column B</span></td>
+            <td><span class="pill pill-auto">Auto-Fills</span></td>
+            <td>Formula column. <strong>Do not overwrite.</strong></td>
+          </tr>
+          <tr>
+            <td>Last Name<span class="field-hint">Column C</span></td>
+            <td><span class="pill pill-auto">Auto-Fills</span></td>
+            <td>Formula column. <strong>Do not overwrite.</strong></td>
+          </tr>
+          <tr>
+            <td>Email<span class="field-hint">Column D</span></td>
+            <td><span class="pill pill-edit">Paste &amp; Verify</span></td>
+            <td>Align each email carefully with the right name and check spelling. <strong>Delete this column before sending to Club Sports.</strong> It is for our reference only. Best way: download as <code>.xlsx</code>, then delete the Email column.</td>
+          </tr>
+          <tr>
+            <td>Travel Roster Name<span class="field-hint">Column E</span></td>
+            <td><span class="pill pill-auto">Auto-Fills</span></td>
+            <td>Formula column. <strong>Do not overwrite.</strong></td>
+          </tr>
+          <tr>
+            <td>Driver?<span class="field-hint">Column F</span></td>
+            <td><span class="pill pill-check">Fill Yes or No</span></td>
+            <td>Fill <strong>Yes</strong> or <strong>No</strong> for every person. Yes for every active driver on the trip (including E-Board drivers), No for everyone else.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Bottom CTA -->
+  <section class="guide-section" id="next-steps">
+    <div class="sim-cta">
+      <div>
+        <h2>Ready to Check Your Work?</h2>
+        <p>Take the short quiz to lock in the rules, then build a sample roster in the interactive practice tool.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn lg" href="roster-quiz">Next: 2. Quiz &rarr;</a>
+        <a class="btn secondary lg" href="roster-sim">3. Practice</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="https://github.com/owenriverk/wfa-precourse">Source on GitHub</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

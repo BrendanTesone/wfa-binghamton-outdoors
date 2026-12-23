@@ -36,6 +36,14 @@
     if (lbl) lbl.textContent = n + ' of ' + tabs.length + ' sections viewed';
   }
 
+  function scrollToTop() {
+    try {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    } catch (e) {
+      window.scrollTo(0, 0);
+    }
+  }
+
   function activate(i, opts) {
     opts = opts || {};
     if (i < 0 || i >= tabs.length) return;
@@ -58,28 +66,23 @@
     }
     if (opts.focusTab) tabs[i].focus();
     if (opts.scroll !== false) {
-      var top = document.querySelector('.lesson-body');
-      var navH = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) || 56;
-      if (top) {
-        var y = top.getBoundingClientRect().top + window.pageYOffset - navH - 8;
-        if (window.pageYOffset > y || opts.forceScroll) window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
-      }
       // keep the active pill in view on the mobile strip
       if (tabs[i].scrollIntoView && window.innerWidth <= 900) {
-        try { tabs[i].scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); } catch (e) {}
+        try { tabs[i].scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'instant' }); } catch (e) {}
       }
+      scrollToTop();
     }
     if (panels[i].id === 'quiz' && !quizBuilt) buildQuiz();
   }
 
-  function activateFromHash(replace) {
+  function activateFromHash(replace, isInit) {
     var id = (location.hash || '').replace(/^#/, '');
     var i = id ? idxOf(id) : -1;
-    activate(i >= 0 ? i : 0, { silent: true, scroll: i > 0, replace: replace });
+    activate(i >= 0 ? i : 0, { silent: true, scroll: !isInit, replace: replace });
   }
 
   tabs.forEach(function (t, i) {
-    t.addEventListener('click', function () { activate(i, { forceScroll: false }); });
+    t.addEventListener('click', function () { activate(i); });
     t.addEventListener('keydown', function (e) {
       var k = e.key, n = null;
       if (k === 'ArrowRight' || k === 'ArrowDown') n = (i + 1) % tabs.length;
@@ -90,12 +93,15 @@
     });
   });
 
-  window.addEventListener('popstate', function () { activateFromHash(true); });
-  window.addEventListener('hashchange', function () { activateFromHash(true); });
+  window.addEventListener('popstate', function () { activateFromHash(true, false); });
+  window.addEventListener('hashchange', function () { activateFromHash(true, false); });
 
   /* ---------------- Section-end navigation ---------------- */
   var nextHref = document.body.getAttribute('data-next-href');
   var nextTitle = document.body.getAttribute('data-next-title');
+  var finishHref = document.body.getAttribute('data-finish-href') || '../final_exam';
+  var finishLabel = document.body.getAttribute('data-finish-label') || 'You finished the last lesson — take the final exam';
+  var finishBtnLabel = document.body.getAttribute('data-finish-btn') || 'Go to the final exam →';
   panels.forEach(function (p, i) {
     if (!p) return;
     var nav = document.createElement('div');
@@ -104,14 +110,14 @@
       var prev = document.createElement('button');
       prev.type = 'button'; prev.className = 'btn secondary';
       prev.innerHTML = '<span aria-hidden="true">←</span> ' + tabs[i - 1].querySelector('.tab-label').textContent;
-      prev.addEventListener('click', function () { activate(i - 1, { forceScroll: true }); });
+      prev.addEventListener('click', function () { activate(i - 1); });
       nav.appendChild(prev);
     }
     if (i < panels.length - 1) {
       var nxt = document.createElement('button');
       nxt.type = 'button'; nxt.className = 'btn next';
       nxt.innerHTML = '<span>Continue: ' + tabs[i + 1].querySelector('.tab-label').textContent + '</span><span aria-hidden="true">→</span>';
-      nxt.addEventListener('click', function () { activate(i + 1, { forceScroll: true }); });
+      nxt.addEventListener('click', function () { activate(i + 1); });
       nav.appendChild(nxt);
     } else if (nextHref) {
       var a = document.createElement('a');
@@ -120,8 +126,8 @@
       nav.appendChild(a);
     } else {
       var home = document.createElement('a');
-      home.className = 'btn next'; home.href = '/#final-exam';
-      home.innerHTML = '<span>You finished the last lesson — take the final exam</span><span aria-hidden="true">→</span>';
+      home.className = 'btn next'; home.href = finishHref;
+      home.innerHTML = '<span>' + esc(finishLabel) + '</span><span aria-hidden="true">→</span>';
       nav.appendChild(home);
     }
     p.appendChild(nav);
@@ -221,7 +227,7 @@
       '<p>' + esc(msg) + '</p>' +
       '<div class="actions">' +
         '<button type="button" class="btn secondary" id="quiz-retry">Retry quiz</button>' +
-        (nextHref ? '<a class="btn" href="' + nextHref + '">Next lesson →</a>' : '<a class="btn" href="/#final-exam">Go to the final exam →</a>') +
+        (nextHref ? '<a class="btn" href="' + nextHref + '">Next lesson →</a>' : '<a class="btn" href="' + esc(finishHref) + '">' + esc(finishBtnLabel) + '</a>') +
       '</div>';
     scoreEl.hidden = false;
     document.getElementById('quiz-retry').addEventListener('click', function () {
@@ -232,5 +238,5 @@
   }
 
   /* ---------------- Init ---------------- */
-  activateFromHash(true);
+  activateFromHash(true, true);
 })();

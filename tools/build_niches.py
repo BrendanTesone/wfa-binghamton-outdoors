@@ -59,7 +59,7 @@ TPL = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} | OpenWFA</title>
 <meta name="description" content="{desc}">
-<meta name="theme-color" content="#1B4F8A">
+<meta name="theme-color" content="#005A43">
 <link rel="canonical" href="{base}/for/{slug}">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{title}">
@@ -67,7 +67,7 @@ TPL = """<!DOCTYPE html>
 <meta property="og:url" content="{base}/for/{slug}">
 <meta property="og:site_name" content="Wilderness First Aid — free online course">
 <meta name="twitter:card" content="summary_large_image">
-{og_img}{jsonld}<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+{og_img}{jsonld}<link rel="icon" href="/assets/img/boc-logo.png" type="image/png">
 <link rel="stylesheet" href="../assets/css/site.css">
 <style>
   .niche-main {{ max-width: 780px; }}
@@ -101,11 +101,13 @@ TPL = """<!DOCTYPE html>
 
 <header class="site-nav">
   <div class="wrap">
-    <a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="2" y="2" width="28" height="28" rx="7" fill="currentColor" opacity="0.12"/><path d="M6 23 L12 12 L16 18 L19 14 L26 23 Z" fill="currentColor" opacity="0.85"/><path d="M16 6 v6 M13 9 h6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>Wilderness First Aid</span><span class="brand-sub">Free online course</span></a>
-    <nav class="nav-links" aria-label="Course navigation">
-      <a href="/#lessons">All lessons</a>
-      <a href="../sim">Practice</a>
-      <a class="save-btn" href="../account">Save progress</a>
+    <a class="brand" href="/"><img class="brand-logo" src="/assets/img/boc-logo.png" alt="Binghamton Outdoors Club logo"><span>Wilderness First Aid</span><span class="brand-sub">Free online course</span></a>
+    <nav class="nav-links" aria-label="Site">
+      <a href="/">Lessons</a>
+      <a href="/sim">Sims</a>
+      <a class="hide-sm" href="/reference">Field card</a>
+      <a class="hide-sm" href="/final_exam">Final exam</a>
+      <a class="hide-sm" href="https://github.com/owenriverk/wfa-precourse">GitHub</a>
     </nav>
   </div>
 </header>
@@ -152,7 +154,7 @@ TPL = """<!DOCTYPE html>
 {faq}
   <section class="section-block">
     <h2>What this is</h2>
-    <p>Fifteen lessons, a 40-question knowledge check, sixteen practice scenarios, a printable <a href="../reference">field reference card</a>, and a <a href="../kit">kit checklist</a>. Free, no account, nothing recorded about you, source on <a href="https://github.com/owenriverk/wfa-precourse">GitHub</a>. It teaches decision-making, not hands-on skill — practice the hands-on parts on a real, padded, complaining friend.</p>
+    <p>Fifteen lessons, a 40-question knowledge check, sixteen practice scenarios, a printable <a href="../reference">field reference card</a>, and a <a href="../kit">kit checklist</a>. Free, source on <a href="https://github.com/owenriverk/wfa-precourse">GitHub</a>.</p>
     <div class="cta-row">
       <a class="btn lg" href="../lessons/01_Provider_Safety">Start Lesson 1 →</a>
       <a class="btn secondary lg" href="../sim">Try a scenario</a>
@@ -163,13 +165,8 @@ TPL = """<!DOCTYPE html>
 <footer class="site-footer">
   <div class="wrap">
     <div class="foot-links">
-      <a href="/">Home</a>
-      <a href="/#lessons">All lessons</a>
-      <a href="../sim">Practice</a>
-      <a href="../credits">Art &amp; credits</a>
       <a href="https://github.com/owenriverk/wfa-precourse">Source on GitHub</a>
     </div>
-    <p class="foot-disclaimer">Educational use only. This course supports wilderness first aid training and does not replace hands-on instruction or professional medical care. In an emergency, call your local emergency number.</p>
   </div>
 </footer>
 </body>
@@ -335,13 +332,13 @@ CREDITS = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Art &amp; Credits | OpenWFA</title>
 <meta name="description" content="Where the artwork on this free wilderness first aid course comes from: original pixel-art scenes drawn for each page, plus credit for any photos still in use.">
-<meta name="theme-color" content="#1B4F8A">
+<meta name="theme-color" content="#005A43">
 <link rel="canonical" href="%s/credits">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image" content="https://openwfa.com/assets/img/pages/index.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-%s<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+%s<link rel="icon" href="/assets/img/boc-logo.png" type="image/png">
 <link rel="stylesheet" href="assets/css/site.css">
 <style>
   .credits-main { max-width: 780px; }
@@ -354,11 +351,10 @@ CREDITS = """<!DOCTYPE html>
 
 <header class="site-nav">
   <div class="wrap">
-    <a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="2" y="2" width="28" height="28" rx="7" fill="currentColor" opacity="0.12"/><path d="M6 23 L12 12 L16 18 L19 14 L26 23 Z" fill="currentColor" opacity="0.85"/><path d="M16 6 v6 M13 9 h6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>Wilderness First Aid</span><span class="brand-sub">Free online course</span></a>
+    <a class="brand" href="/"><img class="brand-logo" src="/assets/img/boc-logo.png" alt="Binghamton Outdoors Club logo"><span>Wilderness First Aid</span><span class="brand-sub">Free online course</span></a>
     <nav class="nav-links" aria-label="Course navigation">
       <a href="/#lessons">All lessons</a>
       <a href="sim">Practice</a>
-      <a class="save-btn" href="account">Save progress</a>
     </nav>
   </div>
 </header>
@@ -379,12 +375,8 @@ CREDITS = """<!DOCTYPE html>
 <footer class="site-footer">
   <div class="wrap">
     <div class="foot-links">
-      <a href="/">Home</a>
-      <a href="/#lessons">All lessons</a>
-      <a href="sim">Practice</a>
       <a href="https://github.com/owenriverk/wfa-precourse">Source on GitHub</a>
     </div>
-    <p class="foot-disclaimer">Educational use only. This course supports wilderness first aid training and does not replace hands-on instruction or professional medical care. In an emergency, call your local emergency number.</p>
   </div>
 </footer>
 </body>

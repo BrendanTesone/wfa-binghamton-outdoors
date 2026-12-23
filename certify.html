@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Record of Completion | OpenWFA</title>
+<meta name="description" content="Check your lesson and final exam completion, attest if needed, and download your Wilderness First Aid record of completion as a PDF.">
+<meta name="theme-color" content="#005A43">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://openwfa.com/certify">
+<link rel="icon" href="assets/img/boc-logo.png" type="image/png">
+<link rel="stylesheet" href="assets/css/site.css">
+<style>
+  .certify-main { max-width: 868px; padding-top: 28px; }
+  body.certify .lesson-head .wrap { max-width: 868px; }
+
+  .step-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 24px 26px;
+    margin: 20px 0;
+    box-shadow: var(--shadow-sm);
+  }
+  .step-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 16px;
+    margin-bottom: 14px;
+  }
+  .step-kicker {
+    font-size: 0.78em;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--primary);
+    display: block;
+    margin-bottom: 2px;
+  }
+  .step-head h2 { font-size: 1.3em; margin: 0; }
+
+  .status-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin: 14px 0 6px;
+  }
+  .status-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+  }
+  .status-box.is-done {
+    background: var(--success-bg);
+    border-color: var(--success-border);
+  }
+  .status-box .label {
+    font-size: 0.78em;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+  }
+  .status-box .value {
+    font-size: 1.25em;
+    font-weight: 750;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+  }
+  .status-box.is-done .value { color: var(--success); }
+  .status-box .detail {
+    font-size: 0.88em;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+  .mini-bar {
+    height: 7px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 10px;
+  }
+  .mini-bar > span {
+    display: block;
+    height: 100%;
+    width: 0%;
+    background: var(--primary);
+    border-radius: 999px;
+    transition: width 350ms ease;
+  }
+  .status-box.is-done .mini-bar > span { background: var(--success); }
+
+  .missing-wrap {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+  .missing-wrap h3 { font-size: 0.95em; margin: 0 0 10px; color: var(--text-muted); }
+  .missing-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .missing-list li { margin: 0; }
+  .missing-list a {
+    display: inline-block;
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--primary);
+    font-size: 0.84em;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .missing-list a:hover {
+    background: var(--surface-2);
+    border-color: var(--primary);
+  }
+
+  .attest-card {
+    background: var(--info-bg);
+    border-color: var(--info-border);
+  }
+  .field-row {
+    display: grid;
+    gap: 6px;
+    margin: 14px 0;
+  }
+  .field-row label {
+    font-weight: 650;
+    font-size: 0.95em;
+  }
+  .field-row input[type="text"],
+  .field-row input[type="date"] {
+    width: 100%;
+    max-width: 440px;
+    font: inherit;
+    padding: 10px 14px;
+    border: 1.5px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--text);
+  }
+  .field-row input[type="text"]:focus,
+  .field-row input[type="date"]:focus {
+    border-color: var(--accent);
+    outline: 3px solid color-mix(in srgb, var(--accent) 30%, transparent);
+    outline-offset: 0;
+  }
+  .check-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 14px 0 4px;
+    cursor: pointer;
+    font-size: 0.95em;
+    max-width: 64ch;
+  }
+  .check-row input[type="checkbox"] {
+    margin-top: 4px;
+    width: 18px;
+    height: 18px;
+    flex: none;
+    accent-color: var(--primary);
+    cursor: pointer;
+  }
+
+  .doc-controls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 20px;
+    margin-bottom: 18px;
+    padding: 20px 22px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  .doc-controls .field-row { margin: 0; }
+  .doc-controls .field-full { grid-column: 1 / -1; }
+  .doc-controls input[type="text"],
+  .doc-controls input[type="date"] { max-width: none; }
+  .doc-controls .hint {
+    font-size: 0.8em;
+    color: var(--text-muted);
+    margin: 2px 0 0;
+  }
+
+  .locked-note {
+    padding: 20px 22px;
+    background: var(--surface-2);
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius);
+    color: var(--text-muted);
+    text-align: center;
+  }
+
+  .pdf-meta {
+    font-size: 0.88em;
+    color: var(--text-muted);
+    margin: 0 0 18px;
+  }
+  .pdf-status {
+    font-size: 0.88em;
+    color: var(--success);
+    margin: 10px 0 0;
+    min-height: 1.3em;
+  }
+  .pdf-status.is-error {
+    color: var(--danger, #B42318);
+  }
+
+  .action-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 6px;
+  }
+
+  @media (max-width: 640px) {
+    .status-grid, .doc-controls {
+      grid-template-columns: 1fr;
+    }
+    .doc-controls .field-full { grid-column: auto; }
+    .step-card { padding: 20px 18px; }
+  }
+</style>
+<script src="assets/js/nav.js" defer></script>
+</head>
+<body class="certify">
+<a class="skip-link" href="#content">Skip to completion check</a>
+
+<header class="site-nav">
+  <div class="wrap">
+    <a class="brand" href="./"><img class="brand-logo" src="assets/img/boc-logo.png" alt="Binghamton Outdoors Club logo"><span>Binghamton Outdoors Club</span><span class="brand-sub">Leader &amp; Field Training</span></a>
+    <nav class="nav-links" aria-label="Site">
+      <a href="./">Field Medicine</a>
+      <a href="leadership">Trail Leadership</a>
+      <a href="sim">Field Sims</a>
+      <a href="travel-reimbursement">Trip Forms</a>
+    </nav>
+  </div>
+</header>
+
+<header class="lesson-head">
+  <div class="wrap">
+    <div class="eyebrow"><span>Binghamton Outdoors Club</span><span class="dot">Downloadable PDF</span></div>
+    <h1>Record of Completion</h1>
+    <p class="lead">Check your progress, confirm completion, and download your Record of Completion as an 11&Prime; &times; 8.5&Prime; landscape PDF.</p>
+  </div>
+</header>
+
+<main id="content" class="wrap certify-main">
+
+  <!-- Step 1: Completion Check -->
+  <section class="step-card" id="step-1" aria-labelledby="step-1-title">
+    <div class="step-head">
+      <div>
+        <span class="step-kicker">Step 1</span>
+        <h2 id="step-1-title">Completion check</h2>
+      </div>
+      <span class="badge" id="overall-badge">Checking…</span>
+    </div>
+
+    <div class="status-grid">
+      <div class="status-box" id="lessons-box">
+        <div class="label">Lessons completed</div>
+        <div class="value" id="lessons-value">0 / 15</div>
+        <div class="detail" id="lessons-detail">Reading progress…</div>
+        <div class="mini-bar" role="progressbar" aria-valuemin="0" aria-valuemax="15" aria-valuenow="0" aria-label="Lessons completed"><span id="lessons-bar"></span></div>
+      </div>
+
+      <div class="status-box" id="exam-box">
+        <div class="label">Final exam (lessons 1–14)</div>
+        <div class="value" id="exam-value">Not taken</div>
+        <div class="detail" id="exam-detail">Pass mark: 30/40 (75%).</div>
+      </div>
+    </div>
+
+    <div class="missing-wrap" id="missing-wrap" hidden>
+      <h3 id="missing-heading">Missing items</h3>
+      <ul class="missing-list" id="missing-list"></ul>
+    </div>
+  </section>
+
+  <!-- Step 2: Self-Attestation (shown only when incomplete) -->
+  <section class="step-card attest-card" id="step-2" aria-labelledby="step-2-title" hidden>
+    <div class="step-head">
+      <div>
+        <span class="step-kicker">Step 2</span>
+        <h2 id="step-2-title">Self-attestation</h2>
+      </div>
+      <span class="badge badge-blue" id="attest-badge">Required to unlock</span>
+    </div>
+    <p>Not all lessons or the final exam are marked complete yet. If you learned the material off-site or in another browser, type your full name and check the box below to unlock your downloadable PDF record.</p>
+
+    <div class="field-row">
+      <label for="attest-name">Your full name</label>
+      <input type="text" id="attest-name" autocomplete="name" placeholder="e.g., Jordan Rivera">
+    </div>
+
+    <label class="check-row" for="attest-check">
+      <input type="checkbox" id="attest-check">
+      <span>I confirm that I reviewed and learned the OpenWFA course material and am completing this personal record honestly.</span>
+    </label>
+  </section>
+
+  <!-- Step 3: Downloadable PDF Record -->
+  <section class="step-card" id="step-3" aria-labelledby="step-3-title">
+    <div class="step-head">
+      <div>
+        <span class="step-kicker" id="step-3-kicker">Step 3</span>
+        <h2 id="step-3-title">Download PDF record</h2>
+      </div>
+      <span class="badge" id="doc-badge">Locked</span>
+    </div>
+
+    <div class="locked-note" id="doc-locked">
+      Complete Step 2 above by entering your full name and checking the confirmation box to unlock your PDF record.
+    </div>
+
+    <div id="doc-unlocked" hidden>
+      <p class="pdf-meta">Generates a real 11&Prime; &times; 8.5&Prime; landscape PDF right in your browser. Nothing is uploaded or stored.</p>
+
+      <div class="doc-controls">
+        <div class="field-row">
+          <label for="doc-name-input">Learner name</label>
+          <input type="text" id="doc-name-input" autocomplete="name" placeholder="Your full name">
+          <p class="hint">Auto-filled from your exam or self-attestation. Editable.</p>
+        </div>
+        <div class="field-row">
+          <label for="doc-date-input">Completion date</label>
+          <input type="text" id="doc-date-input" placeholder="e.g., May 1, 2026">
+          <p class="hint">Shown on the Completion Date line of the PDF.</p>
+        </div>
+        <div class="field-row field-full">
+          <label for="sig-input">Signature (optional)</label>
+          <input type="text" id="sig-input" placeholder="Leave blank for a clean line to sign by hand">
+          <p class="hint">Rendered in italic above the signature line when filled in.</p>
+        </div>
+      </div>
+
+      <div class="action-bar">
+        <button class="btn lg" type="button" id="btn-download-pdf">Generate &amp; Download PDF</button>
+        <button class="btn secondary" type="button" id="btn-open-pdf">Open PDF in new tab</button>
+        <a class="btn secondary" href="first-aid">Back to lessons</a>
+      </div>
+      <p class="pdf-status" id="pdf-status" aria-live="polite"></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="https://github.com/owenriverk/wfa-precourse">Source on GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var LESSONS = [
+    { id: "01", href: "lessons/01_Provider_Safety", title: "1. Provider Safety" },
+    { id: "02", href: "lessons/02_Patient_Assessment", title: "2. Patient Assessment" },
+    { id: "03", href: "lessons/03_Airway", title: "3. Airway & Breathing" },
+    { id: "04", href: "lessons/04_Bleeding_Wounds", title: "4. Bleeding & Wounds" },
+    { id: "05", href: "lessons/05_Shock", title: "5. Shock" },
+    { id: "06", href: "lessons/06_Musculoskeletal", title: "6. Musculoskeletal" },
+    { id: "07", href: "lessons/07_Spine", title: "7. Head, Neck & Spine" },
+    { id: "08", href: "lessons/08_Heat", title: "8. Heat" },
+    { id: "09", href: "lessons/09_Cold", title: "9. Cold" },
+    { id: "10", href: "lessons/10_Anaphylaxis", title: "10. Anaphylaxis" },
+    { id: "11", href: "lessons/11_Medical", title: "11. Medical" },
+    { id: "12", href: "lessons/12_Bites_Stings", title: "12. Bites & Stings" },
+    { id: "13", href: "lessons/13_Evacuation", title: "13. Evacuation" },
+    { id: "14", href: "lessons/14_Water_Lightning", title: "14. Water & Lightning" },
+    { id: "15", href: "lessons/15_Kits_Preparation", title: "15. Kits & Preparation" }
+  ];
+
+  function getItem(k) {
+    try { return localStorage.getItem(k); } catch (e) { return null; }
+  }
+
+  function longDate(d) {
+    return d.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+  }
+
+  function longDateFromISO(iso) {
+    if (!iso || typeof iso !== "string") return longDate(new Date());
+    var p = iso.split("-");
+    if (p.length !== 3) return longDate(new Date());
+    return longDate(new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10)));
+  }
+
+  // Read completion state
+  var completedCount = 0;
+  var missingLessons = [];
+  LESSONS.forEach(function (l) {
+    if (getItem("wfa_completed_" + l.id) === "true") {
+      completedCount++;
+    } else {
+      missingLessons.push(l);
+    }
+  });
+
+  var exam = null;
+  var examRaw = getItem("wfa_final_exam");
+  if (examRaw) {
+    try {
+      var parsed = JSON.parse(examRaw);
+      if (parsed && typeof parsed.score === "number") exam = parsed;
+    } catch (e) { exam = null; }
+  }
+
+  var examTotal = exam && exam.total ? exam.total : 40;
+  var examPct = exam ? (typeof exam.pct === "number" ? exam.pct : Math.round((exam.score / examTotal) * 100)) : 0;
+  var examPassed = !!(exam && exam.passed);
+  var allComplete = completedCount === LESSONS.length && examPassed;
+
+  // Populate Step 1
+  var lessonsBox = document.getElementById("lessons-box");
+  var lessonsBar = document.getElementById("lessons-bar");
+  document.getElementById("lessons-value").textContent = completedCount + " / " + LESSONS.length;
+  document.getElementById("lessons-detail").textContent =
+    completedCount === LESSONS.length ? "All lessons marked complete." : (LESSONS.length - completedCount) + " remaining.";
+  lessonsBar.style.width = Math.round((completedCount / LESSONS.length) * 100) + "%";
+  lessonsBar.parentElement.setAttribute("aria-valuenow", String(completedCount));
+  if (completedCount === LESSONS.length) lessonsBox.classList.add("is-done");
+
+  var examBox = document.getElementById("exam-box");
+  var examValue = document.getElementById("exam-value");
+  var examDetail = document.getElementById("exam-detail");
+  if (examPassed) {
+    examBox.classList.add("is-done");
+    examValue.textContent = "Passed · " + exam.score + "/" + examTotal;
+    examDetail.textContent = examPct + "% on " + longDateFromISO(exam.date) + ".";
+  } else if (exam) {
+    examValue.textContent = "Below passing · " + exam.score + "/" + examTotal;
+    examDetail.textContent = examPct + "% on " + longDateFromISO(exam.date) + ". Pass mark: 30/40 (75%).";
+  } else {
+    examValue.textContent = "Not taken";
+    examDetail.textContent = "Pass mark: 30/40 (75%).";
+  }
+
+  var overallBadge = document.getElementById("overall-badge");
+  if (allComplete) {
+    overallBadge.textContent = "Complete";
+    overallBadge.className = "badge badge-green";
+  } else {
+    overallBadge.textContent = "Incomplete";
+    overallBadge.className = "badge badge-orange";
+  }
+
+  var missingWrap = document.getElementById("missing-wrap");
+  var missingList = document.getElementById("missing-list");
+  if (!allComplete) {
+    missingWrap.hidden = false;
+    var itemsHtml = "";
+    missingLessons.forEach(function (l) {
+      itemsHtml += '<li><a href="' + l.href + '">' + l.title + "</a></li>";
+    });
+    if (!examPassed) {
+      itemsHtml += '<li><a href="final_exam">' + (exam ? "Retake Final Exam" : "Take Final Exam") + "</a></li>";
+    }
+    missingList.innerHTML = itemsHtml;
+  }
+
+  // Elements for Steps 2 & 3
+  var step2 = document.getElementById("step-2");
+  var attestBadge = document.getElementById("attest-badge");
+  var attestName = document.getElementById("attest-name");
+  var attestCheck = document.getElementById("attest-check");
+
+  var step3Kicker = document.getElementById("step-3-kicker");
+  var docBadge = document.getElementById("doc-badge");
+  var docLocked = document.getElementById("doc-locked");
+  var docUnlocked = document.getElementById("doc-unlocked");
+  var docNameInput = document.getElementById("doc-name-input");
+  var docDateInput = document.getElementById("doc-date-input");
+  var sigInput = document.getElementById("sig-input");
+  var btnDownloadPdf = document.getElementById("btn-download-pdf");
+  var btnOpenPdf = document.getElementById("btn-open-pdf");
+  var pdfStatus = document.getElementById("pdf-status");
+
+  var todayText = longDate(new Date());
+  var displayDate = allComplete && exam && exam.date ? longDateFromISO(exam.date) : todayText;
+  docDateInput.value = displayDate;
+
+  function setUnlocked(unlocked) {
+    docLocked.hidden = unlocked;
+    docUnlocked.hidden = !unlocked;
+    if (unlocked) {
+      docBadge.textContent = "Ready to download";
+      docBadge.className = "badge badge-green";
+    } else {
+      docBadge.textContent = "Locked";
+      docBadge.className = "badge";
+    }
+  }
+
+  if (allComplete) {
+    step2.hidden = true;
+    step3Kicker.textContent = "Step 2";
+    docNameInput.value = exam && exam.name ? exam.name : "";
+    setUnlocked(true);
+  } else {
+    step2.hidden = false;
+    step3Kicker.textContent = "Step 3";
+    if (exam && exam.name) {
+      attestName.value = exam.name;
+      docNameInput.value = exam.name;
+    }
+
+    function evaluateAttestation() {
+      var nameVal = attestName.value.trim();
+      var ready = nameVal.length > 0 && attestCheck.checked;
+      docNameInput.value = attestName.value;
+      if (ready) {
+        attestBadge.textContent = "Confirmed";
+        attestBadge.className = "badge badge-green";
+      } else {
+        attestBadge.textContent = "Required to unlock";
+        attestBadge.className = "badge badge-blue";
+      }
+      setUnlocked(ready);
+    }
+
+    attestName.addEventListener("input", evaluateAttestation);
+    attestCheck.addEventListener("change", evaluateAttestation);
+    evaluateAttestation();
+  }
+
+  docNameInput.addEventListener("input", function () {
+    if (!allComplete) attestName.value = docNameInput.value;
+  });
+
+  // ---------------------------------------------------------------------------
+  // Zero-dependency pure-JS PDF 1.4 generator (792 x 612 pt, 11" x 8.5")
+  // ---------------------------------------------------------------------------
+  var PDF_FILENAME = "Outdoors-Club-Wilderness-First-Aid-Record.pdf";
+
+  // Standard Adobe Type1 character widths (1/1000 em) for ASCII 32..126
+  var W_HELV = [
+    278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,
+    556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,
+    1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,
+    667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,
+    333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,
+    556,556,333,500,278,556,500,722,500,500,500,334,260,334,584
+  ];
+  var W_HELV_BOLD = [
+    278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,
+    556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,
+    975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,
+    667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,
+    333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,
+    611,611,389,556,333,611,556,778,556,556,500,389,280,389,584
+  ];
+  var W_TIMES_ITALIC = [
+    250,333,420,500,500,833,778,214,333,333,500,675,250,333,250,278,
+    500,500,500,500,500,500,500,500,500,500,333,333,675,675,675,500,
+    920,611,611,667,722,611,611,722,722,333,444,667,556,833,667,722,
+    611,722,611,500,556,722,611,833,611,556,556,389,278,389,422,500,
+    333,500,500,444,500,444,278,500,500,278,278,444,278,722,500,500,
+    500,500,389,389,278,500,444,667,444,444,389,400,275,400,541
+  ];
+  var FONT_WIDTHS = {
+    F1: W_HELV,
+    F2: W_HELV_BOLD,
+    F3: W_TIMES_ITALIC
+  };
+
+  function toWinAnsi(str) {
+    var out = "";
+    var s = String(str || "");
+    for (var i = 0; i < s.length; i++) {
+      var code = s.charCodeAt(i);
+      if (code === 0x2018 || code === 0x2019) out += "'";
+      else if (code === 0x201C || code === 0x201D) out += '"';
+      else if (code === 0x2013) out += "-";
+      else if (code === 0x2014) out += "-";
+      else if (code === 0x00A0) out += " ";
+      else if (code === 0x000D || code === 0x000A) out += " ";
+      else if (code >= 0x20 && code <= 0x7E) out += s.charAt(i);
+      else if (code >= 0xA0 && code <= 0xFF) out += s.charAt(i);
+    }
+    return out;
+  }
+
+  function pdfEscape(str) {
+    return toWinAnsi(str)
+      .replace(/\\/g, "\\\\")
+      .replace(/\(/g, "\\(")
+      .replace(/\)/g, "\\)");
+  }
+
+  function measureText(text, fontKey, size, tracking) {
+    var widths = FONT_WIDTHS[fontKey] || W_HELV;
+    var s = toWinAnsi(text);
+    var total = 0;
+    for (var i = 0; i < s.length; i++) {
+      var c = s.charCodeAt(i);
+      var w = (c >= 32 && c <= 126) ? widths[c - 32] : 556;
+      total += (w * size) / 1000;
+    }
+    if (tracking && s.length > 1) {
+      total += tracking * (s.length - 1);
+    }
+    return total;
+  }
+
+  function fitFontSize(text, fontKey, maxSize, minSize, maxWidth) {
+    var size = maxSize;
+    while (size > minSize && measureText(text, fontKey, size, 0) > maxWidth) {
+      size -= 0.5;
+    }
+    return size;
+  }
+
+  function strToBytes(str) {
+    var bytes = new Uint8Array(str.length);
+    for (var i = 0; i < str.length; i++) {
+      bytes[i] = str.charCodeAt(i) & 0xFF;
+    }
+    return bytes;
+  }
+
+  function pad10(n) {
+    var s = String(n);
+    while (s.length < 10) s = "0" + s;
+    return s;
+  }
+
+  function loadLogoJpeg() {
+    return new Promise(function (resolve) {
+      var img = new Image();
+      img.onload = function () {
+        try {
+          var maxDim = 320;
+          var scale = Math.min(1, maxDim / Math.max(img.naturalWidth || 1, img.naturalHeight || 1));
+          var w = Math.max(1, Math.round((img.naturalWidth || 1) * scale));
+          var h = Math.max(1, Math.round((img.naturalHeight || 1) * scale));
+          var canvas = document.createElement("canvas");
+          canvas.width = w;
+          canvas.height = h;
+          var ctx = canvas.getContext("2d");
+          ctx.fillStyle = "#FFFFFF";
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+          var dataUrl = canvas.toDataURL("image/jpeg", 0.92);
+          var b64 = dataUrl.split(",")[1];
+          var raw = atob(b64);
+          var bytes = new Uint8Array(raw.length);
+          for (var i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
+          resolve({ bytes: bytes, width: w, height: h });
+        } catch (err) {
+          resolve(null);
+        }
+      };
+      img.onerror = function () { resolve(null); };
+      img.src = "assets/img/boc-logo.png";
+    });
+  }
+
+  function buildCertificatePdf(data, logo) {
+    var PAGE_W = 792;
+    var PAGE_H = 612;
+    var CX = PAGE_W / 2;
+
+    var nameText = (data.name || "").trim();
+    var dateText = (data.date || "").trim() || longDate(new Date());
+    var sigText = (data.sig || "").trim();
+
+    var ops = [];
+    function centeredText(text, fontKey, size, y, rgb, tracking) {
+      var clean = toWinAnsi(text);
+      if (!clean) return;
+      var tc = tracking || 0;
+      var w = measureText(clean, fontKey, size, tc);
+      var x = CX - w / 2;
+      ops.push("BT");
+      ops.push(rgb + " rg");
+      ops.push("/" + fontKey + " " + size.toFixed(2) + " Tf");
+      if (tc) ops.push(tc.toFixed(2) + " Tc");
+      ops.push("1 0 0 1 " + x.toFixed(2) + " " + y.toFixed(2) + " Tm");
+      ops.push("(" + pdfEscape(clean) + ") Tj");
+      if (tc) ops.push("0 Tc");
+      ops.push("ET");
+    }
+
+    function centeredAt(centerX, text, fontKey, size, y, rgb) {
+      var clean = toWinAnsi(text);
+      if (!clean) return;
+      var w = measureText(clean, fontKey, size, 0);
+      var x = centerX - w / 2;
+      ops.push("BT");
+      ops.push(rgb + " rg");
+      ops.push("/" + fontKey + " " + size.toFixed(2) + " Tf");
+      ops.push("1 0 0 1 " + x.toFixed(2) + " " + y.toFixed(2) + " Tm");
+      ops.push("(" + pdfEscape(clean) + ") Tj");
+      ops.push("ET");
+    }
+
+    // Colors
+    var C_FOREST = "0 0.3529 0.2627";   // #005A43
+    var C_ACCENT = "0.1059 0.4784 0.3529"; // #1B7A5A
+    var C_INK = "0.0863 0.1373 0.1098"; // #16231C
+    var C_MUTED = "0.2980 0.3725 0.3294"; // #4C5F54
+    var C_SUBTLE = "0.3922 0.4627 0.4235"; // #64766C
+
+    // Crisp white background
+    ops.push("1 1 1 rg");
+    ops.push("0 0 792 612 re f");
+
+    // Outer forest-green border (#005A43)
+    ops.push(C_FOREST + " RG");
+    ops.push("3 w");
+    ops.push("28 28 736 556 re S");
+
+    // Inner accent-green border (#1B7A5A)
+    ops.push(C_ACCENT + " RG");
+    ops.push("1 w");
+    ops.push("36 36 720 540 re S");
+
+    // Optional centered BOC logo at top
+    if (logo && logo.bytes && logo.width && logo.height) {
+      var imgH = 74;
+      var imgW = imgH * (logo.width / logo.height);
+      if (imgW > 130) {
+        imgW = 130;
+        imgH = imgW * (logo.height / logo.width);
+      }
+      var imgX = CX - imgW / 2;
+      var imgY = 472;
+      ops.push("q");
+      ops.push(imgW.toFixed(2) + " 0 0 " + imgH.toFixed(2) + " " + imgX.toFixed(2) + " " + imgY.toFixed(2) + " cm");
+      ops.push("/Im1 Do");
+      ops.push("Q");
+    }
+
+    // Organization header
+    var orgY = logo ? 444 : 478;
+    centeredText("BINGHAMTON OUTDOORS CLUB", "F2", 12, orgY, C_FOREST, 2.0);
+
+    // Subtle accent divider under org name
+    ops.push(C_ACCENT + " RG");
+    ops.push("0.75 w");
+    ops.push("296 " + (orgY - 12).toFixed(2) + " m 496 " + (orgY - 12).toFixed(2) + " l S");
+
+    // Main title
+    var titleY = orgY - 52;
+    centeredText("RECORD OF COMPLETION", "F2", 24, titleY, C_FOREST, 1.5);
+
+    // Short divider under title
+    ops.push(C_ACCENT + " RG");
+    ops.push("1 w");
+    ops.push("336 " + (titleY - 16).toFixed(2) + " m 456 " + (titleY - 16).toFixed(2) + " l S");
+
+    // Learner name (auto-sized to fit cleanly)
+    var nameY = 296;
+    if (nameText) {
+      var nameSize = fitFontSize(nameText, "F2", 34, 18, 560);
+      centeredText(nameText, "F2", nameSize, nameY, C_FOREST, 0);
+    }
+
+    // Name underline
+    ops.push(C_FOREST + " RG");
+    ops.push("1.5 w");
+    ops.push("166 280 m 626 280 l S");
+
+    // Completion statement
+    centeredText("has completed Outdoors Club Wilderness First Aid Training.", "F1", 15, 240, C_INK, 0);
+
+    // Two-column Signature / Completion Date
+    var lineY = 148;
+    var labelY = 130;
+    var leftCX = 262;
+    var rightCX = 538;
+
+    ops.push(C_INK + " RG");
+    ops.push("1 w");
+    ops.push("142 " + lineY + " m 382 " + lineY + " l S");
+    ops.push("428 " + lineY + " m 648 " + lineY + " l S");
+
+    if (sigText) {
+      var sigSize = fitFontSize(sigText, "F3", 20, 12, 224);
+      centeredAt(leftCX, sigText, "F3", sigSize, lineY + 7, C_FOREST);
+    }
+    var dateSize = fitFontSize(dateText, "F1", 13.5, 10, 204);
+    centeredAt(rightCX, dateText, "F1", dateSize, lineY + 8, C_FOREST);
+
+    centeredAt(leftCX, "Signature", "F2", 9.5, labelY, C_MUTED);
+    centeredAt(rightCX, "Completion Date", "F2", 9.5, labelY, C_MUTED);
+
+    // Bottom disclaimer
+    centeredText("This document does not confer a professional certification.", "F1", 9, 64, C_SUBTLE, 0);
+
+    var streamBytes = strToBytes(ops.join("\n"));
+
+    // Assemble PDF objects with exact byte offsets
+    var chunks = [];
+    var offset = 0;
+    function pushBytes(b) {
+      chunks.push(b);
+      offset += b.length;
+    }
+    function pushStr(s) {
+      pushBytes(strToBytes(s));
+    }
+
+    var offsets = [0]; // index 0 unused
+    pushStr("%PDF-1.4\n");
+    pushBytes(new Uint8Array([0x25, 0xE2, 0xE3, 0xCF, 0xD3, 0x0A]));
+
+    function addObject(num, bodyStr, rawStream) {
+      offsets[num] = offset;
+      pushStr(num + " 0 obj\n" + bodyStr);
+      if (rawStream) {
+        pushStr("\nstream\n");
+        pushBytes(rawStream);
+        pushStr("\nendstream\nendobj\n");
+      } else {
+        pushStr("\nendobj\n");
+      }
+    }
+
+    var xobjDict = logo ? " /XObject << /Im1 8 0 R >>" : "";
+    addObject(1, "<< /Type /Catalog /Pages 2 0 R >>");
+    addObject(2, "<< /Type /Pages /Kids [3 0 R] /Count 1 >>");
+    addObject(3, "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + PAGE_W + " " + PAGE_H + "] /Resources << /Font << /F1 4 0 R /F2 5 0 R /F3 6 0 R >>" + xobjDict + " >> /Contents 7 0 R >>");
+    addObject(4, "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>");
+    addObject(5, "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>");
+    addObject(6, "<< /Type /Font /Subtype /Type1 /BaseFont /Times-Italic /Encoding /WinAnsiEncoding >>");
+    addObject(7, "<< /Length " + streamBytes.length + " >>", streamBytes);
+    if (logo) {
+      addObject(
+        8,
+        "<< /Type /XObject /Subtype /Image /Width " + logo.width + " /Height " + logo.height +
+        " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + logo.bytes.length + " >>",
+        logo.bytes
+      );
+    }
+
+    var objCount = logo ? 8 : 7;
+    var xrefOffset = offset;
+    pushStr("xref\n0 " + (objCount + 1) + "\n");
+    pushStr("0000000000 65535 f \n");
+    for (var i = 1; i <= objCount; i++) {
+      pushStr(pad10(offsets[i]) + " 00000 n \n");
+    }
+    pushStr("trailer\n<< /Size " + (objCount + 1) + " /Root 1 0 R >>\nstartxref\n" + xrefOffset + "\n%%EOF\n");
+
+    return new Blob(chunks, { type: "application/pdf" });
+  }
+
+  var cachedLogoPromise = null;
+  function getLogoOnce() {
+    if (!cachedLogoPromise) cachedLogoPromise = loadLogoJpeg();
+    return cachedLogoPromise;
+  }
+
+  function setStatus(msg, isError) {
+    pdfStatus.textContent = msg || "";
+    pdfStatus.className = isError ? "pdf-status is-error" : "pdf-status";
+  }
+
+  function createCurrentPdfBlob() {
+    var learnerName = docNameInput.value.trim();
+    if (!learnerName) {
+      setStatus("Enter a learner name before generating the PDF.", true);
+      docNameInput.focus();
+      return Promise.resolve(null);
+    }
+    setStatus("Generating PDF…", false);
+    return getLogoOnce().then(function (logo) {
+      return buildCertificatePdf({
+        name: learnerName,
+        date: docDateInput.value.trim() || longDate(new Date()),
+        sig: sigInput.value.trim()
+      }, logo);
+    });
+  }
+
+  btnDownloadPdf.addEventListener("click", function () {
+    createCurrentPdfBlob().then(function (blob) {
+      if (!blob) return;
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = PDF_FILENAME;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+      setStatus("Downloaded " + PDF_FILENAME + ".", false);
+    }).catch(function () {
+      setStatus("Could not generate the PDF. Please try again.", true);
+    });
+  });
+
+  btnOpenPdf.addEventListener("click", function () {
+    createCurrentPdfBlob().then(function (blob) {
+      if (!blob) return;
+      var url = URL.createObjectURL(blob);
+      window.open(url, "_blank", "noopener");
+      setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
+      setStatus("Opened PDF in a new tab.", false);
+    }).catch(function () {
+      setStatus("Could not open the PDF. Please try again.", true);
+    });
+  });
+})();
+</script>
+</body>
+</html>

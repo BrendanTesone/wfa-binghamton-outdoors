@@ -1,4 +1,4 @@
-/* The Burrito — hypothermia wrap: the floor matters most, and quiet is not better. */
+/* Wet Exit — hypothermia wrap: the floor matters most, and quiet is not better. */
 window.WFA_SCENARIO = {
   nlp: { sugar: 'food|eat|snack|something sweet' },
   env: '54°F air · 50°F water · wind down the lake',

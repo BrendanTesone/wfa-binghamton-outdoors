@@ -1,9 +1,17 @@
 .~lock.*
+~$*
 .DS_Store
+Thumbs.db
+desktop.ini
 .gstack/
 .backups/
 dist/
 .claude/
 .dev.vars
+.env
+.env.*
 node_modules/
 .wrangler/
+__pycache__/
+*.py[cod]
+How To_s/

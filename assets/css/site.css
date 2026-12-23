@@ -8,28 +8,28 @@
 :root {
   color-scheme: light;
 
-  /* brand */
-  --primary: #1B4F8A;
-  --primary-strong: #143C69;
+  /* brand — Binghamton Outdoors Club forest green & white */
+  --primary: #005A43;
+  --primary-strong: #004231;
   --primary-contrast: #FFFFFF;
-  --accent: #2C7BE5;
-  --link: #1A5FC2;
+  --accent: #1B7A5A;
+  --link: #0F6B4B;
 
   /* neutrals */
-  --bg: #F4F6F9;
+  --bg: #F6F9F7;
   --surface: #FFFFFF;
-  --surface-2: #EEF2F7;
-  --surface-3: #E3E9F1;
-  --text: #1E293B;
-  --text-muted: #5A6B80;
-  --text-faint: #8A97A8;
-  --border: #D8E0EA;
-  --border-strong: #B9C5D3;
+  --surface-2: #EDF3EF;
+  --surface-3: #E1EBE4;
+  --text: #16231C;
+  --text-muted: #4C5F54;
+  --text-faint: #788C80;
+  --border: #D4E0D8;
+  --border-strong: #B4C7BB;
 
   /* semantic */
   --danger: #B42318; --danger-bg: #FEF3F2; --danger-border: #F4B6B0;
   --warning: #B54708; --warning-bg: #FFF7ED; --warning-border: #F7C58C;
-  --info: #1D4ED8; --info-bg: #EFF5FF; --info-border: #B6CCF5;
+  --info: #0F6B4B; --info-bg: #ECF7F1; --info-border: #A8D7BE;
   --success: #157347; --success-bg: #EFFBF3; --success-border: #A9DFBE;
 
   /* type */
@@ -123,7 +123,8 @@ button { font: inherit; color: inherit; }
 }
 .site-nav .wrap { display: flex; align-items: center; gap: 16px; min-height: var(--nav-h); }
 .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 750; color: var(--text); text-decoration: none; letter-spacing: -0.01em; white-space: nowrap; }
-.brand svg { width: 28px; height: 28px; flex: none; }
+.brand svg, .brand img.brand-logo { width: 34px; height: 34px; flex: none; }
+.brand img.brand-logo { border-radius: 50%; object-fit: cover; background: #fff; border: 1px solid var(--border); }
 .brand .brand-sub { font-weight: 500; color: var(--text-muted); font-size: 0.85em; }
 .site-nav .nav-links { display: flex; gap: 4px; margin-left: auto; align-items: center; }
 .site-nav .nav-links a { color: var(--text-muted); text-decoration: none; padding: 8px 12px; border-radius: var(--radius-sm); font-weight: 500; font-size: 0.95em; }
@@ -356,11 +357,11 @@ tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--surface-2) 55
 .hero .lead { font-size: 1.15em; opacity: 0.92; max-width: 56ch; margin-bottom: 28px; }
 .hero .cta { display: flex; flex-wrap: wrap; gap: 12px; }
 .hero .btn { background: #fff; color: var(--primary-strong); border-color: #fff; }
-.hero .btn:hover { background: #EAF1FB; }
+.hero .btn:hover { background: #E9F4EE; }
 .hero .btn.secondary { background: transparent; color: #fff; border-color: rgba(255,255,255,0.55); }
 .hero .btn.secondary:hover { background: rgba(255,255,255,0.12); }
 .hero-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.hero-stats .stat { background: rgba(9, 24, 44, 0.35); border: 2px solid rgba(255,255,255,0.28); border-radius: 4px; padding: 14px 18px 12px; }
+.hero-stats .stat { background: rgba(4, 34, 24, 0.38); border: 2px solid rgba(255,255,255,0.28); border-radius: 4px; padding: 14px 18px 12px; }
 .hero-stats .stat .px { width: 18px; height: 18px; color: #7EE787; margin-bottom: 8px; display: block; }
 .hero-stats .stat-num { display: block; font-family: var(--font-pixel); font-size: 2.5em; font-weight: 400; line-height: 0.95; letter-spacing: 0.01em; }
 .hero-stats .stat-label { font-family: var(--font-pixel); font-size: 1.0em; opacity: 0.8; letter-spacing: 0.08em; text-transform: uppercase; }
@@ -519,39 +520,39 @@ body.exam .lesson-head .wrap { max-width: 868px; }
   mask: url(../img/pixel/caravan.svg) left bottom / auto 100% repeat-x; }
 
 /* ---------- CRT panel (practice scenarios) ---------- */
-.crt-panel { position: relative; overflow: hidden; background: #0E1B30; border: 2px solid #2C4A73; border-radius: 6px;
+.crt-panel { position: relative; overflow: hidden; background: #0B2219; border: 2px solid #265C46; border-radius: 6px;
   padding: 26px 30px 24px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: center; }
 .crt-panel::after { content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: repeating-linear-gradient(0deg, transparent 0 2px, rgba(140, 190, 255, 0.03) 2px 4px); }
+  background: repeating-linear-gradient(0deg, transparent 0 2px, rgba(126, 231, 135, 0.03) 2px 4px); }
 .crt-status { font-family: var(--font-pixel); font-size: 1.02em; letter-spacing: 0.09em; color: #7EE787;
   display: flex; flex-wrap: wrap; gap: 6px 22px; margin-bottom: 14px; text-transform: uppercase; }
 .crt-status span::before { content: "▸ "; opacity: 0.7; }
 .crt-panel h2 { color: #fff; font-size: 1.4em; margin-bottom: 6px; }
-.crt-panel p { color: #AFC3DE; margin: 0; }
+.crt-panel p { color: #B8D4C4; margin: 0; }
 .crt-badge { font-size: 0.72em; vertical-align: middle; font-family: var(--font-pixel); letter-spacing: 0.1em;
   color: #7EE787; border: 1px solid #2E5A41; background: rgba(126, 231, 135, 0.08); padding: 2px 10px; border-radius: 3px; }
 .crt-panel .btn { background: #7EE787; border-color: #7EE787; color: #08240F; font-family: var(--font-pixel); font-size: 1.3em; letter-spacing: 0.03em; }
 .crt-panel .btn:hover { background: #99F0A5; border-color: #99F0A5; }
-.crt-hint { font-family: var(--font-pixel); font-size: 1.05em; color: #6B87AC; margin-top: 12px !important; }
+.crt-hint { font-family: var(--font-pixel); font-size: 1.05em; color: #739A84; margin-top: 12px !important; }
 @media (max-width: 640px) { .crt-panel { grid-template-columns: 1fr; } .crt-panel .btn { width: 100%; text-align: center; } }
 
 /* ---------- Sim console (niche pages) ---------- */
-.sim-console { position: relative; overflow: hidden; background: #0E1B30; border: 2px solid #2C4A73;
+.sim-console { position: relative; overflow: hidden; background: #0B2219; border: 2px solid #265C46;
   border-radius: 6px; padding: 20px 24px 14px; margin-top: 28px; }
 .sim-console::after { content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: repeating-linear-gradient(0deg, transparent 0 2px, rgba(140, 190, 255, 0.03) 2px 4px); }
+  background: repeating-linear-gradient(0deg, transparent 0 2px, rgba(126, 231, 135, 0.03) 2px 4px); }
 .sim-console-head { display: flex; gap: 18px; align-items: center; margin-bottom: 4px; }
 .sim-console-head .duck { width: 54px; height: auto; }
 .sim-console h3 { font-family: var(--font-pixel); font-weight: 400; font-size: 1.55em; letter-spacing: 0.04em;
   color: #7EE787; margin: 0 0 2px; text-transform: uppercase; }
-.sim-console-head p { color: #AFC3DE; font-size: 0.92em; margin: 0; }
+.sim-console-head p { color: #B8D4C4; font-size: 0.92em; margin: 0; }
 .sim-console .simrow { margin: 10px 0 0; }
-.sim-console .simrow li { border-bottom: 1px solid #22354F; padding: 9px 0; }
+.sim-console .simrow li { border-bottom: 1px solid #194332; padding: 9px 0; }
 .sim-console .simrow li:last-child { border-bottom: 0; }
 .sim-console .simrow li::before { content: "▸"; color: #7EE787; opacity: 0.65; margin-right: 11px; }
 .sim-console .simrow a { color: #7EE787; font-family: var(--font-pixel); font-size: 1.24em; letter-spacing: 0.02em; text-decoration: none; }
 .sim-console .simrow a:hover { text-decoration: underline; }
-.sim-console .simrow .hook { color: #6B87AC; }
+.sim-console .simrow .hook { color: #739A84; }
 .crt-side { display: flex; flex-direction: column; align-items: center; gap: 14px; }
 .crt-side .duck { width: 76px; height: auto; }
 @media (max-width: 640px) { .sim-console-head { flex-direction: column; align-items: flex-start; gap: 10px; } }
@@ -559,13 +560,13 @@ body.exam .lesson-head .wrap { max-width: 868px; }
 /* ---------- Hero scene (pixel landscape + wagon train) ---------- */
 .hero-scene { position: absolute; left: 0; right: 0; bottom: 0; height: 152px; pointer-events: none; }
 .hero-scene > div { position: absolute; background: currentColor; }
-.scene-skyline { left: 0; right: 0; bottom: 42px; height: 66px; color: rgba(8, 20, 38, 0.30);
+.scene-skyline { left: 0; right: 0; bottom: 42px; height: 66px; color: rgba(4, 30, 20, 0.28);
   -webkit-mask: url(../img/pixel/skyline.svg) left bottom / 384px 66px repeat-x;
   mask: url(../img/pixel/skyline.svg) left bottom / 384px 66px repeat-x; }
-.scene-pines { left: 0; right: 0; bottom: 0; height: 66px; color: #0A1930;
+.scene-pines { left: 0; right: 0; bottom: 0; height: 66px; color: #052218;
   -webkit-mask: url(../img/pixel/pines.svg) left bottom / 384px 66px repeat-x;
   mask: url(../img/pixel/pines.svg) left bottom / 384px 66px repeat-x; }
-.scene-train { left: 0; width: calc(100% + 384px); bottom: 0; height: 66px; color: #0A1930;
+.scene-train { left: 0; width: calc(100% + 384px); bottom: 0; height: 66px; color: #052218;
   -webkit-mask: url(../img/pixel/train.svg) left bottom / 384px 66px repeat-x;
   mask: url(../img/pixel/train.svg) left bottom / 384px 66px repeat-x;
   animation: trail-march 40s linear infinite; }
@@ -661,7 +662,7 @@ body.lesson .tab.visited .tab-n {
 body.lesson .tab[aria-selected="true"] .tab-n,
 body.lesson .tab.visited[aria-selected="true"] .tab-n {
   background: var(--primary); color: var(--primary-contrast);
-  box-shadow: inset 0 0 0 2px var(--primary), 0 0 0 3px rgba(27, 79, 138, 0.14);
+  box-shadow: inset 0 0 0 2px var(--primary), 0 0 0 3px rgba(0, 90, 67, 0.16);
 }
 body.lesson .tab { position: relative; padding-right: 36px; }
 body.lesson .tab[aria-selected="true"]::after {   /* you are here */
@@ -782,5 +783,105 @@ body.lesson .lesson-footer-nav .btn.next::before {
   body.lesson .tab[aria-selected="true"] .tab-n {
     background: color-mix(in srgb, var(--primary-contrast) 22%, transparent);
     box-shadow: none; color: var(--primary-contrast);
+  }
+}
+
+/* ---------- Gas Forms 3-step lesson bar ---------- */
+.travel-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 22px;
+  padding: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+.travel-steps a {
+  flex: 1 1 0;
+  min-width: 140px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 0.93em;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--text-muted);
+  transition: background var(--ease), color var(--ease);
+}
+.travel-steps a:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+.travel-steps a[aria-current="page"] {
+  background: var(--primary);
+  color: var(--primary-contrast);
+}
+.travel-steps a[aria-current="page"]:hover {
+  background: var(--primary-strong);
+  color: var(--primary-contrast);
+}
+@media (max-width: 520px) {
+  .travel-steps a {
+    min-width: 0;
+    padding: 8px 8px;
+    font-size: 0.85em;
+  }
+}
+
+/* ---------- Standalone rule cards ---------- */
+.rule-card { background: var(--surface); border: 1px solid var(--border-strong); border-left: 5px solid var(--primary); border-radius: var(--radius); padding: 16px 20px; margin: 16px 0; box-shadow: var(--shadow-sm); }
+.rule-badge { display: inline-block; font-size: 0.72em; font-weight: 750; letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 9px; border-radius: 999px; background: var(--info-bg); color: var(--primary); margin-bottom: 8px; }
+.rule-statement { font-weight: 650; color: var(--text); margin: 0 0 6px; }
+.rule-why { font-size: 0.93em; color: var(--text-muted); margin: 0; }
+
+/* ---------- Trip Forms section switcher ---------- */
+.forms-switcher {
+  display: inline-flex;
+  gap: 4px;
+  margin: 0 0 12px;
+  padding: 4px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+.forms-switcher a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 0.9em;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--primary);
+  transition: background var(--ease), color var(--ease);
+}
+.forms-switcher a:hover {
+  background: var(--surface-2);
+  color: var(--primary-strong);
+}
+.forms-switcher a[aria-current="page"] {
+  background: var(--primary);
+  color: var(--primary-contrast);
+}
+.forms-switcher a[aria-current="page"]:hover {
+  background: var(--primary-strong);
+  color: var(--primary-contrast);
+}
+@media (max-width: 520px) {
+  .forms-switcher {
+    display: flex;
+    width: 100%;
+  }
+  .forms-switcher a {
+    flex: 1 1 0;
+    padding: 8px 10px;
+    font-size: 0.86em;
   }
 }

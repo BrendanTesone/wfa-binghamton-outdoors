@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Travel Reimbursement Quiz: Travel Lessons | Binghamton Outdoors Club</title>
+<meta name="description" content="Quick 10-question quiz on filling out and turning in the Binghamton University Club Sports Travel Expense and Reimbursement Report.">
+<meta name="theme-color" content="#005A43">
+<link rel="icon" href="assets/img/boc-logo.png" type="image/png">
+<link rel="stylesheet" href="assets/css/site.css">
+<style>
+  .quiz-main { max-width: 820px; padding-top: 32px; padding-bottom: 16px; }
+  .quiz-head { margin-bottom: 22px; }
+  .quiz-head h1 { font-size: clamp(1.7rem, 1.25rem + 1.5vw, 2.3rem); margin: 0 0 8px; }
+  .quiz-head p { color: var(--text-muted); margin: 0; max-width: 64ch; }
+  .quiz-nav-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 32px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+  @media (max-width: 520px) {
+    .quiz-nav-bottom .btn { width: 100%; }
+  }
+</style>
+<script src="assets/js/nav.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-nav">
+  <div class="wrap">
+    <a class="brand" href="./"><img class="brand-logo" src="assets/img/boc-logo.png" alt="Binghamton Outdoors Club logo"><span>Binghamton Outdoors Club</span><span class="brand-sub">Leader &amp; Field Training</span></a>
+    <nav class="nav-links" aria-label="Site">
+      <a href="./">Field Medicine</a>
+      <a href="leadership">Trail Leadership</a>
+      <a href="sim">Field Sims</a>
+      <a href="travel-reimbursement" aria-current="page">Trip Forms</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap quiz-main" id="main">
+
+  <nav class="forms-switcher" aria-label="Trip Forms sections">
+    <a href="travel-reimbursement" aria-current="page">Gas Forms</a>
+    <a href="roster">Roster Lessons</a>
+  </nav>
+
+  <nav class="travel-steps" aria-label="Gas Forms steps">
+    <a href="travel-reimbursement">1. Instruction</a>
+    <a href="travel-reimbursement-quiz" aria-current="page">2. Quiz</a>
+    <a href="travel-reimbursement-sim">3. Practice</a>
+  </nav>
+
+  <header class="quiz-head">
+    <h1>Travel Reimbursement Quiz</h1>
+    <p class="quiz-intro">Check that you know the club rules before you fill out a packet. Pick an answer for each question to get instant feedback.</p>
+  </header>
+
+  <div id="quiz-container" aria-live="polite"></div>
+
+  <div id="score-display" class="score-banner" hidden>
+    <h3 id="score-value">0 / 10</h3>
+    <p id="score-message"></p>
+    <div class="actions">
+      <button type="button" class="btn secondary" id="btn-retry">Retry Quiz</button>
+      <a class="btn" href="travel-reimbursement-sim">Next: 3. Practice &rarr;</a>
+    </div>
+  </div>
+
+  <div class="quiz-nav-bottom">
+    <a class="btn secondary" href="travel-reimbursement">&larr; Back to 1. Instruction</a>
+    <a class="btn" href="travel-reimbursement-sim">Next: 3. Practice &rarr;</a>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="https://github.com/owenriverk/wfa-precourse">Source on GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var QUESTIONS = [
+    {
+      q: "Which 3 fields do active drivers fill out before the trip?",
+      options: [
+        { text: "\"Traveler Name\", \"Traveler Address\", and \"Traveler Signature\"", correct: true },
+        { text: "\"Club\", \"Destination City and State\", and \"Departure Date\"", correct: false },
+        { text: "\"Traveler Name\", \"Mode of Transportation\", and Page 2 Mileage Table", correct: false },
+        { text: "\"Total Mileage\", \"Foundation Account\", and \"Club President Signature\"", correct: false }
+      ],
+      explanation: "Active drivers only fill out \"Traveler Name\", \"Traveler Address\", and \"Traveler Signature\" (and date) before the trip. The club/eBoard fills out everything else."
+    },
+    {
+      q: "What are the current club mileage rates for day trips and multi-day trips?",
+      options: [
+        { text: "$0.25/mi for day trips and $0.30/mi for multi-day trips (subject to gas price changes)", correct: true },
+        { text: "$0.30/mi for day trips and $0.25/mi for multi-day trips", correct: false },
+        { text: "$0.20/mi for all trips regardless of length", correct: false },
+        { text: "$0.50/mi for day trips and $0.65/mi for multi-day trips", correct: false }
+      ],
+      explanation: "Current rates are $0.25/mi for day trips and $0.30/mi for multi-day trips. Rates can change with gas prices, so confirm before big trips."
+    },
+    {
+      q: "In the \"OFFICE USE ONLY\" section, which line does the Club President sign and which line does Campus Rec fill in?",
+      options: [
+        { text: "President signs \"Club President Name and Authorization Signature\"; Campus Rec fills in \"Club Sports Administrative Authorization\"", correct: true },
+        { text: "President fills in \"Club Sports Administrative Authorization\"; Campus Rec signs \"Club President Name and Authorization Signature\"", correct: false },
+        { text: "The driver signs both lines after the trip", correct: false },
+        { text: "Leave both lines blank until the check is ready", correct: false }
+      ],
+      explanation: "After reviewing the form, the President signs \"Club President Name and Authorization Signature\". Leave \"Club Sports Administrative Authorization\" blank for Campus Rec."
+    },
+    {
+      q: "How should \"Total Mileage (GAS)- Receipted\" be handled on a personal-car trip vs. a rental car trip?",
+      options: [
+        { text: "Leave it blank for personal cars; fill it with the gas receipt + credit card statement for rental cars (skipping per-mile and Page 2)", correct: true },
+        { text: "Fill it in for personal cars using estimated gas costs, and leave it blank for rental cars", correct: false },
+        { text: "Always fill it in along with Page 2 for every trip", correct: false },
+        { text: "Always leave it blank for both personal cars and rental cars", correct: false }
+      ],
+      explanation: "Personal-car trips use per-mile reimbursement, so leave \"Total Mileage (GAS)- Receipted\" blank. Rental car trips use receipted gas with the gas receipt and credit card statement attached, and skip the per-mile calculation and Page 2."
+    },
+    {
+      q: "On \"Mode of Transportation\" for a rental car trip, what should you mark?",
+      options: [
+        { text: "Write in \"Rental Car\" and circle it (do not circle \"Van\")", correct: true },
+        { text: "Circle \"Van\"", correct: false },
+        { text: "Circle \"Personal Car\"", correct: false },
+        { text: "Leave \"Mode of Transportation\" blank", correct: false }
+      ],
+      explanation: "For rental car trips, do not circle \"Van\". Write in \"Rental Car\" (or \"Other\") next to it and circle it."
+    },
+    {
+      q: "When do drivers/eBoard hand the filled form to the President, and what is the ideal deadline for submitting to Club Sports?",
+      options: [
+        { text: "Monday after the trip; President ideally submits by the next Friday checkout (East Gym, to the right)", correct: true },
+        { text: "Friday before the trip; President submits within 90 days", correct: false },
+        { text: "The end of the semester for all trips at once", correct: false },
+        { text: "Within 24 hours of returning; drop it in the student mailbox", correct: false }
+      ],
+      explanation: "Turn completed forms in to the Club Presidents on the Monday after the trip so they can review and ideally submit to Club Sports (East Gym, to the right) by the next Friday checkout."
+    },
+    {
+      q: "Which comes first: logging the reimbursement on the Budget Sheet or the President submitting it to Club Sports?",
+      options: [
+        { text: "Log it on the Budget Sheet before submitting to Club Sports", correct: true },
+        { text: "Submit to Club Sports first, then log it on the Budget Sheet after the check arrives", correct: false },
+        { text: "Only log it on the Budget Sheet if it is a rental car trip", correct: false },
+        { text: "Campus Rec logs it on the Budget Sheet for the club", correct: false }
+      ],
+      explanation: "It goes on the Budget Sheet once it is handed to the President, before the President submits the packet to Club Sports."
+    },
+    {
+      q: "What do you put for \"Destination City and State\" on a multi-stop trip?",
+      options: [
+        { text: "Your most prominent stop or the last stop before Binghamton", correct: true },
+        { text: "Only Binghamton, NY", correct: false },
+        { text: "Leave it blank and write 'Multi-stop'", correct: false },
+        { text: "The starting town of each driver's home address", correct: false }
+      ],
+      explanation: "On a multi-stop trip, put your most prominent stop or the last stop before Binghamton."
+    },
+    {
+      q: "How are tolls normally handled on club trips?",
+      options: [
+        { text: "We don't do tolls directly because of receipt/card statement hassle; if needed, bump the mileage rate slightly (max 2 decimal places)", correct: true },
+        { text: "Always claim exact E-ZPass tolls with a messy rate like $0.3009 per mile", correct: false },
+        { text: "Drivers write an estimate on the \"Total Toll(s)\" line with no receipt", correct: false },
+        { text: "Tolls are doubled and added to \"Total Mileage- Not Receipted\"", correct: false }
+      ],
+      explanation: "Leave \"Total Toll(s)\" blank. Getting a receipt and credit card statement from every member is too complicated, so if needed we bump the mileage rate slightly and stick to 2 decimal places (like $0.32)."
+    },
+    {
+      q: "What unit must the stapled Google Maps screenshot show (including on Canada trips), and how long are reimbursement checks valid?",
+      options: [
+        { text: "Miles (not km); checks are valid for 90 days", correct: true },
+        { text: "Kilometers on international trips; checks are valid for 30 days", correct: false },
+        { text: "Minutes driven only; checks never expire", correct: false },
+        { text: "Miles (not km); checks are valid for 1 year", correct: false }
+      ],
+      explanation: "Always make sure the Google Maps screenshot shows miles, not km (switch units on Canada trips if needed). Reimbursement checks are valid for 90 days; after a long while, Club Sports may mail an uncollected check to the address on Page 1."
+    }
+  ];
+
+  var LETTERS = ["A", "B", "C", "D"];
+  var container = document.getElementById("quiz-container");
+  var scoreBox = document.getElementById("score-display");
+  var scoreValue = document.getElementById("score-value");
+  var scoreMessage = document.getElementById("score-message");
+  var retryBtn = document.getElementById("btn-retry");
+
+  var answered = 0;
+  var correctCount = 0;
+
+  function shuffle(arr) {
+    var copy = arr.slice();
+    for (var i = copy.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = copy[i];
+      copy[i] = copy[j];
+      copy[j] = tmp;
+    }
+    return copy;
+  }
+
+  function updateScore() {
+    if (answered < QUESTIONS.length) return;
+    scoreValue.textContent = correctCount + " / " + QUESTIONS.length;
+    if (correctCount === QUESTIONS.length) {
+      scoreMessage.textContent = "Perfect score. You're ready for the form simulation.";
+    } else if (correctCount >= 8) {
+      scoreMessage.textContent = "Strong run. Review any missed explanations above, then try the simulation.";
+    } else {
+      scoreMessage.textContent = "Good warm-up. Check the missed rules above or revisit 1. Instruction before practicing.";
+    }
+    scoreBox.hidden = false;
+    scoreBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  function renderQuiz() {
+    answered = 0;
+    correctCount = 0;
+    scoreBox.hidden = true;
+    container.innerHTML = "";
+
+    QUESTIONS.forEach(function (item, idx) {
+      var card = document.createElement("section");
+      card.className = "quiz-question";
+      card.setAttribute("aria-label", "Question " + (idx + 1));
+
+      var qText = document.createElement("p");
+      qText.className = "q-text";
+      var qNum = document.createElement("span");
+      qNum.className = "q-n";
+      qNum.textContent = (idx + 1) + ".";
+      qText.appendChild(qNum);
+      qText.appendChild(document.createTextNode(" " + item.q));
+      card.appendChild(qText);
+
+      var list = document.createElement("ul");
+      list.className = "quiz-options";
+
+      var exp = document.createElement("div");
+      exp.className = "explanation";
+      exp.hidden = true;
+
+      var shuffled = shuffle(item.options);
+      var buttons = [];
+
+      shuffled.forEach(function (opt, oIdx) {
+        var li = document.createElement("li");
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "quiz-option";
+        btn.dataset.correct = opt.correct ? "true" : "false";
+
+        var letter = document.createElement("span");
+        letter.className = "opt-l";
+        letter.textContent = LETTERS[oIdx];
+
+        var label = document.createElement("span");
+        label.textContent = opt.text;
+
+        btn.appendChild(letter);
+        btn.appendChild(label);
+        li.appendChild(btn);
+        list.appendChild(li);
+        buttons.push(btn);
+
+        btn.addEventListener("click", function () {
+          if (btn.disabled) return;
+          answered += 1;
+          buttons.forEach(function (b) {
+            b.disabled = true;
+            if (b.dataset.correct === "true") {
+              b.classList.add("correct");
+            }
+          });
+          if (opt.correct) {
+            correctCount += 1;
+            exp.className = "explanation correct-exp";
+            exp.innerHTML = "<strong>Correct.</strong> " + item.explanation;
+          } else {
+            btn.classList.add("incorrect");
+            exp.className = "explanation incorrect-exp";
+            exp.innerHTML = "<strong>Not quite.</strong> " + item.explanation;
+          }
+          exp.hidden = false;
+          updateScore();
+        });
+      });
+
+      card.appendChild(list);
+      card.appendChild(exp);
+      container.appendChild(card);
+    });
+  }
+
+  retryBtn.addEventListener("click", function () {
+    renderQuiz();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  renderQuiz();
+})();
+</script>
+
+</body>
+</html>

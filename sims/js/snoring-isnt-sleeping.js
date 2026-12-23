@@ -1,4 +1,4 @@
-/* Snoring Isn't Sleeping — an obstructed airway outranks everything but a severe bleed. */
+/* Down at Mile Eight — an obstructed airway outranks everything but a severe bleed. */
 window.WFA_SCENARIO = {
   env: '55°F · shaded ravine edge · late afternoon',
   brief: '<p>Eight miles into a trail run with Priya, you round a bend and she pulls up short. A runner is off the low side of the trail below a root step, face-down in the duff, one arm thrown uphill, race bib still pinned on. There’s nobody else around, and nobody saw it happen. From ten feet away you can hear him snoring.</p><p>Both phones read SOS only. The knoll you passed three hundred yards back had one bar.</p>',

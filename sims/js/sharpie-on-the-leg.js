@@ -1,4 +1,4 @@
-/* Sharpie on the Leg — a rattlesnake bite, five miles out, and a group full of movie medicine. */
+/* Five Miles Up the Canyon — a rattlesnake bite, five miles out, and a group full of movie medicine. */
 window.WFA_SCENARIO = {
   env: '91°F · sun and slickrock · five miles up the canyon',
   brief: '<p>Desert canyon dayhike, four of you, five miles from the trailhead. Stepping over a downed cottonwood, Marcus takes a rattlesnake strike above the ankle. The snake is coiled under the log, still rattling, and everyone in the group has a theory from a movie about knives, suction, ice, or tourniquets, and they’re all talking at once.</p><p>You have one bar of signal, a Sharpie in somebody’s pack, and shade close by.</p>',

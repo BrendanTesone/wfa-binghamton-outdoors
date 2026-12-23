@@ -1,4 +1,4 @@
-/* Stop Peeking — direct pressure works by being held, not checked on. */
+/* The Camp Knife — direct pressure works by being held, not checked on. */
 window.WFA_SCENARIO = {
   nlp: { csm: 'fingers|hand', peek: 'under the bandage|under the dressing|is it stopped|stopped bleeding|take a look' },
   env: '61°F · morning sun · basecamp on the river bar',

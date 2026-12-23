@@ -13,20 +13,20 @@
    so per-cell layout tweaks for those must hang off the id, never a class.
    ========================================================================== */
 :root {
-  --hud-bg:        #0E1B30;
-  --hud-bg-2:      #13233C;
-  --hud-bg-3:      #1B3055;
-  --hud-line:      #2C4A73;
-  --hud-line-soft: #22354F;
+  --hud-bg:        #0B2219;
+  --hud-bg-2:      #102D22;
+  --hud-bg-3:      #163D2E;
+  --hud-line:      #265C46;
+  --hud-line-soft: #194332;
   --hud-green:     #7EE787;
   --hud-green-hi:  #99F0A5;
-  --hud-ink:       #AFC3DE;
-  --hud-ink-dim:   #6B87AC;
-  --hud-ink-off:   #7C99BC;
-  --hud-ink-lit:   #8FA6C4;
+  --hud-ink:       #B8D4C4;
+  --hud-ink-dim:   #739A84;
+  --hud-ink-off:   #82A893;
+  --hud-ink-lit:   #97B8A5;
   --hud-amber:     #F3C07B;
-  --hud-scan:      repeating-linear-gradient(0deg, transparent 0 2px, rgba(140, 190, 255, 0.035) 2px 4px);
-  --hud-scan-lit:  repeating-linear-gradient(0deg, transparent 0 2px, rgba(14, 27, 48, 0.055) 2px 4px);
+  --hud-scan:      repeating-linear-gradient(0deg, transparent 0 2px, rgba(126, 231, 135, 0.035) 2px 4px);
+  --hud-scan-lit:  repeating-linear-gradient(0deg, transparent 0 2px, rgba(11, 34, 25, 0.055) 2px 4px);
   --frame-pad:     10px;
 }
 

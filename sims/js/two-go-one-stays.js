@@ -1,4 +1,4 @@
-/* Two Go, One Stays — a wrecked ankle, a dying phone, and a note that does the rescuing. */
+/* Six Miles In, 8% Battery — a wrecked ankle, a dying phone, and a note that does the rescuing. */
 window.WFA_SCENARIO = {
   env: '58°F · clearing skies · six miles in, three hours of light',
   brief: '<p>Backpacking loop, day three, group of four. On the talus crossing below the pass, a slab tips under Kim and her ankle folds. She tried one step and went white. Six miles of trail between you and the trailhead, about three hours of daylight, and one phone among you, down to 8% because somebody navigated with it all day.</p><p>You have overnight gear, a paper map, and three healthy walkers counting you.</p>',

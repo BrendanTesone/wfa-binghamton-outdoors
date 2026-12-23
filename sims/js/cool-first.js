@@ -1,4 +1,4 @@
-/* Cool First — heat stroke: cool now, right here, with what you have. */
+/* Noon on the Ridge — heat stroke: cool now, right here, with what you have. */
 window.WFA_SCENARIO = {
   nlp: { soak: 'pour water|douse|wet him down', mental: 'name|orientation|confused' },
   env: '95°F · noon · no shade worth the name',

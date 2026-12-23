@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roster Quiz: Roster Lessons | Binghamton Outdoors Club</title>
+<meta name="description" content="10-question quiz on building, prioritizing, and submitting a Binghamton Outdoors Club trip roster to Club Sports.">
+<meta name="theme-color" content="#005A43">
+<link rel="icon" href="assets/img/boc-logo.png" type="image/png">
+<link rel="stylesheet" href="assets/css/site.css">
+<style>
+  .quiz-main { max-width: 820px; padding-top: 32px; padding-bottom: 16px; }
+  .forms-switcher {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin: 0 0 12px;
+    padding: 4px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+  }
+  .forms-switcher a {
+    padding: 7px 14px;
+    border-radius: calc(var(--radius) - 3px);
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .forms-switcher a:hover {
+    color: var(--primary);
+    background: var(--bg-soft, #eef5f2);
+  }
+  .forms-switcher a.active {
+    background: var(--primary);
+    color: var(--primary-contrast);
+  }
+  .quiz-head { margin-bottom: 22px; }
+  .quiz-head h1 { font-size: clamp(1.7rem, 1.25rem + 1.5vw, 2.3rem); margin: 0 0 8px; }
+  .quiz-head p { color: var(--text-muted); margin: 0; max-width: 64ch; }
+  .quiz-nav-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 32px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+  @media (max-width: 520px) {
+    .quiz-nav-bottom .btn { width: 100%; }
+  }
+</style>
+<script src="assets/js/nav.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-nav">
+  <div class="wrap">
+    <a class="brand" href="./"><img class="brand-logo" src="assets/img/boc-logo.png" alt="Binghamton Outdoors Club logo"><span>Binghamton Outdoors Club</span><span class="brand-sub">Leader &amp; Field Training</span></a>
+    <nav class="nav-links" aria-label="Site">
+      <a href="./">Field Medicine</a>
+      <a href="leadership">Trail Leadership</a>
+      <a href="sim">Field Sims</a>
+      <a href="travel-reimbursement" aria-current="page">Trip Forms</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap quiz-main" id="main">
+
+  <nav class="forms-switcher" aria-label="Trip Forms sections">
+    <a href="travel-reimbursement">Gas Forms</a>
+    <a href="roster" class="active">Roster Lessons</a>
+  </nav>
+
+  <nav class="travel-steps" aria-label="Roster Lessons steps">
+    <a href="roster">1. Instruction</a>
+    <a href="roster-quiz" aria-current="page">2. Quiz</a>
+    <a href="roster-sim">3. Practice</a>
+  </nav>
+
+  <header class="quiz-head">
+    <h1>Roster Quiz</h1>
+    <p class="quiz-intro">Check that you know the club roster rules before you put a trip sheet together. Pick an answer for each question to get instant feedback.</p>
+  </header>
+
+  <div id="quiz-container" aria-live="polite"></div>
+
+  <div id="score-display" class="score-banner" hidden>
+    <h3 id="score-value">0 / 10</h3>
+    <p id="score-message"></p>
+    <div class="actions">
+      <button type="button" class="btn secondary" id="btn-retry">Retry Quiz</button>
+      <a class="btn" href="roster-sim">Next: 3. Practice &rarr;</a>
+    </div>
+  </div>
+
+  <div class="quiz-nav-bottom">
+    <a class="btn secondary" href="roster">&larr; Back to 1. Instruction</a>
+    <a class="btn" href="roster-sim">Next: 3. Practice &rarr;</a>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="https://github.com/owenriverk/wfa-precourse">Source on GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var QUESTIONS = [
+    {
+      q: "A strong applicant marked \"Pending...\" or \"No, doing it right now\" for the B-Engaged form. What should you do?",
+      options: [
+        { text: "Still add them if they otherwise belong on the roster, since that question acts as a reminder", correct: true },
+        { text: "Drop them to the bottom of the waitlist until they send a confirmation screenshot", correct: false },
+        { text: "Skip them completely and move straight to the next person on the list", correct: false },
+        { text: "Add them in red on the sheet and subtract 1 from their priority score", correct: false }
+      ],
+      explanation: "The B-Engaged question is a reminder for members to finish the form, not an automatic cut. If they otherwise belong on the trip, still add them to the roster."
+    },
+    {
+      q: "A trip has 2 drivers total (including 1 E-Board driver). How many people actually go on the trip, and how many names appear on the Club Sports sheet?",
+      options: [
+        { text: "10 actually go, and 15 appear on the Club Sports sheet (10 going plus 5 waitlist)", correct: true },
+        { text: "10 actually go, and 10 appear on the Club Sports sheet", correct: false },
+        { text: "9 actually go, and 14 appear on the Club Sports sheet (excluding the E-Board driver)", correct: false },
+        { text: "15 actually go, and 20 appear on the Club Sports sheet (15 going plus 5 waitlist)", correct: false }
+      ],
+      explanation: "Trip capacity is Drivers × 5, so 2 drivers means 10 people going (E-Board drivers count in the total). Add 5 waitlist spots to the Club Sports sheet for 15 names total."
+    },
+    {
+      q: "Why do we put the 5 waitlist members on the Club Sports sheet?",
+      options: [
+        { text: "So Club Sports considers them legally on the trip and we can swap someone in without asking last minute", correct: true },
+        { text: "So Club Sports automatically approves a third car if extra drivers volunteer later", correct: false },
+        { text: "So Campus Rec knows which members should get priority on next weekend's trip", correct: false },
+        { text: "So the club can collect gas reimbursement for extra seats in each vehicle", correct: false }
+      ],
+      explanation: "Listing the 5 waitlist members means Club Sports already considers them legally on the trip. If a rostered person cancels, you can swap in a waitlist member without asking Club Sports last minute."
+    },
+    {
+      q: "What is the right order for adding people to a trip roster?",
+      options: [
+        { text: "E-Board drivers, commitment-form drivers, E-Board non-drivers, general body (to Drivers × 5), then 5 waitlist", correct: true },
+        { text: "E-Board non-drivers, E-Board drivers, general body (to Drivers × 5), commitment-form drivers, then 5 waitlist", correct: false },
+        { text: "First-timers, commitment-form drivers, E-Board drivers, E-Board non-drivers, then 5 waitlist", correct: false },
+        { text: "Commitment-form drivers, general body (to Drivers × 5), 5 waitlist, then E-Board drivers and non-drivers", correct: false }
+      ],
+      explanation: "Build the roster in this order: E-Board drivers, commitment-form drivers, E-Board non-drivers, general body up to Drivers × 5, and finally 5 waitlist spots."
+    },
+    {
+      q: "How is a member's priority score calculated?",
+      options: [
+        { text: "+1 per rejection, -1 per roster, plus bonus points for helping or volunteering", correct: true },
+        { text: "+2 per rejection, -1 per waitlist, plus bonus points for arriving first", correct: false },
+        { text: "+1 per roster, -1 per rejection, plus bonus points for owning a car", correct: false },
+        { text: "+1 per form submitted, -2 per cancellation, with no bonus for volunteering", correct: false }
+      ],
+      explanation: "The priority score adds +1 for each rejection, subtracts 1 for each time rostered, and adds extra points (+something) for helping or volunteering with the club."
+    },
+    {
+      q: "When picking general body members for a day trip, which approach matches club practice?",
+      options: [
+        { text: "First-timers first (if available), then priority score, aiming for an even gender ratio; timestamp can break ties", correct: true },
+        { text: "Earliest form timestamp first, then priority score, ignoring whether someone is a first-timer", correct: false },
+        { text: "Highest priority score only, saving first-timers for the 5 waitlist spots", correct: false },
+        { text: "Past trip count first so experienced members always fill the day trip before newer members", correct: false }
+      ],
+      explanation: "On day trips, pick first-timers first when available, then sort by priority score while aiming for an even gender ratio. Using the timestamp to break ties is a personal preference."
+    },
+    {
+      q: "How does camping-trip selection differ from day-trip selection?",
+      options: [
+        { text: "It is less formulaic and leans more on skill and previous camping rejections", correct: true },
+        { text: "It uses strict first-come, first-served timestamps with no review of experience", correct: false },
+        { text: "It automatically fills every spot with first-timers before checking priority scores", correct: false },
+        { text: "It caps every trip at 5 people total regardless of how many drivers commit", correct: false }
+      ],
+      explanation: "Camping trips are less formulaic than day trips. Weigh relevant skill and previous camping rejections alongside the rest of the roster priorities."
+    },
+    {
+      q: "In the green / yellow / red spreadsheet workflow, how do you track everyone while building the roster?",
+      options: [
+        { text: "Pick the greens (going) first, then the yellows (the 5 waitlist), then mark everyone else red", correct: true },
+        { text: "Start everyone yellow, turn selected members green, and mark the 5 waitlist members red", correct: false },
+        { text: "Pick the reds first, then the greens, and leave the 5 waitlist members uncolored", correct: false },
+        { text: "Pick the yellows first, then mark everyone else green and the going members red", correct: false }
+      ],
+      explanation: "Do not start everyone yellow. Pick the greens first (the people going, up to Drivers × 5), then the yellows (the 5 waitlist), then mark everyone else red."
+    },
+    {
+      q: "When you fill out Roster Template 2026 for Club Sports, which column do you paste into and which ones do you leave alone?",
+      options: [
+        { text: "Paste full names into Column A and leave auto-filled Columns B, C, and E alone", correct: true },
+        { text: "Paste emails into Column B and leave auto-filled Columns A, C, and D alone", correct: false },
+        { text: "Paste full names into Column C and clear Columns A, B, and E before saving", correct: false },
+        { text: "Paste phone numbers into Column E and type over Columns A, B, and C manually", correct: false }
+      ],
+      explanation: "Paste the rostered and waitlisted full names into Column A of Roster Template 2026. Columns B, C, and E auto-fill, so leave them alone. The Email column is for our reference only and must be deleted before sending to Club Sports (download as .xlsx, then delete it)."
+    },
+    {
+      q: "Where and when do you send the finished .xlsx roster, and when is the deadline to email members?",
+      options: [
+        { text: "Email the .xlsx to clubsprt@binghamton.edu by Wednesday 10:00 a.m. at the latest; email members by Thursday at midnight", correct: true },
+        { text: "Email the .xlsx to clubsprt@binghamton.edu by Thursday at midnight; email members by Friday 10:00 a.m.", correct: false },
+        { text: "Upload the .xlsx to B-Engaged by Tuesday at midnight; email members by Wednesday 10:00 a.m.", correct: false },
+        { text: "Print the .xlsx for the East Gym office by Friday at noon; email members after the trip departs", correct: false }
+      ],
+      explanation: "Email the finished .xlsx file to clubsprt@binghamton.edu by Wednesday 10:00 a.m. at the latest. Let members know their status no later than Thursday at midnight."
+    }
+  ];
+
+  var LETTERS = ["A", "B", "C", "D"];
+  var container = document.getElementById("quiz-container");
+  var scoreBox = document.getElementById("score-display");
+  var scoreValue = document.getElementById("score-value");
+  var scoreMessage = document.getElementById("score-message");
+  var retryBtn = document.getElementById("btn-retry");
+
+  var answered = 0;
+  var correctCount = 0;
+
+  function shuffle(arr) {
+    var copy = arr.slice();
+    for (var i = copy.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = copy[i];
+      copy[i] = copy[j];
+      copy[j] = tmp;
+    }
+    return copy;
+  }
+
+  function updateScore() {
+    if (answered < QUESTIONS.length) return;
+    scoreValue.textContent = correctCount + " / " + QUESTIONS.length;
+    if (correctCount === QUESTIONS.length) {
+      scoreMessage.textContent = "Perfect score. You're ready for the roster practice run.";
+    } else if (correctCount >= 8) {
+      scoreMessage.textContent = "Strong run. Review any missed explanations above, then try the practice run.";
+    } else {
+      scoreMessage.textContent = "Good warm-up. Check the missed rules above or revisit 1. Instruction before practicing.";
+    }
+    scoreBox.hidden = false;
+    scoreBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  function renderQuiz() {
+    answered = 0;
+    correctCount = 0;
+    scoreBox.hidden = true;
+    container.innerHTML = "";
+
+    QUESTIONS.forEach(function (item, idx) {
+      var card = document.createElement("section");
+      card.className = "quiz-question";
+      card.setAttribute("aria-label", "Question " + (idx + 1));
+
+      var qText = document.createElement("p");
+      qText.className = "q-text";
+      var qNum = document.createElement("span");
+      qNum.className = "q-n";
+      qNum.textContent = (idx + 1) + ".";
+      qText.appendChild(qNum);
+      qText.appendChild(document.createTextNode(" " + item.q));
+      card.appendChild(qText);
+
+      var list = document.createElement("ul");
+      list.className = "quiz-options";
+
+      var exp = document.createElement("div");
+      exp.className = "explanation";
+      exp.hidden = true;
+
+      var shuffled = shuffle(item.options);
+      var buttons = [];
+
+      shuffled.forEach(function (opt, oIdx) {
+        var li = document.createElement("li");
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "quiz-option";
+        btn.dataset.correct = opt.correct ? "true" : "false";
+
+        var letter = document.createElement("span");
+        letter.className = "opt-l";
+        letter.textContent = LETTERS[oIdx];
+
+        var label = document.createElement("span");
+        label.textContent = opt.text;
+
+        btn.appendChild(letter);
+        btn.appendChild(label);
+        li.appendChild(btn);
+        list.appendChild(li);
+        buttons.push(btn);
+
+        btn.addEventListener("click", function () {
+          if (btn.disabled) return;
+          answered += 1;
+          buttons.forEach(function (b) {
+            b.disabled = true;
+            if (b.dataset.correct === "true") {
+              b.classList.add("correct");
+            }
+          });
+          if (opt.correct) {
+            correctCount += 1;
+            exp.className = "explanation correct-exp";
+            exp.innerHTML = "<strong>Correct.</strong> " + item.explanation;
+          } else {
+            btn.classList.add("incorrect");
+            exp.className = "explanation incorrect-exp";
+            exp.innerHTML = "<strong>Not quite.</strong> " + item.explanation;
+          }
+          exp.hidden = false;
+          updateScore();
+        });
+      });
+
+      card.appendChild(list);
+      card.appendChild(exp);
+      container.appendChild(card);
+    });
+  }
+
+  retryBtn.addEventListener("click", function () {
+    renderQuiz();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  renderQuiz();
+})();
+</script>
+
+</body>
+</html>

@@ -3,528 +3,77 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wilderness First Aid — Free Online Course | OpenWFA</title>
-<meta name="description" content="A free, self-paced wilderness first aid course: 15 lessons on bleeding, shock, fractures, spine, heat and cold, anaphylaxis and evacuation. No account.">
-<meta name="theme-color" content="#1B4F8A">
-<link rel="canonical" href="https://openwfa.com/">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Wilderness First Aid — Free Online Course">
-<meta property="og:description" content="15 free lessons with scenarios and quizzes on what to do when help is hours away. No account, no cost.">
-<meta property="og:url" content="https://openwfa.com/">
-<meta property="og:image" content="https://openwfa.com/assets/img/pages/index.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:site_name" content="Wilderness First Aid — free online course">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<title>Binghamton Outdoors Club Training</title>
+<meta name="description" content="Training resources for Binghamton Outdoors Club leaders and members: wilderness first aid, outdoor leadership, field simulations, and trip forms.">
+<meta name="theme-color" content="#005A43">
+<link rel="icon" href="assets/img/boc-logo.png" type="image/png">
 <link rel="stylesheet" href="assets/css/site.css">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Course",
-  "name": "Wilderness First Aid — Free Online Course",
-  "description": "A free, self-paced online course in lay-rescuer wilderness first aid: 15 lessons with practice scenarios and self-check quizzes.",
-  "url": "https://openwfa.com/",
-  "courseCode": "WFA-15",
-  "inLanguage": "en",
-  "educationalLevel": "Beginner",
-  "teaches": "Lay-rescuer wilderness first aid: patient assessment, bleeding control, shock, splinting, spine injuries, heat and cold illness, anaphylaxis, bites and stings, and evacuation decisions.",
-  "isAccessibleForFree": true,
-  "provider": { "@type": "Organization", "name": "Wilderness First Aid open course", "url": "https://openwfa.com/" },
-  "hasCourseInstance": { "@type": "CourseInstance", "courseMode": "online", "courseWorkload": "PT7H30M" },
-  "hasPart": [
-    { "@type": "LearningResource", "position": 1, "name": "Provider Safety & Scene Management", "url": "https://openwfa.com/lessons/01_Provider_Safety" },
-    { "@type": "LearningResource", "position": 2, "name": "Patient Assessment System", "url": "https://openwfa.com/lessons/02_Patient_Assessment" },
-    { "@type": "LearningResource", "position": 3, "name": "Airway & Breathing Emergencies", "url": "https://openwfa.com/lessons/03_Airway" },
-    { "@type": "LearningResource", "position": 4, "name": "Bleeding, Wounds & Burns", "url": "https://openwfa.com/lessons/04_Bleeding_Wounds" },
-    { "@type": "LearningResource", "position": 5, "name": "Shock Recognition & Treatment", "url": "https://openwfa.com/lessons/05_Shock" },
-    { "@type": "LearningResource", "position": 6, "name": "Musculoskeletal Injuries", "url": "https://openwfa.com/lessons/06_Musculoskeletal" },
-    { "@type": "LearningResource", "position": 7, "name": "Head, Neck & Spine Injuries", "url": "https://openwfa.com/lessons/07_Spine" },
-    { "@type": "LearningResource", "position": 8, "name": "Heat-Related Emergencies", "url": "https://openwfa.com/lessons/08_Heat" },
-    { "@type": "LearningResource", "position": 9, "name": "Cold-Related Emergencies", "url": "https://openwfa.com/lessons/09_Cold" },
-    { "@type": "LearningResource", "position": 10, "name": "Anaphylaxis & Allergic Reactions", "url": "https://openwfa.com/lessons/10_Anaphylaxis" },
-    { "@type": "LearningResource", "position": 11, "name": "Medical Emergencies", "url": "https://openwfa.com/lessons/11_Medical" },
-    { "@type": "LearningResource", "position": 12, "name": "Bites, Stings & Envenomation", "url": "https://openwfa.com/lessons/12_Bites_Stings" },
-    { "@type": "LearningResource", "position": 13, "name": "Evacuation & Patient Transport", "url": "https://openwfa.com/lessons/13_Evacuation" },
-    { "@type": "LearningResource", "position": 14, "name": "Water & Lightning Emergencies", "url": "https://openwfa.com/lessons/14_Water_Lightning" },
-    { "@type": "LearningResource", "position": 15, "name": "First Aid Kits & Trip Preparation", "url": "https://openwfa.com/lessons/15_Kits_Preparation" }
-  ]
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "@id": "https://openwfa.com/#organization",
-  "name": "OpenWFA",
-  "alternateName": "Wilderness First Aid open course",
-  "url": "https://openwfa.com/",
-  "logo": "https://openwfa.com/assets/favicon.svg",
-  "sameAs": ["https://github.com/owenriverk/wfa-precourse"]
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "@id": "https://openwfa.com/#website",
-  "name": "OpenWFA",
-  "alternateName": "Wilderness First Aid — free online course",
-  "url": "https://openwfa.com/",
-  "inLanguage": "en",
-  "publisher": { "@id": "https://openwfa.com/#organization" }
-}
-</script>
 <style>
-  .crew-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-  .crew-chip { display: inline-block; background: var(--surface); border: 1.5px solid var(--border-strong); border-radius: 999px; padding: 8px 16px; font-weight: 600; font-size: 0.92em; color: var(--link); text-decoration: none; transition: border-color var(--ease), background var(--ease); }
-  .crew-chip:hover { border-color: var(--accent); background: var(--info-bg); }
-  #for-you h3 { font-size: 0.82em; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-faint); margin: 22px 0 2px; }
+  .landing-main { padding-top: 44px; padding-bottom: 16px; }
+  .landing-head { max-width: 64ch; margin-bottom: 28px; }
+  .landing-head h1 { font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.35rem); margin: 0 0 10px; color: var(--primary-strong); }
+  .landing-head p { color: var(--text-muted); margin: 0; font-size: 1.05em; }
+  .overview-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin: 0; }
+  .overview-card { border-top: 4px solid var(--primary); padding: 24px 24px 22px; }
+  .overview-card h2 { font-size: 1.2rem; margin: 0 0 10px; color: var(--primary); }
+  .overview-card p { color: var(--text); margin: 0; line-height: 1.6; }
+  @media (max-width: 720px) {
+    .landing-main { padding-top: 28px; }
+    .overview-grid { grid-template-columns: 1fr; gap: 16px; }
+  }
 </style>
+<script src="assets/js/nav.js" defer></script>
 </head>
-<body class="home">
-<a class="skip-link" href="#lessons">Skip to lessons</a>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
 
 <header class="site-nav">
   <div class="wrap">
-    <a class="brand" href="/" aria-current="page"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="2" y="2" width="28" height="28" rx="7" fill="currentColor" opacity="0.12"/><path d="M6 23 L12 12 L16 18 L19 14 L26 23 Z" fill="currentColor" opacity="0.85"/><path d="M16 6 v6 M13 9 h6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span>Wilderness First Aid</span><span class="brand-sub">Free online course</span></a>
+    <a class="brand" href="./" aria-current="page"><img class="brand-logo" src="assets/img/boc-logo.png" alt="Binghamton Outdoors Club logo"><span>Binghamton Outdoors Club Training</span></a>
     <nav class="nav-links" aria-label="Site">
-      <a href="#lessons">Lessons</a>
-      <a href="kit">Your kit</a>
-      <a class="hide-sm" href="reference">Field card</a>
-      <a class="hide-sm" href="final_exam">Final exam</a>
-      <a class="hide-sm" href="#faq">FAQ</a>
-      <a class="hide-sm" href="https://github.com/owenriverk/wfa-precourse">GitHub</a>
-      <a class="save-btn" href="account">Save progress</a>
+      <a href="first-aid">WFA Field Medicine Course</a>
+      <a href="leadership">NOLS Leadership Course</a>
+      <a href="sim">Field Sims</a>
+      <a href="travel-reimbursement">Trip Forms</a>
     </nav>
   </div>
 </header>
 
-<section class="hero">
-  <div class="hero-sky" aria-hidden="true"><div class="sky-sun"></div><div class="sky-cloud c1"></div><div class="sky-cloud c2"></div></div>
-  <div class="wrap">
-    <div>
-      <div class="pill">Free · No account · Works on your phone</div>
-      <h1>Learn wilderness first aid. Free, for everyone.</h1>
-      <p class="lead">A self-paced course in what to do when an injury or illness happens hours from help: 15 lessons, real-world scenarios, and quizzes that check your understanding as you go. Built for hikers, paddlers, riders, climbers, trip leaders, and anyone who spends time far from a road.</p>
-      <div class="cta">
-        <a class="btn lg" href="lessons/01_Provider_Safety" id="hero-start">Start Lesson 1 →</a>
-        <a class="btn lg secondary" href="#lessons">Browse all lessons</a>
-        <a class="btn lg secondary" href="#for-you">Find your path ↓</a>
-      </div>
-    </div>
-    <div class="hero-stats" aria-label="Course at a glance">
-      <div class="stat"><span class="px px-manual" aria-hidden="true"></span><span class="stat-num">15</span><span class="stat-label">Lessons</span></div>
-      <div class="stat"><span class="px px-hourglass" aria-hidden="true"></span><span class="stat-num">7.5</span><span class="stat-label">Study hours</span></div>
-      <div class="stat"><span class="px px-question" aria-hidden="true"></span><span class="stat-num">158</span><span class="stat-label">Quiz questions</span></div>
-      <div class="stat"><span class="px px-heart" aria-hidden="true"></span><span class="stat-num">25+</span><span class="stat-label">Scenarios</span></div>
-    </div>
-  </div>
-  <div class="hero-scene" aria-hidden="true">
-    <div class="scene-skyline"></div>
-    <div class="scene-train"></div>
-    <div class="scene-pines"></div>
-  </div>
-</section>
-
-<main class="wrap">
-
-  <div class="progress-card" id="progress-card">
-    <div>
-      <h2>Your progress</h2>
-      <p>Saved in this browser only — nothing is sent anywhere. Finish a lesson's quiz to mark it complete.</p>
-      <div class="progress-bar-container" role="progressbar" aria-valuemin="0" aria-valuemax="15" aria-valuenow="0" aria-labelledby="progress-label"><div class="progress-bar" id="progress-bar"></div></div>
-      <div class="progress-label" id="progress-label">0 of 15 lessons completed</div>
-    </div>
-    <a class="btn" href="lessons/01_Provider_Safety" id="continue-btn">Start Lesson 1 →</a>
+<main class="wrap landing-main" id="main">
+  <div class="landing-head">
+    <h1>Binghamton Outdoors Club Training</h1>
+    <p>Use the top bar to jump into any section.</p>
   </div>
 
-<!-- FOR-YOU:START -->
-  <section class="section-block" id="for-you" aria-label="Choose your adventure">
-    <h2><span class="px px-wagon" aria-hidden="true"></span>Choose your adventure</h2>
-    <p class="sub">Same course, different bad days. 57 paths through the material, each built around how you actually get outside — the lessons to front-load, and the practice scenarios that match your world.</p>
-    <div class="trail-divider" aria-hidden="true"></div>
-      <h3><span class="px px-mountains" aria-hidden="true"></span>Trail & Mountain</h3>
-      <div class="crew-row">
-        <a class="crew-chip" href="for/backpackers">Backpackers & thru-hikers</a>
-        <a class="crew-chip" href="for/bikepackers">Bikepackers & gravel cyclists</a>
-        <a class="crew-chip" href="for/canyoneers">Canyoneers & slot canyon explorers</a>
-        <a class="crew-chip" href="for/disc-golfers">Disc golfers on wooded & remote courses</a>
-        <a class="crew-chip" href="for/mtb">Mountain bikers</a>
-        <a class="crew-chip" href="for/thru-hikers">Thru-hikers & long-distance trekkers</a>
-        <a class="crew-chip" href="for/trail-runners">Trail runners</a>
-      </div>
-      <h3><span class="px px-snowflake" aria-hidden="true"></span>Climbing & Snow</h3>
-      <div class="crew-row">
-        <a class="crew-chip" href="for/alpine-climbers">Alpine & multi-pitch climbers</a>
-        <a class="crew-chip" href="for/backcountry-skiers">Backcountry skiers & splitboarders</a>
-        <a class="crew-chip" href="for/boulderers">Boulderers & crag guides</a>
-        <a class="crew-chip" href="for/ice-climbers">Ice climbers & mixed-terrain athletes</a>
-        <a class="crew-chip" href="for/mountaineers">Mountaineers & high-altitude climbers</a>
-        <a class="crew-chip" href="for/via-ferrata">Via ferrata climbers & operators</a>
-      </div>
-      <h3><span class="px px-canoe" aria-hidden="true"></span>Water & Maritime</h3>
-      <div class="crew-row">
-        <a class="crew-chip" href="for/boat-crews">Boat captains & crew, commercial and recreational</a>
-        <a class="crew-chip" href="for/canoe-trippers">Canoe trippers & Boundary Waters explorers</a>
-        <a class="crew-chip" href="for/fly-anglers">Fly fishing & backcountry anglers</a>
-        <a class="crew-chip" href="for/open-water-paddlers">Sea kayakers, SUP & open-water paddlers</a>
-        <a class="crew-chip" href="for/remote-divers">Freedivers, spearfishers & remote scuba divers</a>
-        <a class="crew-chip" href="for/surfers">Surfers & remote surf camp operators</a>
-        <a class="crew-chip" href="for/whitewater">Whitewater rafters, kayakers & packrafters</a>
-      </div>
-      <h3><span class="px px-wheel" aria-hidden="true"></span>Motorized & Airborne</h3>
-      <div class="crew-row">
-        <a class="crew-chip" href="for/atv-utv">ATV & side-by-side riders</a>
-        <a class="crew-chip" href="for/drone-operators">Remote drone operators & aerial surveyors</a>
-        <a class="crew-chip" href="for/overlanders">Overlanders & 4x4 off-roaders</a>
-        <a class="crew-chip" href="for/paragliders">Paragliders, hang gliders & PPG pilots</a>
-        <a class="crew-chip" href="for/riders">Dual-sport & ADV riders</a>
-        <a class="crew-chip" href="for/snowmobilers">Snowmobilers & snowbikers</a>
-      </div>
-      <h3><span class="px px-campfire" aria-hidden="true"></span>Youth & Education</h3>
-      <div class="crew-row">
-        <a class="crew-chip" href="for/camp-counselors">Summer camp counselors & activity directors</a>
-        <a class="crew-chip" href="for/dog-walkers">Dog walkers & off-leash trail group leaders</a>
-        <a class="crew-chip" href="for/forest-school">Forest school educators & early-childhood nature guides</a>
-        <a class="crew-chip" href="for/outdoor-educators">Outdoor education instructors, university rec staff & school trip coordinators</a>
-        <a class="crew-chip" href="for/youth-leaders">Scout & youth outdoor leaders</a>
-      </div>
-      <h3><span class="px px-flask" aria-hidden="true"></span>Remote Work & Field Science</h3>
-      <div class="crew-row">
-        <a class="crew-chip" href="for/field-scientists">Field biologists, ecologists & environmental consultants</a>
-        <a class="crew-chip" href="for/forestry-workers">Forestry workers, timber cruisers & arborists</a>
-        <a class="crew-chip" href="for/outdoor-photographers">Outdoor & adventure photographers and documentary crews</a>
-        <a class="crew-chip" href="for/renewable-techs">Wind & solar field technicians</a>
-        <a class="crew-chip" href="for/trail-crews">Trail crews, conservation corps & volunteer stewards</a>
-        <a class="crew-chip" href="for/wildland-fire">Wildland firefighters & support crews</a>
-      </div>
-      <h3><span class="px px-wagon" aria-hidden="true"></span>Travel & Expeditions</h3>
-      <div class="crew-row">
-        <a class="crew-chip" href="for/adventure-travelers">Eco-tourists & adventure travel enthusiasts</a>
-        <a class="crew-chip" href="for/desert-explorers">Desert & canyon-country explorers</a>
-        <a class="crew-chip" href="for/humanitarian-volunteers">Humanitarian & disaster relief volunteers in off-grid areas</a>
-        <a class="crew-chip" href="for/jungle-trekkers">Jungle & tropical trekkers</a>
-        <a class="crew-chip" href="for/polar-expeditions">Polar & arctic expedition members</a>
-      </div>
-      <h3><span class="px px-cross" aria-hidden="true"></span>Rescue & Public Safety</h3>
-      <div class="crew-row">
-        <a class="crew-chip" href="for/rangers-wardens">Park rangers, game wardens & conservation officers</a>
-        <a class="crew-chip" href="for/rural-firefighters">Volunteer firefighters in rural & wildland-urban interface districts</a>
-        <a class="crew-chip" href="for/sar">SAR candidates & volunteers</a>
-        <a class="crew-chip" href="for/ski-patrol">Ski patrol volunteers & resort safety staff</a>
-      </div>
-      <h3><span class="px px-barn" aria-hidden="true"></span>Rural & Homesteading</h3>
-      <div class="crew-row">
-        <a class="crew-chip" href="for/bowhunters">Big game hunters & backcountry bowhunters</a>
-        <a class="crew-chip" href="for/foragers">Foragers, herbalists & mushroom hunters</a>
-        <a class="crew-chip" href="for/homesteaders">Off-grid homesteaders & self-reliance folks</a>
-        <a class="crew-chip" href="for/horsepackers">Horsepackers & equestrian trail riders</a>
-        <a class="crew-chip" href="for/hunters">Hunters & anglers</a>
-        <a class="crew-chip" href="for/ranchers">Ranchers, farmers & rural landowners</a>
-        <a class="crew-chip" href="for/vanlifers">Vanlifers & full-time RV travelers</a>
-      </div>
-      <h3><span class="px px-flag" aria-hidden="true"></span>Pros, Events & Coaching</h3>
-      <div class="crew-row">
-        <a class="crew-chip" href="for/event-organizers">Outdoor event organizers — gravel races, ultras, festivals</a>
-        <a class="crew-chip" href="for/nurses-to-field">Nurses, medics & clinicians heading outdoors</a>
-        <a class="crew-chip" href="for/wilderness-therapy">Wilderness therapy field instructors</a>
-        <a class="crew-chip" href="for/youth-coaches">Youth sport coaches — XC, MTB & trail teams</a>
-      </div>
+  <section class="card-grid overview-grid" aria-label="Training sections">
+    <article class="card overview-card">
+      <h2>WFA Field Medicine Course</h2>
+      <p>15 self-paced lessons covering scene safety, patient assessment, airway and breathing, bleeding and burns, shock, splinting, spine injuries, heat and cold, anaphylaxis, medical emergencies, bites and stings, evacuation, water and lightning, and trip kits. Ends with a 40-question final exam and a printable 11 × 8.5 record of completion PDF.</p>
+    </article>
+
+    <article class="card overview-card">
+      <h2>NOLS Leadership Course</h2>
+      <p>5 self-paced lessons adapting core NOLS outdoor leadership principles alongside club rules and real trip experiences: how leaders think, preparing safe trips, running the trail and handling emergencies, camp culture and debriefs, and the Matthew Potel case study. Ends with a 24-question final exam and a printable 11 × 8.5 record of completion PDF.</p>
+    </article>
+
+    <article class="card overview-card">
+      <h2>Field Sims</h2>
+      <p>16 interactive decision-making simulations (including <em>The Rider Down</em>) with evolving vitals, timers, and debriefs tied back to the field medicine lessons.</p>
+    </article>
+
+    <article class="card overview-card">
+      <h2>Trip Forms</h2>
+      <p>Step-by-step instruction guide, quiz, and write-on-the-scan practice simulation for the Binghamton University Club Sports Travel Expense and Reimbursement Report.</p>
+    </article>
   </section>
-<!-- FOR-YOU:END -->
-
-  <section class="section-block" aria-labelledby="how-h">
-    <h2 id="how-h">How it works</h2>
-    <p class="sub">Work through the lessons in order — each one builds on the last. Expect 20 to 45 minutes per lesson. The <a href="curriculum">full course syllabus</a> lists every lesson and the skills it teaches.</p>
-    <div class="steps">
-      <div class="step"><div class="n" aria-hidden="true">1</div><h3>Read a lesson</h3><p>Short sections with the key decisions, warning signs, and step-by-step care for each problem.</p></div>
-      <div class="step"><div class="n" aria-hidden="true">2</div><h3>Work the scenarios</h3><p>Realistic cases with hidden discussions so you can commit to a plan before you see the reasoning.</p></div>
-      <div class="step"><div class="n" aria-hidden="true">3</div><h3>Check yourself</h3><p>Every lesson ends with a quiz that explains each answer. Retake it as often as you like.</p></div>
-      <div class="step"><div class="n" aria-hidden="true">4</div><h3>Take the final exam</h3><p>40 questions across lessons 1–14. Pass, and print a record of completion with your name, score, and date.</p></div>
-    </div>
-  </section>
-
-
-  <section class="section-block" aria-labelledby="sim-h">
-    <div class="crt-panel">
-      <div>
-        <div class="crt-status" aria-hidden="true"><span>Weather: turning</span><span>Patient: evolving</span><span>Help: 40 min out</span></div>
-        <h2 id="sim-h">Practice scenarios <span class="crt-badge">Beta</span></h2>
-        <p>Run a full accident from scene size-up to evacuation decision. No script, no fixed order — the patient responds to what you actually do, and evolves while you decide. Then debrief against the critical actions.</p>
-        <p class="crt-hint">One decision at a time. Wrong moves are playable — that's the point.</p>
-      </div>
-      <div class="crt-side">
-        <img class="duck" src="assets/img/pixel/duck.svg" alt="" width="76" height="63">
-        <a href="sim" class="btn lg">Try "The Rider Down" →</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section-block" id="lessons" aria-labelledby="lessons-h">
-    <h2 id="lessons-h">The lessons</h2>
-    <p class="sub">Everything is taught at the wilderness first aid (lay rescuer) level: skills you can actually use with what's in your pack, plus when and how fast to get help.</p>
-    <div class="group-head"><h3>Foundations</h3><span>Lessons 1–2 · how to stay safe and assess any patient</span></div>
-    <div class="lesson-grid">
-      <a href="lessons/01_Provider_Safety" class="lesson-card" id="card-01">
-        <div class="card-top">
-          <div class="card-num" aria-hidden="true">01</div>
-          <div class="card-meta"><h3>Provider Safety &amp; Scene Management</h3><p>Your role, BSI, scene size-up, consent, legal protections</p></div>
-        </div>
-        <div class="card-tags"><span class="tag tag-blue">Scene Safety</span><span class="tag tag-blue">BSI/PPE</span><span class="tag tag-blue">Consent &amp; Law</span><span class="tag tag-blue">SOAP Note</span></div>
-        <div class="card-footer"><span class="card-time">⏱ 20 minutes</span><span class="card-arrow" aria-hidden="true">→</span></div>
-      </a>
-      <a href="lessons/02_Patient_Assessment" class="lesson-card" id="card-02">
-        <div class="card-top">
-          <div class="card-num" aria-hidden="true">02</div>
-          <div class="card-meta"><h3>Patient Assessment System</h3><p>XABCDE primary survey, secondary survey, SAMPLE history, vital signs</p></div>
-        </div>
-        <div class="card-tags"><span class="tag tag-red">Primary Survey</span><span class="tag tag-blue">XABCDE</span><span class="tag tag-blue">SAMPLE History</span><span class="tag tag-blue">Vital Signs</span></div>
-        <div class="card-footer"><span class="card-time">⏱ 40 minutes</span><span class="card-arrow" aria-hidden="true">→</span></div>
-      </a>
-    </div>
-    <div class="group-head"><h3>Life-Threatening Emergencies</h3><span>Lessons 3–5 · airway, bleeding, shock</span></div>
-    <div class="lesson-grid">
-      <a href="lessons/03_Airway" class="lesson-card" id="card-03">
-        <div class="card-top">
-          <div class="card-num" aria-hidden="true">03</div>
-          <div class="card-meta"><h3>Airway &amp; Breathing Emergencies</h3><p>Airway management, choking, rescue breathing, CPR, wilderness modifications</p></div>
-        </div>
-        <div class="card-tags"><span class="tag tag-red">Life Threat</span><span class="tag tag-blue">Airway</span><span class="tag tag-blue">CPR</span><span class="tag tag-blue">Pneumothorax</span></div>
-        <div class="card-footer"><span class="card-time">⏱ 30 minutes</span><span class="card-arrow" aria-hidden="true">→</span></div>
-      </a>
-      <a href="lessons/04_Bleeding_Wounds" class="lesson-card" id="card-04">
-        <div class="card-top">
-          <div class="card-num" aria-hidden="true">04</div>
-          <div class="card-meta"><h3>Bleeding, Wounds &amp; Burns</h3><p>Hemorrhage control, tourniquets, wound care, burns, infection prevention</p></div>
-        </div>
-        <div class="card-tags"><span class="tag tag-red">Life Threat</span><span class="tag tag-red">Hemorrhage</span><span class="tag tag-blue">Tourniquet</span><span class="tag tag-orange">Burns</span></div>
-        <div class="card-footer"><span class="card-time">⏱ 45 minutes</span><span class="card-arrow" aria-hidden="true">→</span></div>
-      </a>
-      <a href="lessons/05_Shock" class="lesson-card" id="card-05">
-        <div class="card-top">
-          <div class="card-num" aria-hidden="true">05</div>
-          <div class="card-meta"><h3>Shock Recognition &amp; Treatment</h3><p>Types of shock, early recognition, field treatment, evacuation decisions</p></div>
-        </div>
-        <div class="card-tags"><span class="tag tag-red">Life Threat</span><span class="tag tag-red">Hypovolemic</span><span class="tag tag-orange">Field Treatment</span></div>
-        <div class="card-footer"><span class="card-time">⏱ 25 minutes</span><span class="card-arrow" aria-hidden="true">→</span></div>
-      </a>
-    </div>
-    <div class="group-head"><h3>Injuries</h3><span>Lessons 6–7 · bones, joints, head and spine</span></div>
-    <div class="lesson-grid">
-      <a href="lessons/06_Musculoskeletal" class="lesson-card" id="card-06">
-        <div class="card-top">
-          <div class="card-num" aria-hidden="true">06</div>
-          <div class="card-meta"><h3>Musculoskeletal Injuries</h3><p>Fractures, dislocations, splinting, neurovascular assessment</p></div>
-        </div>
-        <div class="card-tags"><span class="tag tag-blue">Fractures</span><span class="tag tag-blue">Splinting</span><span class="tag tag-blue">CSM Check</span><span class="tag tag-orange">Dislocations</span></div>
-        <div class="card-footer"><span class="card-time">⏱ 35 minutes</span><span class="card-arrow" aria-hidden="true">→</span></div>
-      </a>
-      <a href="lessons/07_Spine" class="lesson-card" id="card-07">
-        <div class="card-top">
-          <div class="card-num" aria-hidden="true">07</div>
-          <div class="card-meta"><h3>Head, Neck &amp; Spine Injuries</h3><p>Spine assessment, TBI, concussion, helmet removal, logroll</p></div>
-        </div>
-        <div class="card-tags"><span class="tag tag-red">TBI</span><span class="tag tag-blue">Spine Assessment</span><span class="tag tag-blue">Concussion</span><span class="tag tag-orange">Helmet Removal</span></div>
-        <div class="card-footer"><span class="card-time">⏱ 35 minutes</span><span class="card-arrow" aria-hidden="true">→</span></div>
-      </a>
-    </div>
-    <div class="group-head"><h3>Heat &amp; Cold</h3><span>Lessons 8–9 · environmental illness and injury</span></div>
-    <div class="lesson-grid">
-      <a href="lessons/08_Heat" class="lesson-card" id="card-08">
-        <div class="card-top">
-          <div class="card-num" aria-hidden="true">08</div>
-          <div class="card-meta"><h3>Heat-Related Emergencies</h3><p>Heat illness spectrum, heat stroke treatment, hyponatremia, prevention</p></div>
-        </div>
-        <div class="card-tags"><span class="tag tag-red">Heat Stroke</span><span class="tag tag-orange">Hyponatremia</span><span class="tag tag-green">Prevention</span></div>
-        <div class="card-footer"><span class="card-time">⏱ 25 minutes</span><span class="card-arrow" aria-hidden="true">→</span></div>
-      </a>
-      <a href="lessons/09_Cold" class="lesson-card" id="card-09">
-        <div class="card-top">
-          <div class="card-num" aria-hidden="true">09</div>
-          <div class="card-meta"><h3>Cold-Related Emergencies</h3><p>Hypothermia staging, frostbite, rewarming, cold injury prevention</p></div>
-        </div>
-        <div class="card-tags"><span class="tag tag-red">Hypothermia</span><span class="tag tag-blue">Frostbite</span><span class="tag tag-orange">Rewarming</span><span class="tag tag-green">Prevention</span></div>
-        <div class="card-footer"><span class="card-time">⏱ 30 minutes</span><span class="card-arrow" aria-hidden="true">→</span></div>
-      </a>
-    </div>
-    <div class="group-head"><h3>Medical Emergencies &amp; Bites</h3><span>Lessons 10–12 · allergic reactions, medical problems, envenomation</span></div>
-    <div class="lesson-grid">
-      <a href="lessons/10_Anaphylaxis" class="lesson-card" id="card-10">
-        <div class="card-top">
-          <div class="card-num" aria-hidden="true">10</div>
-          <div class="card-meta"><h3>Anaphylaxis &amp; Allergic Reactions</h3><p>Reaction spectrum, EpiPen administration, biphasic response</p></div>
-        </div>
-        <div class="card-tags"><span class="tag tag-red">Life Threat</span><span class="tag tag-red">Anaphylaxis</span><span class="tag tag-blue">EpiPen</span><span class="tag tag-orange">Diphenhydramine</span></div>
-        <div class="card-footer"><span class="card-time">⏱ 25 minutes</span><span class="card-arrow" aria-hidden="true">→</span></div>
-      </a>
-      <a href="lessons/11_Medical" class="lesson-card" id="card-11">
-        <div class="card-top">
-          <div class="card-num" aria-hidden="true">11</div>
-          <div class="card-meta"><h3>Medical Emergencies</h3><p>AMS, seizures, diabetic emergencies, chest pain, stroke recognition</p></div>
-        </div>
-        <div class="card-tags"><span class="tag tag-red">Cardiac</span><span class="tag tag-red">Stroke</span><span class="tag tag-blue">Seizures</span><span class="tag tag-orange">Diabetes</span></div>
-        <div class="card-footer"><span class="card-time">⏱ 35 minutes</span><span class="card-arrow" aria-hidden="true">→</span></div>
-      </a>
-      <a href="lessons/12_Bites_Stings" class="lesson-card" id="card-12">
-        <div class="card-top">
-          <div class="card-num" aria-hidden="true">12</div>
-          <div class="card-meta"><h3>Bites, Stings &amp; Envenomation</h3><p>Animal bites, snakebite, spiders, ticks, marine envenomation</p></div>
-        </div>
-        <div class="card-tags"><span class="tag tag-orange">Snakebite</span><span class="tag tag-orange">Rabies</span><span class="tag tag-blue">Tick Removal</span><span class="tag tag-blue">Spiders</span></div>
-        <div class="card-footer"><span class="card-time">⏱ 25 minutes</span><span class="card-arrow" aria-hidden="true">→</span></div>
-      </a>
-    </div>
-    <div class="group-head"><h3>Getting Out Safely</h3><span>Lessons 13–15 · evacuation, water and lightning, and your kit</span></div>
-    <div class="lesson-grid">
-      <a href="lessons/13_Evacuation" class="lesson-card" id="card-13">
-        <div class="card-top">
-          <div class="card-num" aria-hidden="true">13</div>
-          <div class="card-meta"><h3>Evacuation &amp; Patient Transport</h3><p>Evacuation decisions, patient packaging, improvised litters, calling for help</p></div>
-        </div>
-        <div class="card-tags"><span class="tag tag-blue">Evacuation</span><span class="tag tag-blue">Litters</span><span class="tag tag-green">SAR</span><span class="tag tag-orange">PLB/Satellite</span></div>
-        <div class="card-footer"><span class="card-time">⏱ 30 minutes</span><span class="card-arrow" aria-hidden="true">→</span></div>
-      </a>
-      <a href="lessons/14_Water_Lightning" class="lesson-card" id="card-14">
-        <div class="card-top">
-          <div class="card-num" aria-hidden="true">14</div>
-          <div class="card-meta"><h3>Water &amp; Lightning Emergencies</h3><p>Drowning, cold-water immersion, rescue safety, lightning strikes</p></div>
-        </div>
-        <div class="card-tags"><span class="tag tag-red">Life Threat</span><span class="tag tag-red">Drowning</span><span class="tag tag-blue">Cold Shock</span><span class="tag tag-orange">Lightning</span></div>
-        <div class="card-footer"><span class="card-time">⏱ 35 minutes</span><span class="card-arrow" aria-hidden="true">→</span></div>
-      </a>
-      <a href="lessons/15_Kits_Preparation" class="lesson-card" id="card-15">
-        <div class="card-top">
-          <div class="card-num" aria-hidden="true">15</div>
-          <div class="card-meta"><h3>First Aid Kits &amp; Trip Preparation</h3><p>Building a kit that matches the trip, OTC medications, pre-trip planning</p></div>
-        </div>
-        <div class="card-tags"><span class="tag tag-green">Kit Building</span><span class="tag tag-blue">OTC Meds</span><span class="tag tag-blue">Trip Planning</span><span class="tag tag-orange">Restock</span></div>
-        <div class="card-footer"><span class="card-time">⏱ 25 minutes</span><span class="card-arrow" aria-hidden="true">→</span></div>
-      </a>
-    </div>
-  </section>
-
-  <section class="section-block" id="final-exam" aria-labelledby="exam-h">
-    <div class="exam-cta">
-      <div>
-        <h2 id="exam-h">Final exam</h2>
-        <p>Finished the lessons? The 40-question final exam covers lessons 1–14. Passing is 30/40 (75%). Your name, score, and date go on a printable record of completion — a personal study record, not a certification.</p>
-        <p class="status" id="exam-status" hidden></p>
-      </div>
-      <a href="final_exam" class="btn lg" id="exam-btn">Start the final exam →</a>
-    </div>
-  </section>
-
-  <section class="section-block" aria-labelledby="mn-h">
-    <h2 id="mn-h">Quick reference: the mnemonics</h2>
-    <p class="sub">These memory tools show up throughout the course. Prefer paper? <a href="reference">Print the field reference card</a> — the assessment sequence plus a fillable patient form. Then stock the kit itself with the <a href="kit">gear checklist</a>.</p>
-    <div class="mnemonic-grid">
-      <div class="mnemonic-card"><h3>XABCDE</h3><dl><dt>X</dt><dd>Exsanguinating hemorrhage</dd><dt>A</dt><dd>Airway</dd><dt>B</dt><dd>Breathing</dd><dt>C</dt><dd>Circulation</dd><dt>D</dt><dd>Disability (neuro)</dd><dt>E</dt><dd>Expose / Environment</dd></dl></div>
-      <div class="mnemonic-card"><h3>SAMPLE</h3><dl><dt>S</dt><dd>Signs &amp; symptoms</dd><dt>A</dt><dd>Allergies</dd><dt>M</dt><dd>Medications</dd><dt>P</dt><dd>Past history</dd><dt>L</dt><dd>Last oral intake</dd><dt>E</dt><dd>Events</dd></dl></div>
-      <div class="mnemonic-card"><h3>OPQRST</h3><dl><dt>O</dt><dd>Onset</dd><dt>P</dt><dd>Provocation</dd><dt>Q</dt><dd>Quality</dd><dt>R</dt><dd>Radiation</dd><dt>S</dt><dd>Severity (0–10)</dd><dt>T</dt><dd>Time</dd></dl></div>
-      <div class="mnemonic-card"><h3>SOAP note</h3><dl><dt>S</dt><dd>Subjective (history)</dd><dt>O</dt><dd>Objective (exam)</dd><dt>A</dt><dd>Assessment (impression)</dd><dt>P</dt><dd>Plan (treatment + evacuation)</dd></dl></div>
-      <div class="mnemonic-card"><h3>AVPU</h3><dl><dt>A</dt><dd>Alert</dd><dt>V</dt><dd>Responds to voice</dd><dt>P</dt><dd>Responds to pain</dd><dt>U</dt><dd>Unresponsive</dd></dl></div>
-      <div class="mnemonic-card"><h3>DCAP-BTLS</h3><dl><dt>D</dt><dd>Deformity</dd><dt>C</dt><dd>Contusions</dd><dt>A</dt><dd>Abrasions</dd><dt>P</dt><dd>Punctures / penetrations</dd><dt>B</dt><dd>Burns</dd><dt>T</dt><dd>Tenderness</dd><dt>L</dt><dd>Lacerations</dd><dt>S</dt><dd>Swelling</dd></dl></div>
-    </div>
-  </section>
-
-  <section class="section-block faq" id="faq" aria-labelledby="faq-h">
-    <h2 id="faq-h">Questions</h2>
-    <p class="sub">The short version: it's free, it's open, and it's not a certification.</p>
-    <details><summary>Is this really free?</summary><p>Yes. There is no account required, no paywall, and no tracking. Your progress and quiz scores are stored in your own browser by default. If you want them to follow you between devices, an optional <a href="account">email sign-in</a> can back them up and sync them &mdash; off unless you turn it on, deletable any time. The whole site is <a href="https://github.com/owenriverk/wfa-precourse">open source on GitHub</a>.</p></details>
-    <details><summary>Who is this for?</summary><p>Anyone who spends time where an ambulance can't reach you quickly: hikers, backpackers, paddlers, dual-sport and adventure riders, climbers, hunters, trip leaders, and parents taking kids outdoors. No medical background is needed. It also works well as preparation for, or a refresher after, an in-person wilderness first aid course.</p></details>
-    <details><summary>Does finishing the course make me certified?</summary><p>No. Completing the final exam produces a <strong>record of completion</strong> — a personal study record showing your name, score, and date. Wilderness first aid skills like splinting, wound care, and CPR need hands-on practice with an instructor. Use this course to build the knowledge so that in-person training can focus on the hands-on part.</p></details>
-    <details><summary>What level is the material?</summary><p>Lay-rescuer wilderness first aid. Nothing here requires equipment or authority you won't have: the focus is on recognizing what's wrong, doing what a first aider can safely do, and deciding how urgently to get help. Helping a patient use their own epinephrine auto-injector or inhaler, and common over-the-counter medications, are within scope. The <a href="curriculum">lesson-by-lesson curriculum</a> spells out what each one covers before you start.</p></details>
-    <details><summary>Can I use this during an emergency?</summary><p>Please don't rely on it for that. Call your local emergency number, or activate your satellite messenger or beacon. The mnemonics above and each lesson's Summary section are designed to be skimmable, but the course is for learning ahead of time, not for looking things up while someone is hurt.</p></details>
-    <details><summary>I found a mistake. Can I contribute?</summary><p>Yes, and thank you. Open an issue or pull request on <a href="https://github.com/owenriverk/wfa-precourse">GitHub</a>. Corrections that cite current first aid guidance are especially welcome. Instructors are welcome to use the course as pre-work for their own classes.</p></details>
-  </section>
-
-  <section class="section-block" aria-label="Safety notice">
-    <div class="notice">
-      <span aria-hidden="true">⚠️</span>
-      <p><strong>Educational use only.</strong> This course supports wilderness first aid training and does not replace hands-on instruction or professional medical care. Content follows current wilderness medicine best practices and evidence-based first aid guidance, but guidance changes — when in doubt, get help.</p>
-    </div>
-  </section>
-
 </main>
 
 <footer class="site-footer">
   <div class="wrap">
     <div class="foot-links">
-      <a href="#lessons">Lessons</a>
-      <a href="curriculum">Curriculum</a>
-      <a href="kit">Your kit</a>
-      <a class="hide-sm" href="reference">Field card</a>
-      <a class="hide-sm" href="final_exam">Final exam</a>
-      <a href="#faq">FAQ</a>
-      <a href="account">Save progress</a>
       <a href="https://github.com/owenriverk/wfa-precourse">Source on GitHub</a>
     </div>
-    <p class="foot-disclaimer"><strong>Wilderness First Aid — free online course.</strong> For educational use only. In an emergency, call your local emergency number.</p>
   </div>
 </footer>
-
-<script>
-(function () {
-  var lessons = [{"id": "01", "href": "lessons/01_Provider_Safety.html", "title": "Provider Safety & Scene Management"}, {"id": "02", "href": "lessons/02_Patient_Assessment.html", "title": "Patient Assessment System"}, {"id": "03", "href": "lessons/03_Airway.html", "title": "Airway & Breathing Emergencies"}, {"id": "04", "href": "lessons/04_Bleeding_Wounds.html", "title": "Bleeding, Wounds & Burns"}, {"id": "05", "href": "lessons/05_Shock.html", "title": "Shock Recognition & Treatment"}, {"id": "06", "href": "lessons/06_Musculoskeletal.html", "title": "Musculoskeletal Injuries"}, {"id": "07", "href": "lessons/07_Spine.html", "title": "Head, Neck & Spine Injuries"}, {"id": "08", "href": "lessons/08_Heat.html", "title": "Heat-Related Emergencies"}, {"id": "09", "href": "lessons/09_Cold.html", "title": "Cold-Related Emergencies"}, {"id": "10", "href": "lessons/10_Anaphylaxis.html", "title": "Anaphylaxis & Allergic Reactions"}, {"id": "11", "href": "lessons/11_Medical.html", "title": "Medical Emergencies"}, {"id": "12", "href": "lessons/12_Bites_Stings.html", "title": "Bites, Stings & Envenomation"}, {"id": "13", "href": "lessons/13_Evacuation.html", "title": "Evacuation & Patient Transport"}, {"id": "14", "href": "lessons/14_Water_Lightning.html", "title": "Water & Lightning Emergencies"}, {"id": "15", "href": "lessons/15_Kits_Preparation.html", "title": "First Aid Kits & Trip Preparation"}];
-  var store = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } } };
-  var done = 0, firstIncomplete = null;
-  lessons.forEach(function (l) {
-    var card = document.getElementById('card-' + l.id);
-    var completed = store.get('wfa_completed_' + l.id) === 'true';
-    if (completed) {
-      done++;
-      if (card) {
-        card.classList.add('card-completed');
-        var footer = card.querySelector('.card-footer');
-        var score = store.get('wfa_score_' + l.id), total = store.get('wfa_total_' + l.id) || '10';
-        var badge = document.createElement('span');
-        badge.className = 'card-score';
-        badge.textContent = score ? '✓ ' + score + '/' + total : '✓ Done';
-        footer.insertBefore(badge, footer.querySelector('.card-arrow'));
-      }
-    } else if (!firstIncomplete) {
-      firstIncomplete = l;
-    }
-  });
-  var pct = Math.round(done / lessons.length * 100);
-  document.getElementById('progress-bar').style.width = pct + '%';
-  document.querySelector('[role="progressbar"]').setAttribute('aria-valuenow', done);
-  document.getElementById('progress-label').textContent = done + ' of ' + lessons.length + ' lessons completed' + (done ? ' (' + pct + '%)' : '');
-  var cont = document.getElementById('continue-btn');
-  if (done === lessons.length) {
-    cont.href = 'final_exam.html'; cont.textContent = 'Take the final exam →';
-  } else if (done > 0 && firstIncomplete) {
-    cont.href = firstIncomplete.href; cont.textContent = 'Continue: Lesson ' + parseInt(firstIncomplete.id, 10) + ' →';
-    var hs = document.getElementById('hero-start');
-    if (hs) { hs.href = firstIncomplete.href; hs.textContent = 'Continue Lesson ' + parseInt(firstIncomplete.id, 10) + ' →'; }
-  }
-
-  try {
-    var raw = store.get('wfa_final_exam');
-    if (raw) {
-      var r = JSON.parse(raw);
-      if (r && typeof r.score === 'number') {
-        var el = document.getElementById('exam-status');
-        var total = r.total || 40, p = r.pct || Math.round(r.score / total * 100);
-        el.textContent = (r.passed ? '✓ Passed' : 'Below passing') + ' — ' + r.score + '/' + total + ' (' + p + '%)' + (r.name ? ', ' + r.name : '') + (r.date ? ', ' + r.date : '');
-        el.style.color = r.passed ? '' : 'var(--danger)';
-        el.hidden = false;
-        document.getElementById('exam-btn').textContent = r.passed ? 'Review or retake the exam →' : 'Retake the final exam →';
-      }
-    }
-  } catch (e) {}
-})();
-</script>
-<script src="assets/js/sync.js" defer></script>
-<script>
-// If sync pulls newer progress from another device while this page is open,
-// refresh the lesson ticks once (guarded so it can never loop).
-window.addEventListener('wfa-sync-applied', function () {
-  try {
-    if (!sessionStorage.getItem('wfa_sync_reloaded')) { sessionStorage.setItem('wfa_sync_reloaded', '1'); location.reload(); }
-  } catch (e) { /* storage unavailable */ }
-});
-</script>
 </body>
 </html>

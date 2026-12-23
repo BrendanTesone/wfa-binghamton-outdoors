@@ -1,4 +1,4 @@
-/* Leave It Frozen — frostbite: never thaw what might refreeze; frozen feet can walk, thawed feet can’t. */
+/* North Meadow, 12°F — frostbite: never thaw what might refreeze; frozen feet can walk, thawed feet can’t. */
 window.WFA_SCENARIO = {
   nlp: { 'end-sled': 'snowmobile|sled|machine' },
   env: '12°F · flat gray light · temperature falling',

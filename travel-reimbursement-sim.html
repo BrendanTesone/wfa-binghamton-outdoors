@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Travel Form Simulation: Travel Lessons | Binghamton Outdoors Club</title>
+<meta name="description" content="Interactive practice simulation for filling out the Binghamton University Club Sports Travel Expense and Reimbursement Report on the blank form scan.">
+<meta name="theme-color" content="#005A43">
+<link rel="icon" href="assets/img/boc-logo.png" type="image/png">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/travel-sim.css">
+<script src="assets/js/nav.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-nav">
+  <div class="wrap">
+    <a class="brand" href="./"><img class="brand-logo" src="assets/img/boc-logo.png" alt="Binghamton Outdoors Club logo"><span>Binghamton Outdoors Club</span><span class="brand-sub">Leader &amp; Field Training</span></a>
+    <nav class="nav-links" aria-label="Site">
+      <a href="./">Field Medicine</a>
+      <a href="leadership">Trail Leadership</a>
+      <a href="sim">Field Sims</a>
+      <a href="travel-reimbursement" aria-current="page">Trip Forms</a>
+    </nav>
+  </div>
+</header>
+
+<main class="tsim-main" id="main">
+
+  <nav class="forms-switcher" aria-label="Trip Forms sections">
+    <a href="travel-reimbursement" aria-current="page">Gas Forms</a>
+    <a href="roster">Roster Lessons</a>
+  </nav>
+
+  <nav class="travel-steps" aria-label="Gas Forms steps">
+    <a href="travel-reimbursement">1. Instruction</a>
+    <a href="travel-reimbursement-quiz">2. Quiz</a>
+    <a href="travel-reimbursement-sim" aria-current="page">3. Practice</a>
+  </nav>
+
+  <header class="tsim-header">
+    <h1>Travel Reimbursement Form Simulation</h1>
+    <p>Practice filling out the blank Club Sports Travel Expense and Reimbursement Report directly on the form scans. Pick a scenario, follow the guided coach, or switch to solo practice and check the full form when you finish.</p>
+  </header>
+
+  <!-- Toolbar -->
+  <section class="tsim-toolbar" aria-label="Simulation controls">
+    <div class="tsim-tabs" id="tsimTabs" role="tablist" aria-label="Practice scenarios"></div>
+    <div class="tsim-controls">
+      <div class="tsim-mode-toggle" role="group" aria-label="Coaching mode">
+        <button type="button" id="btnModeCoach" class="active" aria-pressed="true">Guided Coach</button>
+        <button type="button" id="btnModeSolo" aria-pressed="false">Practice Solo</button>
+      </div>
+      <button type="button" class="tsim-btn" id="btnFillExample">Fill Example</button>
+      <button type="button" class="tsim-btn tsim-btn-danger" id="btnReset">Reset</button>
+    </div>
+  </section>
+
+  <!-- Scenario Brief -->
+  <section class="tsim-brief" id="tsimBrief" aria-live="polite"></section>
+
+  <!-- Sticky Guided Coach -->
+  <section class="tsim-coach" id="tsimCoach" aria-label="Guided coach">
+    <div class="coach-top">
+      <span class="coach-phase" id="coachPhase">Step 1</span>
+      <div class="coach-progress">
+        <div class="coach-dots" id="coachDots" aria-hidden="true"></div>
+        <div class="coach-bar" aria-hidden="true"><span id="coachBarFill" style="width: 0%;"></span></div>
+        <span id="coachCount">0 / 0</span>
+      </div>
+    </div>
+    <h2 class="coach-title" id="coachTitle">Loading scenario...</h2>
+    <p class="coach-tip" id="coachTip"></p>
+    <div class="coach-actions">
+      <button type="button" class="tsim-btn tsim-btn-check" id="btnCheckStep">Check Step</button>
+      <button type="button" class="tsim-btn" id="btnShowAnswer">Show Answer</button>
+      <button type="button" class="tsim-btn" id="btnPrevStep">&larr; Back</button>
+      <button type="button" class="tsim-btn" id="btnNextStep">Next Step &rarr;</button>
+    </div>
+    <div class="coach-feedback" id="coachFeedback" hidden></div>
+  </section>
+
+  <div id="tsimFormsWrap">
+    <!-- PAGE 1 SCAN OVERLAY -->
+    <section class="tsim-page-wrap" aria-label="Page 1: Travel Expense and Reimbursement Report">
+      <div class="tsim-page-label">
+        <span>Page 1: Travel Expense and Reimbursement Report</span>
+        <span>Type directly on the blank lines</span>
+      </div>
+      <div class="tsim-scan-scroll">
+        <div class="tsim-scan" id="scanPage1">
+          <img src="assets/img/forms/travel-reim-p1.png" alt="Blank Club Sports Travel Expense and Reimbursement Report, Page 1" draggable="false">
+
+          <!-- Club & Foundation Account -->
+          <input type="text" class="ov-input" data-field="club" aria-label="Club"
+                 style="top: 21.7%; left: 8.5%; width: 41.5%; height: 2.2%;">
+
+          <input type="text" class="ov-input" data-field="foundation" aria-label="Foundation Account"
+                 style="top: 21.7%; left: 72.5%; width: 19.6%; height: 2.2%;">
+
+          <!-- Traveler Name -->
+          <input type="text" class="ov-input" data-field="travelerName" aria-label="Traveler Name"
+                 style="top: 24.5%; left: 15.6%; width: 76.4%; height: 2.2%;">
+
+          <!-- Traveler Address (single line) -->
+          <input type="text" class="ov-input" data-field="travelerAddr1" aria-label="Traveler Address"
+                 placeholder="Full address (street, city, state, zip)"
+                 style="top: 27.2%; left: 17.3%; width: 74.7%; height: 2.2%;">
+
+          <!-- Destination City and State -->
+          <input type="text" class="ov-input" data-field="destination" aria-label="Destination City and State"
+                 style="top: 32.4%; left: 23.5%; width: 68.5%; height: 2.2%;">
+
+          <!-- Purpose of Trip -->
+          <button type="button" class="ov-circle" data-circle="purposeOther" aria-label="Circle Other purpose" aria-pressed="false"
+                  style="top: 35.6%; left: 60.4%; width: 4.6%; height: 2.1%;"></button>
+          <input type="text" class="ov-input" data-field="purposeOtherText" aria-label="Purpose of Trip: Other description"
+                 style="top: 35.2%; left: 65.3%; width: 26.7%; height: 2.2%;">
+
+          <!-- Departure Date & Time -->
+          <input type="text" class="ov-input" data-field="depDate" aria-label="Departure Date"
+                 style="top: 37.9%; left: 15.6%; width: 24.8%; height: 2.2%;">
+
+          <input type="text" class="ov-input" data-field="depTime" aria-label="Departure Time (a.m.)"
+                 style="top: 37.9%; left: 61.7%; width: 10.3%; height: 2.2%;">
+          <button type="button" class="ov-circle" data-circle="depAm" aria-label="Circle departure a.m." aria-pressed="false"
+                  style="top: 38.1%; left: 72.1%; width: 3.6%; height: 2.0%;"></button>
+          <input type="text" class="ov-input" data-field="depTimePm" aria-label="Departure Time (p.m.)"
+                 style="top: 37.9%; left: 77.8%; width: 11.4%; height: 2.2%;">
+          <button type="button" class="ov-circle" data-circle="depPm" aria-label="Circle departure p.m." aria-pressed="false"
+                  style="top: 38.1%; left: 89.4%; width: 3.8%; height: 2.0%;"></button>
+
+          <!-- Return Date & Time -->
+          <input type="text" class="ov-input" data-field="retDate" aria-label="Return Date"
+                 style="top: 40.7%; left: 13.5%; width: 26.8%; height: 2.2%;">
+
+          <input type="text" class="ov-input" data-field="retTime" aria-label="Return Time (a.m.)"
+                 style="top: 40.7%; left: 59.5%; width: 10.3%; height: 2.2%;">
+          <button type="button" class="ov-circle" data-circle="retAm" aria-label="Circle return a.m." aria-pressed="false"
+                  style="top: 40.9%; left: 69.9%; width: 3.6%; height: 2.0%;"></button>
+          <input type="text" class="ov-input" data-field="retTimePm" aria-label="Return Time (p.m.)"
+                 style="top: 40.7%; left: 75.6%; width: 11.5%; height: 2.2%;">
+          <button type="button" class="ov-circle" data-circle="retPm" aria-label="Circle return p.m." aria-pressed="false"
+                  style="top: 40.9%; left: 87.3%; width: 3.8%; height: 2.0%;"></button>
+
+          <!-- Lodging -->
+          <input type="text" class="ov-input" data-field="lodgingTotal" aria-label="Total Lodging"
+                 style="top: 43.9%; left: 41.0%; width: 19.3%; height: 2.2%;">
+
+          <input type="text" class="ov-input" data-field="lodgingDays" aria-label="Number of Days Lodging"
+                 style="top: 46.5%; left: 16.0%; width: 9.4%; height: 2.1%;">
+          <input type="text" class="ov-input" data-field="lodgingRooms" aria-label="Number of Rooms"
+                 style="top: 46.5%; left: 42.2%; width: 14.0%; height: 2.1%;">
+          <input type="text" class="ov-input" data-field="lodgingPerRoom" aria-label="Total Amount Per Room"
+                 style="top: 46.5%; left: 79.7%; width: 10.2%; height: 2.1%;">
+
+          <!-- Mode of Transportation -->
+          <button type="button" class="ov-circle" data-circle="modeCar" aria-label="Circle Personal Car" aria-pressed="false"
+                  style="top: 49.7%; left: 33.4%; width: 9.8%; height: 2.2%;"></button>
+          <button type="button" class="ov-circle" data-circle="modeVan" aria-label="Circle Van" aria-pressed="false"
+                  style="top: 49.7%; left: 50.8%; width: 4.5%; height: 2.2%;"></button>
+          <input type="text" class="ov-input" data-field="modeOtherText" aria-label="Other mode of transportation"
+                 placeholder="Rental Car"
+                 style="top: 49.6%; left: 58.6%; width: 16.5%; height: 2.2%;">
+
+          <!-- Total Mileage (GAS) Receipted -->
+          <input type="text" class="ov-input" data-field="gasReceipted" aria-label="Total Mileage (GAS) Receipted"
+                 style="top: 52.0%; left: 41.0%; width: 19.3%; height: 2.2%;">
+
+          <!-- Total Mileage Not Receipted -->
+          <input type="text" class="ov-input" data-field="gasNotReceipted" aria-label="Total Mileage Not Receipted"
+                 style="top: 56.2%; left: 41.0%; width: 19.3%; height: 2.2%;">
+
+          <!-- Miles @ Rate -->
+          <input type="text" class="ov-input" data-field="miles" aria-label="Total number of miles (personal vehicle only)"
+                 style="top: 60.4%; left: 29.3%; width: 13.0%; height: 2.2%;">
+
+          <input type="text" class="ov-input" data-field="rate" aria-label="Cents per mile rate"
+                 style="top: 60.4%; left: 46.0%; width: 13.3%; height: 2.2%;">
+
+          <!-- Tolls -->
+          <input type="text" class="ov-input" data-field="tolls" aria-label="Total Tolls"
+                 style="top: 63.2%; left: 41.0%; width: 24.2%; height: 2.2%;">
+
+          <!-- Other Related Expenses -->
+          <input type="text" class="ov-input" data-field="otherTotal" aria-label="Total Other related expenses"
+                 style="top: 65.9%; left: 41.0%; width: 24.2%; height: 2.2%;">
+
+          <input type="text" class="ov-input" data-field="item1" aria-label="Other expense Item 1"
+                 style="top: 68.5%; left: 8.8%; width: 25.0%; height: 2.1%;">
+          <input type="text" class="ov-input" data-field="item2" aria-label="Other expense Item 2"
+                 style="top: 68.5%; left: 44.2%; width: 20.4%; height: 2.1%;">
+          <input type="text" class="ov-input" data-field="item3" aria-label="Other expense Item 3"
+                 style="top: 68.5%; left: 73.7%; width: 20.8%; height: 2.1%;">
+
+          <!-- Grand Total -->
+          <input type="text" class="ov-input" data-field="grandTotal" aria-label="Total Travel Related Expenses"
+                 style="top: 71.3%; left: 47.0%; width: 31.8%; height: 2.6%; font-weight: 700;">
+
+          <!-- Traveler Signature & Date (yellow highlighted line) -->
+          <input type="text" class="ov-input" data-field="travelerSig" aria-label="Traveler Signature"
+                 style="top: 74.6%; left: 18.2%; width: 50.6%; height: 2.2%;">
+
+          <input type="text" class="ov-input" data-field="travelerDate" aria-label="Traveler Signature Date"
+                 style="top: 74.6%; left: 73.2%; width: 19.2%; height: 2.2%;">
+
+          <!-- Office Use Only -->
+          <input type="text" class="ov-input" data-field="presidentSig" aria-label="Club President Name and Authorization Signature"
+                 placeholder="Firstname Lastname"
+                 style="top: 82.2%; left: 40.0%; width: 52.0%; height: 2.2%;">
+
+          <input type="text" class="ov-input" data-field="adminAuth" aria-label="Club Sports Administrative Authorization"
+                 style="top: 84.9%; left: 34.2%; width: 57.8%; height: 2.2%;">
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 2 SCAN OVERLAY -->
+    <section class="tsim-page-wrap" aria-label="Page 2: Statement of Travel Mileage">
+      <div class="tsim-page-label">
+        <span>Page 2: Statement of Travel Mileage</span>
+        <span>Log every leg below the italic example rows</span>
+      </div>
+      <div class="tsim-scan-scroll">
+        <div class="tsim-scan" id="scanPage2">
+          <img src="assets/img/forms/travel-reim-p2.png" alt="Blank Statement of Travel Mileage table, Page 2" draggable="false">
+
+          <!-- Leg 0 (first blank row below example rows) -->
+          <input type="text" class="ov-input" data-field="leg0Date" data-leg="0" data-col="date" aria-label="Leg 1 Date"
+                 style="top: 15.9%; left: 3.4%; width: 12.6%; height: 1.95%;">
+          <input type="text" class="ov-input" data-field="leg0From" data-leg="0" data-col="from" aria-label="Leg 1 From Departure Site"
+                 style="top: 15.9%; left: 16.4%; width: 29.1%; height: 1.95%;">
+          <input type="text" class="ov-input" data-field="leg0To" data-leg="0" data-col="to" aria-label="Leg 1 To Arrival Site"
+                 style="top: 15.9%; left: 45.9%; width: 32.0%; height: 1.95%;">
+          <input type="text" class="ov-input" data-field="leg0Miles" data-leg="0" data-col="miles" aria-label="Leg 1 Miles Traveled"
+                 style="top: 15.9%; left: 78.3%; width: 18.2%; height: 1.95%;">
+
+          <!-- Leg 1 -->
+          <input type="text" class="ov-input" data-field="leg1Date" data-leg="1" data-col="date" aria-label="Leg 2 Date"
+                 style="top: 17.95%; left: 3.4%; width: 12.6%; height: 1.95%;">
+          <input type="text" class="ov-input" data-field="leg1From" data-leg="1" data-col="from" aria-label="Leg 2 From Departure Site"
+                 style="top: 17.95%; left: 16.4%; width: 29.1%; height: 1.95%;">
+          <input type="text" class="ov-input" data-field="leg1To" data-leg="1" data-col="to" aria-label="Leg 2 To Arrival Site"
+                 style="top: 17.95%; left: 45.9%; width: 32.0%; height: 1.95%;">
+          <input type="text" class="ov-input" data-field="leg1Miles" data-leg="1" data-col="miles" aria-label="Leg 2 Miles Traveled"
+                 style="top: 17.95%; left: 78.3%; width: 18.2%; height: 1.95%;">
+
+          <!-- Leg 2 -->
+          <input type="text" class="ov-input" data-field="leg2Date" data-leg="2" data-col="date" aria-label="Leg 3 Date"
+                 style="top: 20.0%; left: 3.4%; width: 12.6%; height: 1.95%;">
+          <input type="text" class="ov-input" data-field="leg2From" data-leg="2" data-col="from" aria-label="Leg 3 From Departure Site"
+                 style="top: 20.0%; left: 16.4%; width: 29.1%; height: 1.95%;">
+          <input type="text" class="ov-input" data-field="leg2To" data-leg="2" data-col="to" aria-label="Leg 3 To Arrival Site"
+                 style="top: 20.0%; left: 45.9%; width: 32.0%; height: 1.95%;">
+          <input type="text" class="ov-input" data-field="leg2Miles" data-leg="2" data-col="miles" aria-label="Leg 3 Miles Traveled"
+                 style="top: 20.0%; left: 78.3%; width: 18.2%; height: 1.95%;">
+
+          <!-- Leg 3 -->
+          <input type="text" class="ov-input" data-field="leg3Date" data-leg="3" data-col="date" aria-label="Leg 4 Date"
+                 style="top: 22.05%; left: 3.4%; width: 12.6%; height: 1.95%;">
+          <input type="text" class="ov-input" data-field="leg3From" data-leg="3" data-col="from" aria-label="Leg 4 From Departure Site"
+                 style="top: 22.05%; left: 16.4%; width: 29.1%; height: 1.95%;">
+          <input type="text" class="ov-input" data-field="leg3To" data-leg="3" data-col="to" aria-label="Leg 4 To Arrival Site"
+                 style="top: 22.05%; left: 45.9%; width: 32.0%; height: 1.95%;">
+          <input type="text" class="ov-input" data-field="leg3Miles" data-leg="3" data-col="miles" aria-label="Leg 4 Miles Traveled"
+                 style="top: 22.05%; left: 78.3%; width: 18.2%; height: 1.95%;">
+
+          <!-- Total Miles Traveled -->
+          <input type="text" class="ov-input" data-field="tableTotalMiles" aria-label="Total Miles Traveled"
+                 style="top: 89.8%; left: 78.3%; width: 18.2%; height: 2.0%; font-weight: 700;">
+        </div>
+      </div>
+    </section>
+
+    <!-- Google Maps Proof Upload / Link -->
+    <section class="tsim-maps-upload" id="mapsUploadBox" aria-label="Google Maps route proof">
+      <h3>Attach Google Maps Route Proof</h3>
+      <p>Paste a Google Maps link showing the full driving route, or upload a screenshot image of the route.</p>
+      <div class="tsim-maps-upload-grid">
+        <div>
+          <label for="mapsUrlInput" class="sr-only">Google Maps link</label>
+          <input type="url" id="mapsUrlInput" data-field="mapsUrl" placeholder="https://www.google.com/maps/dir/...">
+        </div>
+        <span class="tsim-maps-upload-or">or</span>
+        <div>
+          <label for="mapsFileInput" class="sr-only">Upload Google Maps screenshot</label>
+          <input type="file" id="mapsFileInput" accept="image/*">
+        </div>
+      </div>
+      <img id="mapsPreview" class="tsim-maps-preview" alt="Uploaded Google Maps screenshot preview" hidden>
+      <div class="tsim-maps-status" id="mapsStatus" aria-live="polite">No Google Maps link or screenshot attached yet.</div>
+    </section>
+
+    <!-- Submission Packet Checklist -->
+    <section class="tsim-packet" aria-label="Submission packet checklist">
+      <h3>Submission Packet Checklist</h3>
+      <p>Confirm every step needed to turn this packet in cleanly.</p>
+      <ul class="tsim-packet-list">
+        <li>
+          <label class="tsim-packet-item" data-chk-wrap="chkMaps">
+            <input type="checkbox" data-field="chkMaps">
+            <span>Google Maps proof showing total driving distance is stapled to the form</span>
+          </label>
+        </li>
+        <li>
+          <label class="tsim-packet-item" data-chk-wrap="chkMonday">
+            <input type="checkbox" data-field="chkMonday">
+            <span>Turn in the completed form to the Club Presidents on the Monday after the trip</span>
+          </label>
+        </li>
+        <li>
+          <label class="tsim-packet-item" data-chk-wrap="chkBudget">
+            <input type="checkbox" data-field="chkBudget">
+            <span>Log the reimbursement on the Budget Sheet once handed to the President</span>
+          </label>
+        </li>
+        <li>
+          <label class="tsim-packet-item" data-chk-wrap="chkFriday">
+            <input type="checkbox" data-field="chkFriday">
+            <span>President signs and submits to Club Sports (ideally by the next Friday checkout, East Gym to the right)</span>
+          </label>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Submit Row & Results -->
+    <div class="tsim-submit-row">
+      <button type="button" class="tsim-btn tsim-btn-primary" id="btnCheckFull">Check Full Form</button>
+      <span id="tsimQuickHint" style="font-size: 0.86rem; color: var(--text-muted);"></span>
+    </div>
+
+    <section class="tsim-results" id="tsimResults" aria-live="polite" hidden></section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="https://github.com/owenriverk/wfa-precourse">Source on GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/travel-sim-scenarios.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  var rawScenarios = window.TRAVEL_SIM_SCENARIOS || [];
+  var scenarios = Array.isArray(rawScenarios)
+    ? rawScenarios
+    : Object.keys(rawScenarios).map(function (k) {
+        var s = rawScenarios[k];
+        if (s && !s.id) s.id = k;
+        return s;
+      });
+
+  if (!scenarios.length) {
+    document.getElementById("coachTitle").textContent = "Scenario data could not be loaded.";
+    return;
+  }
+
+  var catskillsIdx = scenarios.findIndex(function (s) {
+    return (s.id && String(s.id).toLowerCase().indexOf("catskill") !== -1) ||
+           (s.title && String(s.title).toLowerCase().indexOf("catskill") !== -1) ||
+           (s.name && String(s.name).toLowerCase().indexOf("catskill") !== -1);
+  });
+
+  var currentIdx = catskillsIdx >= 0 ? catskillsIdx : 0;
+  var currentStepIdx = 0;
+  var mode = "coach"; // "coach" | "solo"
+  var hasMapsFile = false;
+  var mapsPreviewUrl = "";
+  var stepStatuses = {}; // stepIdx -> "ok" | "bad"
+
+  var els = {
+    tabs: document.getElementById("tsimTabs"),
+    brief: document.getElementById("tsimBrief"),
+    coach: document.getElementById("tsimCoach"),
+    coachPhase: document.getElementById("coachPhase"),
+    coachDots: document.getElementById("coachDots"),
+    coachBarFill: document.getElementById("coachBarFill"),
+    coachCount: document.getElementById("coachCount"),
+    coachTitle: document.getElementById("coachTitle"),
+    coachTip: document.getElementById("coachTip"),
+    coachFeedback: document.getElementById("coachFeedback"),
+    formsWrap: document.getElementById("tsimFormsWrap"),
+    btnModeCoach: document.getElementById("btnModeCoach"),
+    btnModeSolo: document.getElementById("btnModeSolo"),
+    btnFillExample: document.getElementById("btnFillExample"),
+    btnReset: document.getElementById("btnReset"),
+    btnCheckStep: document.getElementById("btnCheckStep"),
+    btnShowAnswer: document.getElementById("btnShowAnswer"),
+    btnPrevStep: document.getElementById("btnPrevStep"),
+    btnNextStep: document.getElementById("btnNextStep"),
+    btnCheckFull: document.getElementById("btnCheckFull"),
+    mapsUploadBox: document.getElementById("mapsUploadBox"),
+    mapsUrlInput: document.getElementById("mapsUrlInput"),
+    mapsFileInput: document.getElementById("mapsFileInput"),
+    mapsPreview: document.getElementById("mapsPreview"),
+    mapsStatus: document.getElementById("mapsStatus"),
+    results: document.getElementById("tsimResults"),
+    quickHint: document.getElementById("tsimQuickHint")
+  };
+
+  function getScenario() {
+    return scenarios[currentIdx];
+  }
+
+  function getSteps(scenario) {
+    if (Array.isArray(scenario.steps) && scenario.steps.length) return scenario.steps;
+    if (Array.isArray(window.TRAVEL_SIM_STEPS) && window.TRAVEL_SIM_STEPS.length) return window.TRAVEL_SIM_STEPS;
+    if (typeof window.getTravelSimSteps === "function") return window.getTravelSimSteps(scenario) || [];
+    return [];
+  }
+
+  function escapeHtml(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function readState() {
+    var state = {
+      legs: [
+        { date: "", from: "", to: "", miles: "" },
+        { date: "", from: "", to: "", miles: "" },
+        { date: "", from: "", to: "", miles: "" },
+        { date: "", from: "", to: "", miles: "" }
+      ],
+      hasMapsFile: hasMapsFile,
+      mapsFile: hasMapsFile
+    };
+
+    document.querySelectorAll("[data-field]").forEach(function (el) {
+      var key = el.getAttribute("data-field");
+      if (el.type === "checkbox") {
+        state[key] = el.checked;
+      } else {
+        state[key] = el.value.trim();
+      }
+      var legIdx = el.getAttribute("data-leg");
+      var col = el.getAttribute("data-col");
+      if (legIdx !== null && col) {
+        state.legs[Number(legIdx)][col] = el.value.trim();
+      }
+    });
+
+    document.querySelectorAll("[data-circle]").forEach(function (btn) {
+      var key = btn.getAttribute("data-circle");
+      state[key] = btn.classList.contains("is-selected");
+    });
+
+    state.mapsUrl = els.mapsUrlInput.value.trim();
+    state.mapsProofValid = checkMapsProofValue(state.mapsUrl, hasMapsFile);
+
+    return state;
+  }
+
+  function checkMapsProofValue(url, fileAttached) {
+    if (typeof window.isValidMapsProof === "function") {
+      var res = window.isValidMapsProof(url, fileAttached);
+      if (res && typeof res === "object") return Boolean(res.ok);
+      return Boolean(res);
+    }
+    if (fileAttached) return true;
+    if (!url) return false;
+    return /google\.[a-z.]+\/maps|maps\.app\.goo\.gl|goo\.gl\/maps/i.test(url);
+  }
+
+  function updateMapsProofUI(showBadWhenEmpty) {
+    var url = els.mapsUrlInput.value.trim();
+    var valid = checkMapsProofValue(url, hasMapsFile);
+
+    els.mapsUploadBox.classList.remove("is-ok", "is-bad");
+    if (valid) {
+      els.mapsUploadBox.classList.add("is-ok");
+      els.mapsStatus.textContent = "Valid Google Maps link/screenshot attached!";
+    } else if (url.length > 0 || showBadWhenEmpty) {
+      els.mapsUploadBox.classList.add("is-bad");
+      els.mapsStatus.textContent = url.length > 0
+        ? "That does not look like a Google Maps link yet. Paste a google.com/maps or maps.app.goo.gl link, or upload a screenshot image."
+        : "Attach a Google Maps link or screenshot image before submitting.";
+    } else {
+      els.mapsStatus.textContent = "No Google Maps link or screenshot attached yet.";
+    }
+    return valid;
+  }
+
+  function clearFieldMarks() {
+    document.querySelectorAll(".ov-active, .ov-ok, .ov-bad").forEach(function (el) {
+      el.classList.remove("ov-active", "ov-ok", "ov-bad");
+    });
+  }
+
+  function getElementsForKey(key) {
+    if (!key) return [];
+    var out = [];
+
+    var chkWrap = document.querySelector('[data-chk-wrap="' + key + '"]');
+    if (chkWrap) {
+      out.push(chkWrap);
+      return out;
+    }
+
+    if (key === "mapsProof" || key === "maps") {
+      if (els.mapsUploadBox) out.push(els.mapsUploadBox);
+      return out;
+    }
+
+    if (key === "legs") {
+      document.querySelectorAll("[data-leg]").forEach(function (el) { out.push(el); });
+      return out;
+    }
+
+    if (key === "mileageTable") {
+      document.querySelectorAll("[data-leg]").forEach(function (el) { out.push(el); });
+      var totalMilesEl = document.querySelector('[data-field="tableTotalMiles"]');
+      if (totalMilesEl) out.push(totalMilesEl);
+      return out;
+    }
+
+    var direct = document.querySelectorAll('[data-field="' + key + '"], [data-circle="' + key + '"]');
+    direct.forEach(function (el) { out.push(el); });
+    return out;
+  }
+
+  function markKeys(keys, cls) {
+    if (!Array.isArray(keys)) return;
+    keys.forEach(function (key) {
+      getElementsForKey(key).forEach(function (el) {
+        el.classList.add(cls);
+      });
+    });
+  }
+
+  function renderTabs() {
+    els.tabs.innerHTML = "";
+    scenarios.forEach(function (sc, idx) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "tsim-tab" + (idx === currentIdx ? " active" : "");
+      btn.setAttribute("role", "tab");
+      btn.setAttribute("aria-selected", idx === currentIdx ? "true" : "false");
+      btn.textContent = sc.tabLabel || sc.title || sc.name || ("Scenario " + (idx + 1));
+      btn.addEventListener("click", function () {
+        if (idx === currentIdx) return;
+        currentIdx = idx;
+        resetForm(false);
+        renderAll();
+      });
+      els.tabs.appendChild(btn);
+    });
+  }
+
+  function renderBrief() {
+    var sc = getScenario();
+    var title = sc.title || sc.name || "Travel Scenario";
+    var lead = sc.lead || sc.summary || sc.description || "";
+    var facts = sc.facts || sc;
+
+    var driverObj = facts.driver && typeof facts.driver === "object" ? facts.driver : null;
+    var driver = driverObj
+      ? (driverObj.name || "")
+      : (facts.driver || facts.travelerName || "");
+    var address = (driverObj && driverObj.address)
+      ? driverObj.address
+      : (facts.address || facts.travelerAddr1 || "");
+    var activity = facts.activity || facts.purpose || facts.purposeText || facts.purposeOtherText || "";
+    var datesObj = facts.dates && typeof facts.dates === "object" ? facts.dates : null;
+    var dates = datesObj
+      ? (datesObj.start && datesObj.end && datesObj.start !== datesObj.end
+          ? datesObj.start + " to " + datesObj.end
+          : (datesObj.start || datesObj.end || ""))
+      : (facts.dates || [facts.depDate, facts.retDate].filter(Boolean).join(" to "));
+    var times = datesObj
+      ? [
+          datesObj.startTime ? ("Depart " + datesObj.startTime + (datesObj.startMeridiem ? " " + datesObj.startMeridiem : "")) : "",
+          datesObj.endTime ? ("Return " + datesObj.endTime + (datesObj.endMeridiem ? " " + datesObj.endMeridiem : "")) : ""
+        ].filter(Boolean).join(" | ")
+      : (facts.times || [
+          facts.depTime ? ("Depart " + facts.depTime) : "",
+          facts.retTime ? ("Return " + facts.retTime) : ""
+        ].filter(Boolean).join(" | "));
+    var carType = facts.carType || facts.vehicle || facts.modeLabel || (sc.isRental ? (sc.modeOtherText || "Rental Car") : (sc.mode || ""));
+    var destination = facts.destination || facts.destinationDisplay || "";
+    var extraItems = [];
+
+    if (driver) extraItems.push({ label: "Driver", value: driver });
+    if (address) extraItems.push({ label: "Address", value: address });
+    if (destination) extraItems.push({ label: "Destination", value: destination });
+    if (activity) extraItems.push({ label: "Activity", value: activity });
+    if (dates) extraItems.push({ label: "Dates", value: dates });
+    if (times) extraItems.push({ label: "Times", value: times });
+    if (carType) extraItems.push({ label: "Vehicle", value: carType });
+    if (facts.rate != null || facts.ratePerMile != null) {
+      extraItems.push({ label: "Mileage Rate", value: "$" + (facts.rate != null ? facts.rate : facts.ratePerMile) + " / mile" });
+    }
+    if (facts.tolls) extraItems.push({ label: "Tolls", value: String(facts.tolls) });
+    if (facts.lodging) extraItems.push({ label: "Lodging", value: String(facts.lodging) });
+    if (facts.otherExpenses) extraItems.push({ label: "Other Expenses", value: String(facts.otherExpenses) });
+
+    var legsHtml = "";
+    var routeLegs = sc.routeLegs || sc.legs || [];
+    if (Array.isArray(routeLegs) && routeLegs.length) {
+      var legTotal = sc.totalMiles != null
+        ? sc.totalMiles
+        : routeLegs.reduce(function (sum, leg) {
+            return sum + (leg && leg.miles != null ? Number(leg.miles) || 0 : 0);
+          }, 0);
+      legsHtml = '<div class="tsim-brief-item" style="grid-column: 1 / -1;">' +
+        "<details>" +
+          '<summary style="cursor: pointer; font-weight: 700;">See route legs</summary>' +
+          '<ul style="margin: 0.45rem 0 0; padding-left: 1.2rem;">' +
+          routeLegs.map(function (leg) {
+            if (typeof leg === "string") return "<li>" + escapeHtml(leg) + "</li>";
+            var label = "";
+            if (leg.from || leg.to) {
+              label += (leg.from || "") + " \u2192 " + (leg.to || "");
+            }
+            if (leg.miles != null && leg.miles !== "") {
+              label += (label ? " " : "") + "(" + leg.miles + " mi)";
+            }
+            return "<li>" + escapeHtml(label) + "</li>";
+          }).join("") +
+          "</ul>" +
+          '<div style="margin-top: 0.4rem; font-weight: 700;">Total: ' + escapeHtml(legTotal) + " mi</div>" +
+        "</details>" +
+        "</div>";
+    }
+
+    els.brief.innerHTML =
+      "<h2>" + escapeHtml(title) + "</h2>" +
+      (lead ? '<p class="tsim-brief-lead">' + escapeHtml(lead) + "</p>" : "") +
+      '<div class="tsim-brief-grid">' +
+        extraItems.map(function (item) {
+          return '<div class="tsim-brief-item"><strong>' + escapeHtml(item.label) + "</strong>" + escapeHtml(item.value) + "</div>";
+        }).join("") +
+        legsHtml +
+      "</div>";
+  }
+
+  function normalizeCheckResult(raw) {
+    if (typeof raw === "boolean") {
+      return { ok: raw, message: raw ? "Looks good." : "Not quite right yet. Check the highlighted fields.", badFields: [], okFields: [] };
+    }
+    if (!raw || typeof raw !== "object") {
+      return { ok: false, message: "Check the highlighted fields and try again.", badFields: [], okFields: [] };
+    }
+
+    var ok = Boolean(raw.ok != null ? raw.ok : raw.pass);
+    var badFields = Array.isArray(raw.badFields || raw.wrong || raw.errors)
+      ? (raw.badFields || raw.wrong || raw.errors).slice()
+      : [];
+    var okFields = Array.isArray(raw.okFields || raw.correct)
+      ? (raw.okFields || raw.correct).slice()
+      : [];
+    var badMsgs = [];
+
+    var fieldAliases = {
+      startTime: ["depTime", "depTimePm"],
+      startMeridiem: ["depAm", "depPm"],
+      endTime: ["retTime", "retTimePm"],
+      endMeridiem: ["retAm", "retPm"],
+      mode: ["modeCar", "modeVan"]
+    };
+
+    if (raw.fieldResults && typeof raw.fieldResults === "object") {
+      Object.keys(raw.fieldResults).forEach(function (k) {
+        var entry = raw.fieldResults[k];
+        if (!entry) return;
+        var targets = fieldAliases[k] || [k];
+        if (entry.ok) {
+          targets.forEach(function (t) {
+            if (okFields.indexOf(t) === -1) okFields.push(t);
+          });
+        } else {
+          targets.forEach(function (t) {
+            if (badFields.indexOf(t) === -1) badFields.push(t);
+          });
+          if (entry.msg) badMsgs.push(entry.msg);
+        }
+      });
+    }
+
+    var baseMsg = raw.message || raw.msg || raw.feedback || raw.summary ||
+      (ok ? "Looks good." : "Check the highlighted fields.");
+    var message = (!ok && badMsgs.length)
+      ? badMsgs.join(" ")
+      : baseMsg;
+
+    return {
+      ok: ok,
+      message: message,
+      badFields: badFields,
+      okFields: okFields
+    };
+  }
+
+  function renderCoach() {
+    var sc = getScenario();
+    var steps = getSteps(sc);
+
+    if (mode !== "coach" || !steps.length) {
+      els.coach.hidden = true;
+      clearFieldMarks();
+      return;
+    }
+
+    els.coach.hidden = false;
+    if (currentStepIdx >= steps.length) currentStepIdx = steps.length - 1;
+    if (currentStepIdx < 0) currentStepIdx = 0;
+
+    var step = steps[currentStepIdx];
+    els.coachPhase.textContent = step.phase || ("Step " + (currentStepIdx + 1));
+    els.coachTitle.textContent = step.title || ("Step " + (currentStepIdx + 1));
+    els.coachTip.textContent = step.tip || step.hint || "";
+    els.coachCount.textContent = (currentStepIdx + 1) + " / " + steps.length;
+
+    var pct = Math.round(((currentStepIdx + 1) / steps.length) * 100);
+    els.coachBarFill.style.width = pct + "%";
+
+    els.coachDots.innerHTML = "";
+    steps.forEach(function (_st, i) {
+      var dot = document.createElement("span");
+      dot.className = "coach-dot";
+      if (i === currentStepIdx) dot.classList.add("active");
+      if (stepStatuses[i] === "ok") dot.classList.add("done");
+      if (stepStatuses[i] === "bad") dot.classList.add("bad");
+      els.coachDots.appendChild(dot);
+    });
+
+    els.btnPrevStep.disabled = currentStepIdx === 0;
+    els.btnNextStep.disabled = currentStepIdx >= steps.length - 1;
+
+    clearFieldMarks();
+    if (Array.isArray(step.fields)) {
+      markKeys(step.fields, "ov-active");
+    }
+
+    els.coachFeedback.hidden = true;
+    els.coachFeedback.className = "coach-feedback";
+    els.coachFeedback.textContent = "";
+  }
+
+  function checkCurrentStep() {
+    var sc = getScenario();
+    var steps = getSteps(sc);
+    if (!steps.length) return;
+    var step = steps[currentStepIdx];
+    var state = readState();
+
+    var raw = typeof step.check === "function" ? step.check(state, sc) : { ok: true, message: "Step reviewed." };
+    var res = normalizeCheckResult(raw);
+
+    clearFieldMarks();
+    if (res.ok) {
+      stepStatuses[currentStepIdx] = "ok";
+      markKeys(res.okFields.length ? res.okFields : (step.fields || []), "ov-ok");
+      els.coachFeedback.className = "coach-feedback ok";
+      els.coachFeedback.textContent = res.message;
+    } else {
+      stepStatuses[currentStepIdx] = "bad";
+      if (res.okFields.length) markKeys(res.okFields, "ov-ok");
+      markKeys(res.badFields.length ? res.badFields : (step.fields || []), "ov-bad");
+      els.coachFeedback.className = "coach-feedback bad";
+      els.coachFeedback.textContent = res.message;
+    }
+    els.coachFeedback.hidden = false;
+
+    // Update dot color immediately
+    var dots = els.coachDots.querySelectorAll(".coach-dot");
+    if (dots[currentStepIdx]) {
+      dots[currentStepIdx].classList.remove("done", "bad");
+      dots[currentStepIdx].classList.add(res.ok ? "done" : "bad");
+    }
+  }
+
+  function setCircleState(key, on) {
+    var btn = document.querySelector('[data-circle="' + key + '"]');
+    if (!btn) return;
+    btn.classList.toggle("is-selected", Boolean(on));
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+    if (on && exclusiveGroups[key]) {
+      exclusiveGroups[key].forEach(function (otherKey) {
+        var other = document.querySelector('[data-circle="' + otherKey + '"]');
+        if (other) {
+          other.classList.remove("is-selected");
+          other.setAttribute("aria-pressed", "false");
+        }
+      });
+    }
+  }
+
+  function setFieldValue(key, val) {
+    var el = document.querySelector('[data-field="' + key + '"]');
+    if (!el) return;
+    if (el.type === "checkbox") {
+      el.checked = Boolean(val);
+    } else {
+      el.value = val == null ? "" : String(val);
+    }
+  }
+
+  function revealCurrentStepAnswer() {
+    var sc = getScenario();
+    var steps = getSteps(sc);
+    if (!steps.length) return;
+    var step = steps[currentStepIdx];
+    var stepId = step.id || "";
+    var note = "";
+
+    if (stepId === "travelerName") {
+      note = "Answer: " + (sc.driver && sc.driver.name || "") + ". Use the driver's full legal name so the reimbursement check goes to the right person.";
+    } else if (stepId === "travelerAddr1") {
+      note = "Answer: " + (sc.driver && sc.driver.address || "") + ". Write the full street address, city, state, and ZIP on this single line so Campus Rec knows where to mail the check.";
+    } else if (stepId === "travelerSig") {
+      note = "Answer: " + (sc.driver && sc.driver.name || "") + ". The driver signs here to confirm the trip details and expenses are accurate before turning in the form.";
+    } else if (stepId === "club") {
+      note = "Answer: " + (sc.clubName || "Outdoors Club") + ". This identifies the club so Campus Rec pulls funds from the right account.";
+    } else if (stepId === "foundation") {
+      note = "Answer: Leave blank. Campus Rec fills in the Foundation / account line during processing. Do not write Pending or anything else here.";
+    } else if (stepId === "destination") {
+      note = "Answer: " + (sc.destinationDisplay || "") + ". List the main destination or farthest stop on the route.";
+    } else if (stepId === "purpose") {
+      note = 'Answer: Circle "Other" and write "' + (sc.purposeText || sc.activity || "") + '". Club outdoor trips go under Other with the activity written in.';
+    } else if (stepId === "datesTimes") {
+      var d = sc.dates || {};
+      var depIsPm = String(d.startMeridiem || "").toLowerCase().indexOf("p") === 0;
+      var retIsPm = String(d.endMeridiem || "").toLowerCase().indexOf("p") === 0;
+      note = "Answer: Depart " + (d.start || "") + " at " + (d.startTime || "") + " " + (d.startMeridiem || "") + " (" + (depIsPm ? "p.m. box and circle" : "a.m. box and circle") + "). Return " + (d.end || "") + " at " + (d.endTime || "") + " " + (d.endMeridiem || "") + " (" + (retIsPm ? "p.m. box and circle" : "a.m. box and circle") + ").";
+    } else if (stepId === "mode") {
+      if (sc.isRental) {
+        note = 'Answer: Leave Personal Car and Van uncircled, and type "Rental Car" next to Van. This scenario uses a rental vehicle with receipted gas.';
+      } else {
+        var isVan = String(sc.mode || "").toLowerCase() === "van";
+        note = isVan
+          ? 'Answer: Circle "Van" and leave the text box next to it blank.'
+          : 'Answer: Circle "Personal Car" and leave the text box next to Van blank. Personal vehicles are reimbursed by miles x rate rather than gas receipts.';
+      }
+    } else if (stepId === "gasSection") {
+      if (sc.isRental) {
+        note = "Answer: Enter $" + (sc.gasReceipted != null ? sc.gasReceipted.toFixed(2) : "0.00") + " on Receipted Gas. Leave Not Receipted, Miles, and Rate blank. Rental vehicles reimburse actual gas receipts instead of mileage.";
+      } else {
+        note = "Answer: Leave Receipted Gas blank. Enter " + sc.totalMiles + " miles at $" + sc.rate.toFixed(2) + "/mi = $" + sc.gasNotReceipted.toFixed(2) + " on Not Receipted Gas.";
+      }
+    } else if (stepId === "total") {
+      note = "Answer: $" + (sc.total != null ? sc.total.toFixed(2) : "0.00") + ". This matches the total claimed reimbursement on Page 1.";
+    } else if (stepId === "mileageTable") {
+      if (sc.isRental) {
+        note = "Answer: Leave Page 2 blank. For rental vehicles submitting receipted gas, you do not log individual mileage legs.";
+      } else {
+        var legs = Array.isArray(sc.legs) ? sc.legs : [];
+        var legSummary = legs.map(function (leg, i) {
+          var legDate = leg.date || (sc.dates && sc.dates.start) || "";
+          return "Leg " + (i + 1) + ": " + legDate + ", " + (leg.from || "") + " to " + (leg.to || "") + " (" + (leg.miles != null ? leg.miles : "") + " mi)";
+        }).join(" | ");
+        note = "Answer: " + legSummary + ". Total Miles Traveled: " + (sc.totalMiles != null ? sc.totalMiles : "") + ". Log every round-trip leg in order and never halve the mileage.";
+      }
+    } else if (stepId === "mapsProof") {
+      if (!sc.requiresMapsProof) {
+        note = "Answer: Not required for rental receipted gas. Attach the itemized gas receipt to the packet instead.";
+      } else {
+        note = "Answer: Attach a valid Google Maps link (for example, https://www.google.com/maps/dir/" + encodeURIComponent(sc.destinationDisplay || "Binghamton, NY") + ") or upload a route screenshot showing the full round-trip driving distance.";
+      }
+    } else if (stepId === "presidentSig") {
+      note = "Answer: Firstname Lastname. The Club President signs here after reviewing the completed form and supporting proof.";
+    } else if (stepId === "adminAuth") {
+      note = "Answer: Leave blank. Do not write Pending or anything else here. Only Club Sports staff sign the administrative authorization line after submission.";
+    } else if (stepId === "packetChecklist") {
+      note = sc.isRental
+        ? "Answer: Check Monday turn-in to the Club Presidents, Budget Sheet logged, and President signs and submits to Club Sports (ideally by the next Friday checkout, East Gym to the right). Attach the itemized gas receipt instead of Google Maps proof."
+        : "Answer: Check all four items: Google Maps proof stapled, turn in to the Club Presidents on the Monday after the trip, log it on the Budget Sheet once handed to the President, and President signs and submits to Club Sports (ideally by the next Friday checkout, East Gym to the right).";
+    } else {
+      note = step.tip || "Review the highlighted fields for this step.";
+    }
+
+    els.coachFeedback.className = "coach-feedback";
+    els.coachFeedback.textContent = note;
+    els.coachFeedback.hidden = false;
+  }
+
+  function runFullCheck() {
+    var sc = getScenario();
+    var steps = getSteps(sc);
+    var state = readState();
+    clearFieldMarks();
+    updateMapsProofUI(true);
+
+    var passed = 0;
+    var total = steps.length;
+    var itemsHtml = "";
+
+    steps.forEach(function (step, idx) {
+      var raw = typeof step.check === "function" ? step.check(state, sc) : { ok: true, message: "Done." };
+      var res = normalizeCheckResult(raw);
+
+      if (res.ok) {
+        passed++;
+        stepStatuses[idx] = "ok";
+        markKeys(res.okFields.length ? res.okFields : (step.fields || []), "ov-ok");
+        itemsHtml += '<li class="tsim-pass"><strong>' + escapeHtml(step.title || ("Step " + (idx + 1))) + "</strong>" +
+          escapeHtml(res.message) + "</li>";
+      } else {
+        stepStatuses[idx] = "bad";
+        if (res.okFields.length) markKeys(res.okFields, "ov-ok");
+        markKeys(res.badFields.length ? res.badFields : (step.fields || []), "ov-bad");
+        itemsHtml += '<li class="tsim-issue"><strong>' + escapeHtml(step.title || ("Step " + (idx + 1))) + "</strong>" +
+          escapeHtml(res.message) + "</li>";
+      }
+    });
+
+    var pct = total ? Math.round((passed / total) * 100) : 0;
+    var summaryText = passed === total
+      ? "Every check passed. This packet is ready to turn in."
+      : "Fix the red items highlighted on the form scans and check again.";
+
+    els.results.innerHTML =
+      '<div class="tsim-results-head">' +
+        '<div>' +
+          '<h3 style="margin:0 0 2px;">Form Check Results</h3>' +
+          '<p style="margin:0; font-size:0.9rem; color: var(--text-muted);">' + escapeHtml(summaryText) + "</p>" +
+        "</div>" +
+        '<div class="tsim-score">' + passed + " / " + total + " (" + pct + "%)</div>" +
+      "</div>" +
+      '<ul class="tsim-results-list">' + itemsHtml + "</ul>";
+
+    els.results.hidden = false;
+    els.results.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  function applyExampleData() {
+    var sc = getScenario();
+    if (!sc) return;
+
+    resetForm(false);
+
+    // Page 1: Club, Driver, Destination, Purpose
+    setFieldValue("club", sc.clubName || "Outdoors Club");
+    setFieldValue("foundation", "");
+    setFieldValue("travelerName", (sc.driver && sc.driver.name) || "");
+    setFieldValue("travelerAddr1", (sc.driver && sc.driver.address) || "");
+    setFieldValue("destination", sc.destinationDisplay || "");
+
+    setCircleState("purposeOther", true);
+    setFieldValue("purposeOtherText", sc.purposeText || sc.activity || "");
+
+    // Dates & Times
+    var d = sc.dates || {};
+    var depIsPm = String(d.startMeridiem || "").toLowerCase().indexOf("p") === 0;
+    var retIsPm = String(d.endMeridiem || "").toLowerCase().indexOf("p") === 0;
+    setFieldValue("depDate", d.start || "");
+    setFieldValue("retDate", d.end || "");
+    setFieldValue("depTime", depIsPm ? "" : (d.startTime || ""));
+    setFieldValue("depTimePm", depIsPm ? (d.startTime || "") : "");
+    setCircleState(depIsPm ? "depPm" : "depAm", true);
+    setFieldValue("retTime", retIsPm ? "" : (d.endTime || ""));
+    setFieldValue("retTimePm", retIsPm ? (d.endTime || "") : "");
+    setCircleState(retIsPm ? "retPm" : "retAm", true);
+
+    // Mode of Transportation
+    if (sc.isRental) {
+      setCircleState("modeCar", false);
+      setCircleState("modeVan", false);
+      setFieldValue("modeOtherText", sc.modeOtherText || "Rental Car");
+    } else if (String(sc.mode || "").toLowerCase() === "van") {
+      setCircleState("modeVan", true);
+      setFieldValue("modeOtherText", "");
+    } else {
+      setCircleState("modeCar", true);
+      setFieldValue("modeOtherText", "");
+    }
+
+    // Gas, Mileage & Total
+    if (sc.isRental) {
+      setFieldValue("gasReceipted", sc.gasReceipted != null ? "$" + sc.gasReceipted.toFixed(2) : "");
+      setFieldValue("gasNotReceipted", "");
+      setFieldValue("miles", "");
+      setFieldValue("rate", "");
+    } else {
+      setFieldValue("gasReceipted", "");
+      setFieldValue("gasNotReceipted", sc.gasNotReceipted != null ? "$" + sc.gasNotReceipted.toFixed(2) : "");
+      setFieldValue("miles", sc.totalMiles != null ? String(sc.totalMiles) : "");
+      setFieldValue("rate", sc.rate != null ? "$" + sc.rate.toFixed(2) : "");
+    }
+    setFieldValue("grandTotal", sc.total != null ? "$" + sc.total.toFixed(2) : "");
+
+    // Signatures
+    setFieldValue("travelerSig", (sc.driver && sc.driver.name) || "");
+    setFieldValue("travelerDate", d.end || d.start || "");
+    setFieldValue("presidentSig", "Firstname Lastname");
+    setFieldValue("adminAuth", "");
+
+    // Page 2: Statement of Travel Mileage
+    if (!sc.isRental && Array.isArray(sc.legs)) {
+      sc.legs.forEach(function (leg, i) {
+        if (i > 3 || !leg) return;
+        var legDate = leg.date || d.start || "";
+        var vals = {
+          date: legDate,
+          from: leg.from || "",
+          to: leg.to || "",
+          miles: leg.miles != null ? String(leg.miles) : ""
+        };
+        ["date", "from", "to", "miles"].forEach(function (col) {
+          var input = document.querySelector('[data-leg="' + i + '"][data-col="' + col + '"]');
+          if (input) input.value = vals[col];
+        });
+      });
+      setFieldValue("tableTotalMiles", sc.totalMiles != null ? String(sc.totalMiles) : "");
+    } else {
+      setFieldValue("tableTotalMiles", "");
+    }
+
+    // Google Maps proof
+    if (sc.requiresMapsProof) {
+      els.mapsUrlInput.value = "https://www.google.com/maps/dir/" + encodeURIComponent(sc.destinationDisplay || "Binghamton, NY");
+    } else {
+      els.mapsUrlInput.value = "";
+    }
+    updateMapsProofUI(false);
+
+    // Submission Packet Checklist
+    setFieldValue("chkMaps", !sc.isRental);
+    setFieldValue("chkMonday", true);
+    setFieldValue("chkBudget", true);
+    setFieldValue("chkFriday", true);
+
+    renderCoach();
+    els.quickHint.textContent = "Example values filled in. Review each section or click Check Full Form.";
+  }
+
+  function resetForm(showHint) {
+    document.querySelectorAll("[data-field]").forEach(function (el) {
+      if (el.type === "checkbox") {
+        el.checked = false;
+      } else {
+        el.value = "";
+      }
+    });
+    document.querySelectorAll("[data-circle]").forEach(function (btn) {
+      btn.classList.remove("is-selected");
+      btn.setAttribute("aria-pressed", "false");
+    });
+
+    els.mapsFileInput.value = "";
+    hasMapsFile = false;
+    if (mapsPreviewUrl) {
+      URL.revokeObjectURL(mapsPreviewUrl);
+      mapsPreviewUrl = "";
+    }
+    els.mapsPreview.hidden = true;
+    els.mapsPreview.removeAttribute("src");
+    updateMapsProofUI(false);
+
+    stepStatuses = {};
+    currentStepIdx = 0;
+    els.results.hidden = true;
+    els.results.innerHTML = "";
+    els.coachFeedback.hidden = true;
+    clearFieldMarks();
+
+    if (showHint) {
+      els.quickHint.textContent = "Form cleared.";
+    } else {
+      els.quickHint.textContent = "";
+    }
+  }
+
+  function renderAll() {
+    renderTabs();
+    renderBrief();
+    renderCoach();
+  }
+
+  // Circle toggle handlers (mutually exclusive pairs for AM/PM and mode)
+  var exclusiveGroups = {
+    depAm: ["depPm"],
+    depPm: ["depAm"],
+    retAm: ["retPm"],
+    retPm: ["retAm"],
+    modeCar: ["modeVan"],
+    modeVan: ["modeCar"]
+  };
+
+  document.querySelectorAll("[data-circle]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var key = btn.getAttribute("data-circle");
+      var next = !btn.classList.contains("is-selected");
+      btn.classList.toggle("is-selected", next);
+      btn.setAttribute("aria-pressed", next ? "true" : "false");
+      if (next && exclusiveGroups[key]) {
+        exclusiveGroups[key].forEach(function (otherKey) {
+          var other = document.querySelector('[data-circle="' + otherKey + '"]');
+          if (other) {
+            other.classList.remove("is-selected");
+            other.setAttribute("aria-pressed", "false");
+          }
+        });
+      }
+    });
+  });
+
+  // Live Google Maps link / screenshot validation
+  els.mapsUrlInput.addEventListener("input", function () {
+    updateMapsProofUI(false);
+  });
+
+  els.mapsFileInput.addEventListener("change", function () {
+    var file = els.mapsFileInput.files && els.mapsFileInput.files[0];
+    if (mapsPreviewUrl) {
+      URL.revokeObjectURL(mapsPreviewUrl);
+      mapsPreviewUrl = "";
+    }
+    if (file) {
+      hasMapsFile = true;
+      mapsPreviewUrl = URL.createObjectURL(file);
+      els.mapsPreview.src = mapsPreviewUrl;
+      els.mapsPreview.hidden = false;
+    } else {
+      hasMapsFile = false;
+      els.mapsPreview.hidden = true;
+      els.mapsPreview.removeAttribute("src");
+    }
+    updateMapsProofUI(false);
+  });
+
+  // Toolbar controls
+  els.btnModeCoach.addEventListener("click", function () {
+    mode = "coach";
+    els.btnModeCoach.classList.add("active");
+    els.btnModeCoach.setAttribute("aria-pressed", "true");
+    els.btnModeSolo.classList.remove("active");
+    els.btnModeSolo.setAttribute("aria-pressed", "false");
+    renderCoach();
+  });
+
+  els.btnModeSolo.addEventListener("click", function () {
+    mode = "solo";
+    els.btnModeSolo.classList.add("active");
+    els.btnModeSolo.setAttribute("aria-pressed", "true");
+    els.btnModeCoach.classList.remove("active");
+    els.btnModeCoach.setAttribute("aria-pressed", "false");
+    renderCoach();
+  });
+
+  els.btnFillExample.addEventListener("click", applyExampleData);
+  els.btnReset.addEventListener("click", function () {
+    resetForm(true);
+    renderBrief();
+    renderCoach();
+  });
+
+  // Coach buttons
+  els.btnCheckStep.addEventListener("click", checkCurrentStep);
+  els.btnShowAnswer.addEventListener("click", revealCurrentStepAnswer);
+  els.btnPrevStep.addEventListener("click", function () {
+    if (currentStepIdx > 0) {
+      currentStepIdx--;
+      renderCoach();
+    }
+  });
+  els.btnNextStep.addEventListener("click", function () {
+    var steps = getSteps(getScenario());
+    if (currentStepIdx < steps.length - 1) {
+      currentStepIdx++;
+      renderCoach();
+    }
+  });
+
+  els.btnCheckFull.addEventListener("click", runFullCheck);
+
+  renderAll();
+})();
+</script>
+</body>
+</html>

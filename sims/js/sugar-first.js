@@ -1,4 +1,4 @@
-/* Sugar First — a known diabetic, a closing window, and the treatment already in her hipbelt. */
+/* Top of the Skin Track — a known diabetic, a closing window, and the treatment already in her hipbelt. */
 window.WFA_SCENARIO = {
   nlp: { sugar: 'gel|glucose|candy|sweet|juice' },
   env: '18°F · bluebird · top of the skin track',

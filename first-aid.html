@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wilderness First Aid — Free Online Course | OpenWFA</title>
+<meta name="description" content="A free, self-paced wilderness first aid course: 15 lessons on bleeding, shock, fractures, spine, heat and cold, anaphylaxis and evacuation. No account.">
+<meta name="theme-color" content="#005A43">
+<link rel="canonical" href="https://openwfa.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Wilderness First Aid — Free Online Course">
+<meta property="og:description" content="15 free lessons with scenarios and quizzes on what to do when help is hours away. No account, no cost.">
+<meta property="og:url" content="https://openwfa.com/">
+<meta property="og:image" content="https://openwfa.com/assets/img/pages/index.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="Wilderness First Aid — free online course">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/boc-logo.png" type="image/png">
+<link rel="stylesheet" href="assets/css/site.css">
+<style>
+  .home-main { padding-top: 32px; }
+  .home-head { margin-bottom: 20px; }
+  .home-head h1 { font-size: clamp(1.6rem, 1.2rem + 1.5vw, 2.2rem); margin: 0 0 6px; }
+  .home-head .sub { color: var(--text-muted); margin: 0; max-width: 64ch; }
+  .home .progress-card { margin-top: 0; box-shadow: var(--shadow-sm); }
+  .home #lessons.section-block { padding-top: 36px; }
+  .card-progress { display: flex; align-items: center; gap: 10px; padding: 0 18px 12px; margin-top: auto; }
+  .card-progress-bar { flex: 1; height: 6px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+  .card-progress-fill { height: 100%; width: 0%; background: var(--accent); border-radius: 999px; transition: width 400ms ease; }
+  .card-progress-label { flex: none; font-size: 0.78em; font-weight: 600; color: var(--text-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .card-completed .card-progress-fill { background: var(--success); }
+  .card-completed .card-progress-label { color: var(--success); }
+  .card-in-progress .card-progress-label { color: var(--primary); }
+  .card-num-exam { font-size: 0.72em; letter-spacing: 0.04em; }
+  .card-footer { margin-top: 0; justify-content: flex-end; }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Course",
+  "name": "Wilderness First Aid — Free Online Course",
+  "description": "A free, self-paced online course in lay-rescuer wilderness first aid: 15 lessons with practice scenarios and self-check quizzes.",
+  "url": "https://openwfa.com/",
+  "courseCode": "WFA-15",
+  "inLanguage": "en",
+  "educationalLevel": "Beginner",
+  "teaches": "Lay-rescuer wilderness first aid: patient assessment, bleeding control, shock, splinting, spine injuries, heat and cold illness, anaphylaxis, bites and stings, and evacuation decisions.",
+  "isAccessibleForFree": true,
+  "provider": { "@type": "Organization", "name": "Wilderness First Aid open course", "url": "https://openwfa.com/" },
+  "hasCourseInstance": { "@type": "CourseInstance", "courseMode": "online", "courseWorkload": "PT7H30M" },
+  "hasPart": [
+    { "@type": "LearningResource", "position": 1, "name": "Provider Safety & Scene Management", "url": "https://openwfa.com/lessons/01_Provider_Safety" },
+    { "@type": "LearningResource", "position": 2, "name": "Patient Assessment System", "url": "https://openwfa.com/lessons/02_Patient_Assessment" },
+    { "@type": "LearningResource", "position": 3, "name": "Airway & Breathing Emergencies", "url": "https://openwfa.com/lessons/03_Airway" },
+    { "@type": "LearningResource", "position": 4, "name": "Bleeding, Wounds & Burns", "url": "https://openwfa.com/lessons/04_Bleeding_Wounds" },
+    { "@type": "LearningResource", "position": 5, "name": "Shock Recognition & Treatment", "url": "https://openwfa.com/lessons/05_Shock" },
+    { "@type": "LearningResource", "position": 6, "name": "Musculoskeletal Injuries", "url": "https://openwfa.com/lessons/06_Musculoskeletal" },
+    { "@type": "LearningResource", "position": 7, "name": "Head, Neck & Spine Injuries", "url": "https://openwfa.com/lessons/07_Spine" },
+    { "@type": "LearningResource", "position": 8, "name": "Heat-Related Emergencies", "url": "https://openwfa.com/lessons/08_Heat" },
+    { "@type": "LearningResource", "position": 9, "name": "Cold-Related Emergencies", "url": "https://openwfa.com/lessons/09_Cold" },
+    { "@type": "LearningResource", "position": 10, "name": "Anaphylaxis & Allergic Reactions", "url": "https://openwfa.com/lessons/10_Anaphylaxis" },
+    { "@type": "LearningResource", "position": 11, "name": "Medical Emergencies", "url": "https://openwfa.com/lessons/11_Medical" },
+    { "@type": "LearningResource", "position": 12, "name": "Bites, Stings & Envenomation", "url": "https://openwfa.com/lessons/12_Bites_Stings" },
+    { "@type": "LearningResource", "position": 13, "name": "Evacuation & Patient Transport", "url": "https://openwfa.com/lessons/13_Evacuation" },
+    { "@type": "LearningResource", "position": 14, "name": "Water & Lightning Emergencies", "url": "https://openwfa.com/lessons/14_Water_Lightning" },
+    { "@type": "LearningResource", "position": 15, "name": "First Aid Kits & Trip Preparation", "url": "https://openwfa.com/lessons/15_Kits_Preparation" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://openwfa.com/#organization",
+  "name": "OpenWFA",
+  "alternateName": "Wilderness First Aid open course",
+  "url": "https://openwfa.com/",
+  "logo": "https://openwfa.com/assets/img/boc-logo.png",
+  "sameAs": ["https://github.com/owenriverk/wfa-precourse"]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": "https://openwfa.com/#website",
+  "name": "OpenWFA",
+  "alternateName": "Wilderness First Aid — free online course",
+  "url": "https://openwfa.com/",
+  "inLanguage": "en",
+  "publisher": { "@id": "https://openwfa.com/#organization" }
+}
+</script>
+<script src="assets/js/nav.js" defer></script>
+</head>
+<body class="home">
+<a class="skip-link" href="#lessons">Skip to lessons</a>
+
+<header class="site-nav">
+  <div class="wrap">
+    <a class="brand" href="./" aria-current="page"><img class="brand-logo" src="assets/img/boc-logo.png" alt="Binghamton Outdoors Club logo"><span>Binghamton Outdoors Club</span><span class="brand-sub">Leader &amp; Field Training</span></a>
+    <nav class="nav-links" aria-label="Site">
+      <a href="./" aria-current="page">Field Medicine</a>
+      <a href="leadership">Trail Leadership</a>
+      <a href="sim">Field Sims</a>
+      <a href="travel-reimbursement">Trip Forms</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap home-main">
+
+  <div class="home-head">
+    <h1>Lessons</h1>
+    <p class="sub">15 self-paced wilderness first aid lessons. Pick one to start or continue where you left off.</p>
+  </div>
+
+  <div class="progress-card" id="progress-card">
+    <div>
+      <h2>Your progress</h2>
+      <p>Finish a lesson's quiz to mark it complete.</p>
+      <div class="progress-bar-container" role="progressbar" aria-valuemin="0" aria-valuemax="15" aria-valuenow="0" aria-labelledby="progress-label"><div class="progress-bar" id="progress-bar"></div></div>
+      <div class="progress-label" id="progress-label">0 of 15 lessons completed</div>
+    </div>
+    <a class="btn" href="lessons/01_Provider_Safety" id="continue-btn">Start Lesson 1 →</a>
+  </div>
+
+  <section class="section-block" id="lessons" aria-label="Lessons">
+    <div class="group-head"><h3>Foundations</h3><span>Lessons 1–2 · how to stay safe and assess any patient</span></div>
+    <div class="lesson-grid">
+      <a href="lessons/01_Provider_Safety" class="lesson-card" id="card-01">
+        <div class="card-top">
+          <div class="card-num" aria-hidden="true">01</div>
+          <div class="card-meta"><h3>Provider Safety &amp; Scene Management</h3><p>Your role, BSI/PPE, scene size-up, consent, legal protections, SOAP note</p></div>
+        </div>
+        <div class="card-progress"><div class="card-progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Lesson 1 progress"><div class="card-progress-fill"></div></div><span class="card-progress-label">0%</span></div>
+        <div class="card-footer"><span class="card-arrow" aria-hidden="true">→</span></div>
+      </a>
+      <a href="lessons/02_Patient_Assessment" class="lesson-card" id="card-02">
+        <div class="card-top">
+          <div class="card-num" aria-hidden="true">02</div>
+          <div class="card-meta"><h3>Patient Assessment System</h3><p>XABCDE primary survey, secondary survey, SAMPLE history, vital signs</p></div>
+        </div>
+        <div class="card-progress"><div class="card-progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Lesson 2 progress"><div class="card-progress-fill"></div></div><span class="card-progress-label">0%</span></div>
+        <div class="card-footer"><span class="card-arrow" aria-hidden="true">→</span></div>
+      </a>
+    </div>
+    <div class="group-head"><h3>Life-Threatening Emergencies</h3><span>Lessons 3–5 · airway, bleeding, shock</span></div>
+    <div class="lesson-grid">
+      <a href="lessons/03_Airway" class="lesson-card" id="card-03">
+        <div class="card-top">
+          <div class="card-num" aria-hidden="true">03</div>
+          <div class="card-meta"><h3>Airway &amp; Breathing Emergencies</h3><p>Airway management, choking, rescue breathing, CPR, pneumothorax, wilderness modifications</p></div>
+        </div>
+        <div class="card-progress"><div class="card-progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Lesson 3 progress"><div class="card-progress-fill"></div></div><span class="card-progress-label">0%</span></div>
+        <div class="card-footer"><span class="card-arrow" aria-hidden="true">→</span></div>
+      </a>
+      <a href="lessons/04_Bleeding_Wounds" class="lesson-card" id="card-04">
+        <div class="card-top">
+          <div class="card-num" aria-hidden="true">04</div>
+          <div class="card-meta"><h3>Bleeding, Wounds &amp; Burns</h3><p>Hemorrhage control, tourniquets, wound care, burns, infection prevention</p></div>
+        </div>
+        <div class="card-progress"><div class="card-progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Lesson 4 progress"><div class="card-progress-fill"></div></div><span class="card-progress-label">0%</span></div>
+        <div class="card-footer"><span class="card-arrow" aria-hidden="true">→</span></div>
+      </a>
+      <a href="lessons/05_Shock" class="lesson-card" id="card-05">
+        <div class="card-top">
+          <div class="card-num" aria-hidden="true">05</div>
+          <div class="card-meta"><h3>Shock Recognition &amp; Treatment</h3><p>Hypovolemic and other shock types, early recognition, field treatment, evacuation decisions</p></div>
+        </div>
+        <div class="card-progress"><div class="card-progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Lesson 5 progress"><div class="card-progress-fill"></div></div><span class="card-progress-label">0%</span></div>
+        <div class="card-footer"><span class="card-arrow" aria-hidden="true">→</span></div>
+      </a>
+    </div>
+    <div class="group-head"><h3>Injuries</h3><span>Lessons 6–7 · bones, joints, head and spine</span></div>
+    <div class="lesson-grid">
+      <a href="lessons/06_Musculoskeletal" class="lesson-card" id="card-06">
+        <div class="card-top">
+          <div class="card-num" aria-hidden="true">06</div>
+          <div class="card-meta"><h3>Musculoskeletal Injuries</h3><p>Fractures, dislocations, splinting, CSM neurovascular checks</p></div>
+        </div>
+        <div class="card-progress"><div class="card-progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Lesson 6 progress"><div class="card-progress-fill"></div></div><span class="card-progress-label">0%</span></div>
+        <div class="card-footer"><span class="card-arrow" aria-hidden="true">→</span></div>
+      </a>
+      <a href="lessons/07_Spine" class="lesson-card" id="card-07">
+        <div class="card-top">
+          <div class="card-num" aria-hidden="true">07</div>
+          <div class="card-meta"><h3>Head, Neck &amp; Spine Injuries</h3><p>Spine assessment, TBI, concussion, helmet removal, logroll</p></div>
+        </div>
+        <div class="card-progress"><div class="card-progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Lesson 7 progress"><div class="card-progress-fill"></div></div><span class="card-progress-label">0%</span></div>
+        <div class="card-footer"><span class="card-arrow" aria-hidden="true">→</span></div>
+      </a>
+    </div>
+    <div class="group-head"><h3>Heat &amp; Cold</h3><span>Lessons 8–9 · environmental illness and injury</span></div>
+    <div class="lesson-grid">
+      <a href="lessons/08_Heat" class="lesson-card" id="card-08">
+        <div class="card-top">
+          <div class="card-num" aria-hidden="true">08</div>
+          <div class="card-meta"><h3>Heat-Related Emergencies</h3><p>Heat illness spectrum, heat stroke treatment, hyponatremia, prevention</p></div>
+        </div>
+        <div class="card-progress"><div class="card-progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Lesson 8 progress"><div class="card-progress-fill"></div></div><span class="card-progress-label">0%</span></div>
+        <div class="card-footer"><span class="card-arrow" aria-hidden="true">→</span></div>
+      </a>
+      <a href="lessons/09_Cold" class="lesson-card" id="card-09">
+        <div class="card-top">
+          <div class="card-num" aria-hidden="true">09</div>
+          <div class="card-meta"><h3>Cold-Related Emergencies</h3><p>Hypothermia staging, frostbite, rewarming, cold injury prevention</p></div>
+        </div>
+        <div class="card-progress"><div class="card-progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Lesson 9 progress"><div class="card-progress-fill"></div></div><span class="card-progress-label">0%</span></div>
+        <div class="card-footer"><span class="card-arrow" aria-hidden="true">→</span></div>
+      </a>
+    </div>
+    <div class="group-head"><h3>Medical Emergencies &amp; Bites</h3><span>Lessons 10–12 · allergic reactions, medical problems, envenomation</span></div>
+    <div class="lesson-grid">
+      <a href="lessons/10_Anaphylaxis" class="lesson-card" id="card-10">
+        <div class="card-top">
+          <div class="card-num" aria-hidden="true">10</div>
+          <div class="card-meta"><h3>Anaphylaxis &amp; Allergic Reactions</h3><p>Reaction spectrum, EpiPen administration, diphenhydramine, biphasic response</p></div>
+        </div>
+        <div class="card-progress"><div class="card-progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Lesson 10 progress"><div class="card-progress-fill"></div></div><span class="card-progress-label">0%</span></div>
+        <div class="card-footer"><span class="card-arrow" aria-hidden="true">→</span></div>
+      </a>
+      <a href="lessons/11_Medical" class="lesson-card" id="card-11">
+        <div class="card-top">
+          <div class="card-num" aria-hidden="true">11</div>
+          <div class="card-meta"><h3>Medical Emergencies</h3><p>AMS, seizures, diabetic emergencies, cardiac chest pain, stroke recognition</p></div>
+        </div>
+        <div class="card-progress"><div class="card-progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Lesson 11 progress"><div class="card-progress-fill"></div></div><span class="card-progress-label">0%</span></div>
+        <div class="card-footer"><span class="card-arrow" aria-hidden="true">→</span></div>
+      </a>
+      <a href="lessons/12_Bites_Stings" class="lesson-card" id="card-12">
+        <div class="card-top">
+          <div class="card-num" aria-hidden="true">12</div>
+          <div class="card-meta"><h3>Bites, Stings &amp; Envenomation</h3><p>Animal bites and rabies, snakebite, spiders, tick removal, marine envenomation</p></div>
+        </div>
+        <div class="card-progress"><div class="card-progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Lesson 12 progress"><div class="card-progress-fill"></div></div><span class="card-progress-label">0%</span></div>
+        <div class="card-footer"><span class="card-arrow" aria-hidden="true">→</span></div>
+      </a>
+    </div>
+    <div class="group-head"><h3>Getting Out Safely</h3><span>Lessons 13–15 · evacuation, water and lightning, and your kit</span></div>
+    <div class="lesson-grid">
+      <a href="lessons/13_Evacuation" class="lesson-card" id="card-13">
+        <div class="card-top">
+          <div class="card-num" aria-hidden="true">13</div>
+          <div class="card-meta"><h3>Evacuation &amp; Patient Transport</h3><p>Evacuation decisions, patient packaging, improvised litters, SAR and PLB/satellite</p></div>
+        </div>
+        <div class="card-progress"><div class="card-progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Lesson 13 progress"><div class="card-progress-fill"></div></div><span class="card-progress-label">0%</span></div>
+        <div class="card-footer"><span class="card-arrow" aria-hidden="true">→</span></div>
+      </a>
+      <a href="lessons/14_Water_Lightning" class="lesson-card" id="card-14">
+        <div class="card-top">
+          <div class="card-num" aria-hidden="true">14</div>
+          <div class="card-meta"><h3>Water &amp; Lightning Emergencies</h3><p>Drowning, cold shock and immersion, rescue safety, lightning strikes</p></div>
+        </div>
+        <div class="card-progress"><div class="card-progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Lesson 14 progress"><div class="card-progress-fill"></div></div><span class="card-progress-label">0%</span></div>
+        <div class="card-footer"><span class="card-arrow" aria-hidden="true">→</span></div>
+      </a>
+      <a href="lessons/15_Kits_Preparation" class="lesson-card" id="card-15">
+        <div class="card-top">
+          <div class="card-num" aria-hidden="true">15</div>
+          <div class="card-meta"><h3>First Aid Kits &amp; Trip Preparation</h3><p>Building and restocking a kit for the trip, OTC medications, pre-trip planning</p></div>
+        </div>
+        <div class="card-progress"><div class="card-progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Lesson 15 progress"><div class="card-progress-fill"></div></div><span class="card-progress-label">0%</span></div>
+        <div class="card-footer"><span class="card-arrow" aria-hidden="true">→</span></div>
+      </a>
+      <a href="final_exam" class="lesson-card" id="card-exam">
+        <div class="card-top">
+          <div class="card-num card-num-exam" aria-hidden="true">EXAM</div>
+          <div class="card-meta"><h3>Final Exam</h3><p>40-question exam covering lessons 1–14. Pass mark: 30/40 (75%).</p></div>
+        </div>
+        <div class="card-progress"><div class="card-progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Final Exam progress"><div class="card-progress-fill"></div></div><span class="card-progress-label">0%</span></div>
+        <div class="card-footer"><span class="card-arrow" aria-hidden="true">→</span></div>
+      </a>
+      <a href="certify" class="lesson-card" id="card-cert">
+        <div class="card-top">
+          <div class="card-num card-num-exam" aria-hidden="true">PDF</div>
+          <div class="card-meta"><h3>Certification Step</h3><p>Open your printable record of completion page to print or save as a PDF.</p></div>
+        </div>
+        <div class="card-footer" style="margin-top:auto;"><span class="card-arrow" aria-hidden="true">→</span></div>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="https://github.com/owenriverk/wfa-precourse">Source on GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var lessons = [{"id": "01", "href": "lessons/01_Provider_Safety.html", "title": "Provider Safety & Scene Management"}, {"id": "02", "href": "lessons/02_Patient_Assessment.html", "title": "Patient Assessment System"}, {"id": "03", "href": "lessons/03_Airway.html", "title": "Airway & Breathing Emergencies"}, {"id": "04", "href": "lessons/04_Bleeding_Wounds.html", "title": "Bleeding, Wounds & Burns"}, {"id": "05", "href": "lessons/05_Shock.html", "title": "Shock Recognition & Treatment"}, {"id": "06", "href": "lessons/06_Musculoskeletal.html", "title": "Musculoskeletal Injuries"}, {"id": "07", "href": "lessons/07_Spine.html", "title": "Head, Neck & Spine Injuries"}, {"id": "08", "href": "lessons/08_Heat.html", "title": "Heat-Related Emergencies"}, {"id": "09", "href": "lessons/09_Cold.html", "title": "Cold-Related Emergencies"}, {"id": "10", "href": "lessons/10_Anaphylaxis.html", "title": "Anaphylaxis & Allergic Reactions"}, {"id": "11", "href": "lessons/11_Medical.html", "title": "Medical Emergencies"}, {"id": "12", "href": "lessons/12_Bites_Stings.html", "title": "Bites, Stings & Envenomation"}, {"id": "13", "href": "lessons/13_Evacuation.html", "title": "Evacuation & Patient Transport"}, {"id": "14", "href": "lessons/14_Water_Lightning.html", "title": "Water & Lightning Emergencies"}, {"id": "15", "href": "lessons/15_Kits_Preparation.html", "title": "First Aid Kits & Trip Preparation"}];
+  var store = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } } };
+  var done = 0, firstInProgress = null, firstIncomplete = null;
+  lessons.forEach(function (l) {
+    var card = document.getElementById('card-' + l.id);
+    var completed = store.get('wfa_completed_' + l.id) === 'true';
+    var score = store.get('wfa_score_' + l.id);
+    var total = store.get('wfa_total_' + l.id) || '10';
+    var visitedCount = 0;
+    try {
+      var visited = JSON.parse(store.get('wfa_sections_' + l.id) || '{}');
+      if (visited && typeof visited === 'object') visitedCount = Object.keys(visited).length;
+    } catch (e) { visitedCount = 0; }
+
+    var pct = 0, label = '0%';
+    if (completed) {
+      done++;
+      pct = 100;
+      label = score ? 'Completed · ' + score + '/' + total : 'Completed';
+      if (card) card.classList.add('card-completed');
+    } else if (score !== null && score !== '') {
+      pct = Math.min(99, Math.round(parseInt(score, 10) / parseInt(total, 10) * 100));
+      label = pct + '% · ' + score + '/' + total;
+      if (card) card.classList.add('card-in-progress');
+      if (!firstInProgress) firstInProgress = l;
+    } else if (visitedCount > 0) {
+      pct = Math.min(90, Math.max(10, Math.round(visitedCount / 7 * 100)));
+      label = pct + '%';
+      if (card) card.classList.add('card-in-progress');
+      if (!firstInProgress) firstInProgress = l;
+    }
+
+    if (!completed && !firstIncomplete) firstIncomplete = l;
+
+    if (card) {
+      var bar = card.querySelector('.card-progress-bar');
+      var fill = card.querySelector('.card-progress-fill');
+      var lbl = card.querySelector('.card-progress-label');
+      if (bar) bar.setAttribute('aria-valuenow', pct);
+      if (fill) fill.style.width = pct + '%';
+      if (lbl) lbl.textContent = label;
+    }
+  });
+  var overallPct = Math.round(done / lessons.length * 100);
+  document.getElementById('progress-bar').style.width = overallPct + '%';
+  document.querySelector('#progress-card [role="progressbar"]').setAttribute('aria-valuenow', done);
+  document.getElementById('progress-label').textContent = done + ' of ' + lessons.length + ' lessons completed' + (done ? ' (' + overallPct + '%)' : '');
+  var cont = document.getElementById('continue-btn');
+  var nextLesson = firstInProgress || firstIncomplete;
+  if (done === lessons.length) {
+    cont.href = 'final_exam.html'; cont.textContent = 'Take the final exam →';
+  } else if ((done > 0 || firstInProgress) && nextLesson) {
+    cont.href = nextLesson.href; cont.textContent = 'Continue: Lesson ' + parseInt(nextLesson.id, 10) + ' →';
+  }
+  var examCard = document.getElementById('card-exam');
+  if (examCard) {
+    var examRaw = store.get('wfa_final_exam');
+    if (examRaw) {
+      try {
+        var ex = JSON.parse(examRaw);
+        if (ex && typeof ex.score === 'number') {
+          var exTotal = ex.total || 40;
+          var exPct = typeof ex.pct === 'number' ? ex.pct : Math.round(ex.score / exTotal * 100);
+          var exBarPct = 0, exLabel = '0%';
+          if (ex.passed) {
+            examCard.classList.add('card-completed');
+            exBarPct = 100;
+            exLabel = 'Passed · ' + ex.score + '/' + exTotal;
+          } else {
+            examCard.classList.add('card-in-progress');
+            exBarPct = Math.min(99, Math.max(0, exPct));
+            exLabel = exPct + '% · ' + ex.score + '/' + exTotal;
+          }
+          var exBar = examCard.querySelector('.card-progress-bar');
+          var exFill = examCard.querySelector('.card-progress-fill');
+          var exLbl = examCard.querySelector('.card-progress-label');
+          if (exBar) exBar.setAttribute('aria-valuenow', exBarPct);
+          if (exFill) exFill.style.width = exBarPct + '%';
+          if (exLbl) exLbl.textContent = exLabel;
+        }
+      } catch (e) { /* malformed storage */ }
+    }
+  }
+})();
+</script>
+<script>
+// If sync pulls newer progress from another device while this page is open,
+// refresh the lesson ticks once (guarded so it can never loop).
+window.addEventListener('wfa-sync-applied', function () {
+  try {
+    if (!sessionStorage.getItem('wfa_sync_reloaded')) { sessionStorage.setItem('wfa_sync_reloaded', '1'); location.reload(); }
+  } catch (e) { /* storage unavailable */ }
+});
+</script>
+</body>
+</html>

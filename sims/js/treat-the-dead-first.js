@@ -1,4 +1,4 @@
-/* Treat the Dead First — a close strike, two patients, and the instinct that picks the wrong one. */
+/* Storm on the Crest — a close strike, two patients, and the instinct that picks the wrong one. */
 window.WFA_SCENARIO = {
   nlp: { sam: 'screamer|screaming one', alex: 'silent one|still one', breaths: 'cpr|compressions|rescue breaths' },
   env: '55°F · storm overhead · exposed ridge, 11,400 feet',

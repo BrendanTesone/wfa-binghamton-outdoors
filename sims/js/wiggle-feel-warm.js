@@ -1,4 +1,4 @@
-/* Wiggle, Feel, Warm — CSM before the splint, after the splint, and again after that. */
+/* The Talus Scramble — CSM before the splint, after the splint, and again after that. */
 window.WFA_SCENARIO = {
   nlp: { csm: 'fingers|hand', splint: 'splint the wrist|make a splint' },
   env: '58°F · talus field below the ridge · gusty',

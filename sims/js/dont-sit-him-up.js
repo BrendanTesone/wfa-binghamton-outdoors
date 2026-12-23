@@ -1,4 +1,4 @@
-/* Don't Sit Him Up — spinal motion restriction, with a storm forcing the move. */
+/* Over the Bars — spinal motion restriction, with a storm forcing the move. */
 window.WFA_SCENARIO = {
   nlp: { stab: 'hold his head|head still|stabilize', spineq: 'neck|tingling|back pain' },
   env: '66°F · wind rising · the sky has gone green',
