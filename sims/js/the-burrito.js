@@ -97,7 +97,7 @@ window.WFA_SCENARIO = {
     ['gentle', 'Handled him gently, with no rubbing or roughhousing', 'A cold heart is an irritable heart, and rough handling shoves cold shell blood into the core. (Lesson 9)'],
     ['evac', 'Matched the evacuation to how cold he actually was', 'A shivering patient who rewarms can walk out; one who went quiet gets rescue brought to him. (Lessons 9, 13)']
   ],
-  links: [['../lessons/09_Cold.html', 'Lesson 9 — Cold Injuries'], ['../lessons/13_Evacuation.html', 'Lesson 13 — Evacuation']],
+  links: [['../lessons/09_Cold.html', 'Lesson 9 — Cold Injuries'], ['../lessons/06_Evacuation.html', 'Lesson 13 — Evacuation']],
   outcome: function (S) {
     if (S.decided === 'paddle') return 'Quiet looked like recovery, and he nearly went back on the water.';
     if (S.shiverStopped && S.decided === 'call') return 'He went quiet on your watch and you read it right. Quiet meant worse.';

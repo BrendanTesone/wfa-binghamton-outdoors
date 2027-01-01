@@ -63,9 +63,9 @@ The 4-Step Decision Loop: A repeatable field cycle that links hazard spotting, m
 3. Measure Your Buffer (Margin + Rule of Three): Watch how minor setbacks eat away at your margin. When Error #1 or #2 shrinks your buffer, call a Sidebar to decide what to do and rebuild it (layer up, eat, adjust turnaround time) before Error #3 hits.
 4. Act at the Right Speed (Roles + Decision Modes): Use Front/Middle/Back positioning to spot issues early, and shift smoothly from Consensus (camp) to Consultation (tight trail calls) to Command / Red Light (immediate safety stops).
 When Autonomy Ends: The boundary between member freedom and leader intervention—members control their own pace and personal comfort, but E-Board overrides personal preference whenever a member's choice threatens the group's safety margin.
-HARD RULE: CONSERVATIVE DECISION-MAKING (NOLS PROTOCOL)
+HARD RULE: CONSERVATIVE DECISION-MAKING (INSPIRED BY NOLS CO-LEADER PRACTICE)
 * ALWAYS choose the more conservative option during open debates over safety-relevant decisions.
-Tie-Back: When a debate splits the E-Board, the NOLS Protocol removes ego from the tie-breaker and protects the group's margin automatically.
+Tie-Back: When a debate splits the E-Board, this tie-breaker (inspired by NOLS co-leader practice) removes ego and protects the group's margin automatically.
 ## [Heading2] Flat E-Board Leadership: The 4 Roles, Decision Modes, and Veto Protocol
 Scenario Hook: Three E-Board peers disagree at a trail junction about whether to cut a loop short, while twelve general body members stand two feet away watching the debate unfold.
 Definitions:
@@ -82,7 +82,7 @@ Sidebar: A brief, private E-Board-to-E-Board huddle used to align on low-to-mode
 Red Light: A verbal command ("[NAME]... Red Light") that immediately pauses an activity and vetoes an action when safety is at stake.
 Practical Application: Rotate Designated Leader intentionally and state at the trailhead who holds the call for timing or navigation. Use Consensus and Consultation inside a Sidebar so E-Board works out disagreements privately and returns to members with a united front. During every Sidebar, ensure every person gets a word in—actively invite quieter leaders to speak, since quiet voices often catch hazards or FACETS traps louder voices miss.
 HARD RULE: VETO PROTOCOL
-* Unilateral Veto Right: Any E-Board member has the right to unilaterally veto any action.* E-Board to E-Board ("Sidebar"): Any E-Board member can call a "Sidebar" at any point for issues of low to moderate severity.* E-Board to E-Board or E-Board to General Body ("Red Light"): Any E-Board member can call "[NAME]... Red Light" to immediately pause an activity and veto an action.
+* Unilateral Veto Right: Any E-Board member has the right to unilaterally veto any action for safety concerns.* E-Board to E-Board ("Sidebar"): Any E-Board member can call a "Sidebar" at any point for issues of low to moderate severity.* E-Board to E-Board or E-Board to General Body ("Red Light"): Any E-Board member can call "[NAME]... Red Light" to immediately pause an activity and veto an action.
 Tie-Back: Practicing Sidebars and clear role handoffs on routine hikes ensures your Decision Modes work instinctively during an Article 3 emergency.
 ## [Heading2] Test Yourself: What Would You Do?
 Scenario 1: You are 45 minutes from a summit, clouds are darkening, and a co-leader says, "We already drove two hours, let's just hustle up." Answer: Name the Consistency (Sunk Cost) FACETS trap, call a Sidebar, make sure every E-Board member speaks, and apply the Conservative Decision-Making rule to turn around before weather becomes an intolerable hazard.
@@ -98,7 +98,7 @@ Definitions:
 Baseline Readiness: The non-negotiable training, medical gear, and behavioral standards maintained before any trip is scheduled, ensuring every leader starts from a dependable safety floor.
 Practical Application: Emergencies never give you time to look up basic first aid or wonder what is inside a pouch. Standardizing all three club kits means any E-Board member can grab a kit and immediately know where supplies are, and handing them off during weekly E-Board meetings eliminates gear falling through the cracks.
 HARD RULE: CERTIFICATIONS AND TRAINING
-* ALWAYS certify every new leader in Outdoor First Aid (SurvivalMed).* ALWAYS conduct internal first aid and scenario training once a semester.
+* ALWAYS certify every new leader in Outdoor First Aid (SurvivalMed).
 HARD RULE: MEDICAL GEAR MANAGEMENT
 * ALWAYS maintain three standardized medical kits.* ALWAYS assign one team member to collect the kits after each hike during the E-Board meeting and hand them off to the next week's leaders.* Leaders MUST carry the first aid kit on any activity, no matter how small.
 HARD RULE: DRUG POLICY
@@ -113,7 +113,7 @@ Practical Application: Screen honestly before confirming spots on hard trips—s
 HARD RULE: MEMBER SCREENING
 * ALWAYS check for relevant experience before placing members on a hard trip.* Once members are committed, ALWAYS use the detailed dietary intake form to learn how to deal with people's food allergies and any medications they take.
 HARD RULE: ITINERARY DISTRIBUTION
-* ALWAYS send the most up-to-date itinerary to Club Sports the Friday before leaving.* ALWAYS tell members to send the itinerary to their parents at the pre-trip meeting.
+* ALWAYS send the most up-to-date itinerary to Club Sports, at the latest, the Friday before leaving.* ALWAYS tell members to send the itinerary to their parents at the pre-trip meeting.
 Tie-Back: Accurate itineraries only work if E-Board updates them when plans change—which connects directly to the Report Deviations rule in Article 3.
 ## [Heading2] The Pre-Trip Meeting: Setting Expectations Before the Trailhead
 Scenario Hook: On a crisp fall morning, three members show up in cotton hoodies and running shoes with half a bottle of water each, and nobody knows what to do if they fall behind at a fork.
@@ -130,7 +130,7 @@ Redundant Navigation: Carrying both offline digital maps and a physical printed 
 Satellite Communication (Garmin inReach): Two-way satellite messaging and SOS capability used whenever cell coverage is unreliable or absent.
 Practical Application: Do not assume one leader's phone will stay charged or that trailhead cell service will last past the first mile. Print the paper map, verify every E-Board member has the offline download saved before leaving Wi-Fi, and pack the Garmin inReach charged and accessible.
 HARD RULE: NAVIGATION PREPARATION
-* ALWAYS print the AllTrails map for every hike.* Each E-Board member MUST download the AllTrails map before the trip.
+* It is highly recommended to print the AllTrails map for every hike.* Each E-Board member MUST download the AllTrails map before the trip.
 HARD RULE: GARMIN INREACH MANDATE
 * MANDATE that a Garmin inReach be brought on all camping trips and on any day trip out of range of cell service.
 Tie-Back: Having both printed maps and a Garmin inReach is what makes the Emergency Action Plan and SOS protocols in Article 3 possible when cell towers disappear.
@@ -149,7 +149,7 @@ Transit Risk: The reality that driving to and from trailheads is often the highe
 Blackout Area: A stretch of road or trailhead with zero cell reception where caravan vehicles or leaders cannot call or text each other normally.
 Practical Application: Treat driving as an active leadership phase, not downtime. Practice Self-Leadership (Article 1) by admitting early when you are drowsy, and agree on vehicle meeting points, turn-by-turn directions, and check-in plans before entering a blackout zone.
 HARD RULE: TIRED DRIVERS
-* ENFORCE a driving break every two hours to avoid tiredness.* REQUIRE any driver who is too tired to drive to swap with another licensed driver.
+* ENFORCE a driving break every 3 to 4 hours per Club Sports rules, and recommend a short stop every 2 hours to avoid tiredness.* REQUIRE any driver who is too tired to drive to swap with another licensed driver.
 HARD RULE: BLACKOUT COMMUNICATION PROTOCOL
 * ALWAYS establish a standardized communication plan for driving and communicating in blackout areas.
 Tie-Back: Swapping tired drivers and planning blackout comms keeps your safety margin intact from first pickup to last dropoff.
@@ -288,13 +288,13 @@ Weather and Route Assessment
 Check weather for go/no-go; DO NOT allow Class 4+ scrambling; DO NOT allow Class 3 if wet or icy; other terrain to individual discretion.
 Article 1
 Conservative Decision-Making
-ALWAYS choose the more conservative option during open debates over safety-relevant decisions (NOLS Protocol).
+ALWAYS choose the more conservative opinion during open debates over safety-relevant decisions (inspired by NOLS co-leader practice).
 Article 1
 Veto Protocol
-Any E-Board member holds unilateral veto; call "Sidebar" (E-Board to E-Board, low/moderate issues); call "[NAME]... Red Light" (immediate pause/veto to E-Board or General Body).
+Any E-Board member holds unilateral veto for safety concerns; call "Sidebar" (E-Board to E-Board, low/moderate issues); call "[NAME]... Red Light" (immediate pause/veto to E-Board or General Body).
 Article 2
 Certifications and Training
-Certify every new leader in Outdoor First Aid (SurvivalMed); run internal first aid and scenario training once a semester.
+Certify every new leader in Outdoor First Aid (SurvivalMed).
 Article 2
 Medical Gear Management
 Maintain 3 standardized medical kits; assign one member to collect/hand off kits at E-Board meetings; leaders MUST carry a kit on every activity, no matter how small.
@@ -306,19 +306,19 @@ Member Screening
 Check relevant experience before hard trips; use detailed dietary intake form for allergies and medications once committed.
 Article 2
 Itinerary Distribution
-Send up-to-date itinerary to Club Sports the Friday before leaving; tell members at pre-trip meeting to send it to parents.
+Send up-to-date itinerary to Club Sports, at the latest, the Friday before leaving; tell members at pre-trip meeting to send it to parents.
 Article 2
 Pre-Trip Meeting
 Cover bear, water, and temperature safety; remind members to voice trail concerns to E-Board; review required gear and clothing.
 Article 2
 Navigation Preparation
-Print AllTrails map for every hike; every E-Board member MUST download the AllTrails map before the trip.
+Highly recommended to print AllTrails map for every hike; every E-Board member MUST download the AllTrails map before the trip.
 Article 2
 Garmin inReach Mandate
 MANDATE a Garmin inReach on all camping trips and any day trip out of cell service range.
 Article 3
 Tired Drivers
-Enforce driving break every 2 hours; require any tired driver to swap with another licensed driver.
+Enforce driving break every 3 to 4 hours per Club Sports rules (recommend a short stop every 2 hours); require any tired driver to swap with another licensed driver.
 Article 3
 Blackout Communication Protocol
 Establish a standardized plan for driving and communicating in blackout areas.

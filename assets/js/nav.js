@@ -50,8 +50,8 @@
   };
 
   var NAV_LINKS = [
-    { key: 'wfa', label: 'WFA Field Medicine Course', href: BASE + 'first-aid' },
     { key: 'leadership', label: 'NOLS Leadership Course', href: BASE + 'leadership' },
+    { key: 'wfa', label: 'WFA Field Medicine Course', href: BASE + 'first-aid' },
     { key: 'sim', label: 'Field Sims', href: BASE + 'sim' },
     { key: 'travel', label: 'Trip Forms', href: BASE + 'travel-reimbursement' }
   ];
@@ -99,9 +99,8 @@
 
     var activeKey = getActiveKey(window.location.pathname);
 
-    // Preserve any lesson position label and prev/next pagination controls.
+    // Preserve any lesson position label.
     var lessonPos = header.querySelector('.lesson-pos');
-    var iconBtns = Array.prototype.slice.call(header.querySelectorAll('.icon-btn'));
 
     var wrap = document.createElement('div');
     wrap.className = 'wrap';
@@ -150,10 +149,6 @@
         link.setAttribute('aria-current', 'page');
       }
       nav.appendChild(link);
-    }
-
-    for (var j = 0; j < iconBtns.length; j++) {
-      nav.appendChild(iconBtns[j]);
     }
 
     wrap.appendChild(nav);

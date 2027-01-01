@@ -80,7 +80,7 @@ window.WFA_SCENARIO = {
     ['insul',  'Insulated him from the ground', 'A still patient on wet dirt in a storm gets cold fast. Insulation under him matters most. (Lesson 9)'],
     ['evac',   'Called 911 with mechanism and findings', 'Possible spine injury is a litter-and-professionals evacuation. Make the call early, because weather slows everyone down. (Lesson 13)']
   ],
-  links: [['../lessons/07_Spine.html', 'Lesson 7 — Spine'], ['../lessons/14_Water_Lightning.html', 'Lesson 14 — Water & Lightning'], ['../lessons/13_Evacuation.html', 'Lesson 13 — Evacuation']],
+  links: [['../lessons/11_Spine.html', 'Lesson 7 — Spine'], ['../lessons/15_Water_Lightning.html', 'Lesson 14 — Water & Lightning'], ['../lessons/06_Evacuation.html', 'Lesson 13 — Evacuation']],
   outcome: function (S) {
     if (S.sat) return 'His fingers were still tingling at handoff, after thirty seconds of sitting up.';
     if (S.stormHit && !S.moved) return 'You were the tallest things on the trail when it hit.';

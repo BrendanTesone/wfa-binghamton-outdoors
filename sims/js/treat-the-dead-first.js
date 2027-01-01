@@ -103,7 +103,7 @@ window.WFA_SCENARIO = {
     ['serial',  'Reassessed both patients on rounds', 'With two patients, nobody gets parked and forgotten. The trend is the truth. (Lesson 2)'],
     ['keepon',  'Never gave up on the resuscitation', 'Lightning patients come back after long resuscitation. You don’t call it in the field. (Lesson 14)']
   ],
-  links: [['../lessons/14_Water_Lightning.html', 'Lesson 14 — Water & Lightning'], ['../lessons/03_Airway.html', 'Lesson 3 — Airway & Breathing'], ['../lessons/13_Evacuation.html', 'Lesson 13 — Evacuation']],
+  links: [['../lessons/15_Water_Lightning.html', 'Lesson 14 — Water & Lightning'], ['../lessons/10_Airway.html', 'Lesson 3 — Airway & Breathing'], ['../lessons/06_Evacuation.html', 'Lesson 13 — Evacuation']],
   outcome: function (S) {
     if (S.alexBreathing) return 'Alex is breathing because somebody breathed for him.';
     if (S.crits.keepon && (S.breaths || S.cpr)) return 'You kept his chances alive until the people with a helicopter could take them over.';

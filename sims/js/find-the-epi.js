@@ -148,7 +148,7 @@ window.WFA_SCENARIO = {
     ['second', 'Ready with the second dose at 5–15 minutes', 'One dose buys minutes. If she isn’t better, or gets better and slides back, the second injector goes in. That’s why they come in pairs. (Lesson 10)'],
     ['nowait', 'No wait-and-see', 'With hives plus breathing trouble, "give it a minute" hands that minute to the allergy. (Lesson 10)']
   ],
-  links: [['../lessons/10_Anaphylaxis.html', 'Lesson 10 — Anaphylaxis'], ['../lessons/13_Evacuation.html', 'Lesson 13 — Evacuation'], ['../lessons/12_Bites_Stings.html', 'Lesson 12 — Bites & Stings']],
+  links: [['../lessons/07_Anaphylaxis.html', 'Lesson 10 — Anaphylaxis'], ['../lessons/06_Evacuation.html', 'Lesson 13 — Evacuation'], ['../lessons/14_Bites_Stings.html', 'Lesson 12 — Bites & Stings']],
   outcome: function (S) {
     if (!S.epi) return 'Everything on that ledge was optional except the epinephrine.';
     if (S.decided === 'fine') return 'The rebound found you a rope-length up.';

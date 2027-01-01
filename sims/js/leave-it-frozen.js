@@ -85,7 +85,7 @@ window.WFA_SCENARIO = {
     ['depart', 'Made the go decision early, while daylight held', 'Falling temps and flat light only get worse, so move during the warmest hour you have. (Lesson 13)'],
     ['plan', 'Used the phone before moving and made an evac plan with backup', 'Exhaust communication before you spend people. A plan someone else knows about beats two you kept to yourself. (Lesson 13)']
   ],
-  links: [['../lessons/09_Cold.html', 'Lesson 9 — Cold Injuries'], ['../lessons/13_Evacuation.html', 'Lesson 13 — Evacuation']],
+  links: [['../lessons/09_Cold.html', 'Lesson 9 — Cold Injuries'], ['../lessons/06_Evacuation.html', 'Lesson 13 — Evacuation']],
   outcome: function (S) {
     if (S.decided === 'walk' && S.thawed) return 'Refreezing took toes that a cold, ugly walk would have kept.';
     if (S.decided === 'walk') return 'It was cold, ugly, and correct. The toes stayed frozen until a hospital could thaw them once, for good.';

@@ -20,9 +20,9 @@ Fields (all required):
 - `path_intro`: one-line lead-in to the lesson path, in the niche's register
 - `cert`: 1-2 sentences completing the shared honesty paragraph — name the niche's REAL credential landscape when one exists (NWCG, OEC, swiftwater, etc.) and position this as prep-before/sharp-between, never a substitute.
 
-Lessons: 01_Provider_Safety, 02_Patient_Assessment, 03_Airway, 04_Bleeding_Wounds, 05_Shock,
-06_Musculoskeletal, 07_Spine, 08_Heat, 09_Cold, 10_Anaphylaxis, 11_Medical, 12_Bites_Stings,
-13_Evacuation, 14_Water_Lightning, 15_Kits_Preparation.
+Lessons: 01_Provider_Safety, 02_Patient_Assessment, 10_Airway, 04_Bleeding_Wounds, 12_Shock,
+05_Musculoskeletal, 11_Spine, 08_Heat, 09_Cold, 07_Anaphylaxis, 13_Medical, 14_Bites_Stings,
+06_Evacuation, 15_Water_Lightning, 16_Kits_Preparation.
 
 Sims (href → what it drills):
 sim.html — The Rider Down (moto crash: closed tib fracture, helmet doctrine, cold, evac)

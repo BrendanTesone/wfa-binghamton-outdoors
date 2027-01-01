@@ -107,7 +107,7 @@ window.WFA_SCENARIO = {
     ['near',    'Never left her alone', 'Altered patients wander and fade quietly. Somebody stays. (Lesson 11)'],
     ['plan',    'Made a sober call about the rest of the day', 'The evac decision is the medicine. Recovered means recovered enough to descend, not to summit. (Lesson 13)']
   ],
-  links: [['../lessons/11_Medical.html', 'Lesson 11 — Medical Emergencies'], ['../lessons/13_Evacuation.html', 'Lesson 13 — Evacuation']],
+  links: [['../lessons/13_Medical.html', 'Lesson 11 — Medical Emergencies'], ['../lessons/06_Evacuation.html', 'Lesson 13 — Evacuation']],
   outcome: function (S) {
     if (S.down && S.rec) return 'She’ll probably be okay, but she’s leaving on a rescue sled instead of a gel packet. The window was fifteen minutes wide and open the whole time.';
     if (S.down) return 'Unresponsive, in the snow, with the treatment still in her hipbelt. Run it again and get the sugar in early.';

@@ -89,7 +89,7 @@ window.WFA_SCENARIO = {
     ['recheck', 'Re-checked CSM periodically', 'Swelling keeps rising after the wrap is tied. Wiggle, feel, warm, on a schedule, all the way to the car. (Lesson 6)'],
     ['evac',    'Walked her out with support', 'Her legs work. With the wrist splinted and slung and CSM intact, she can walk herself out. (Lesson 13)']
   ],
-  links: [['../lessons/06_Musculoskeletal.html', 'Lesson 6 — Musculoskeletal'], ['../lessons/02_Patient_Assessment.html', 'Lesson 2 — Patient Assessment'], ['../lessons/13_Evacuation.html', 'Lesson 13 — Evacuation']],
+  links: [['../lessons/05_Musculoskeletal.html', 'Lesson 6 — Musculoskeletal'], ['../lessons/02_Patient_Assessment.html', 'Lesson 2 — Patient Assessment'], ['../lessons/06_Evacuation.html', 'Lesson 13 — Evacuation']],
   outcome: function (S) {
     if (S.decided === 'tough') return 'Next run, turn around at the slab and let the summit wait.';
     if (S.loosened) return 'Her fingers went dusky once. The re-check habit is why they didn’t stay that way.';

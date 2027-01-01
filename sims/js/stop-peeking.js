@@ -100,7 +100,7 @@ window.WFA_SCENARIO = {
     ['csm',      'Checked CSM below the wrap', 'A pressure bandage tight enough to work is tight enough to check. Look for pink fingertips that feel and move. (Lessons 4, 6)'],
     ['judgment', 'Matched the evacuation to the injury', 'Controlled bleed, intact CSM, cars at the takeout. Clean it, dress it, watch it, and drive her to a clinician yourselves. (Lesson 13)']
   ],
-  links: [['../lessons/04_Bleeding_Wounds.html', 'Lesson 4 — Bleeding & Wounds'], ['../lessons/01_Provider_Safety.html', 'Lesson 1 — Provider Safety'], ['../lessons/13_Evacuation.html', 'Lesson 13 — Evacuation']],
+  links: [['../lessons/04_Bleeding_Wounds.html', 'Lesson 4 — Bleeding & Wounds'], ['../lessons/01_Provider_Safety.html', 'Lesson 1 — Provider Safety'], ['../lessons/06_Evacuation.html', 'Lesson 13 — Evacuation']],
   outcome: function (S) {
     if (S.tqUsed) return 'The tourniquet stopped a bleed that direct pressure would have handled.';
     if (S.peeks >= 2) return 'Every peek restarted the clock on that clot.';

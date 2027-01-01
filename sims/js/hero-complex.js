@@ -92,7 +92,7 @@ window.WFA_SCENARIO = {
     ['ankle',    'Stabilized the ankle', 'The boot is already a splint. Pad it, wrap it, and leave the toe where you can check it. (Lesson 6)'],
     ['evac',     'Called for rescue with a clear report', 'Altered patient, real mechanism, working phone: activate SAR and hold. (Lesson 13)']
   ],
-  links: [['../lessons/01_Provider_Safety.html', 'Lesson 1 — Provider Safety'], ['../lessons/04_Bleeding_Wounds.html', 'Lesson 4 — Bleeding'], ['../lessons/13_Evacuation.html', 'Lesson 13 — Evacuation']],
+  links: [['../lessons/01_Provider_Safety.html', 'Lesson 1 — Provider Safety'], ['../lessons/04_Bleeding_Wounds.html', 'Lesson 4 — Bleeding'], ['../lessons/06_Evacuation.html', 'Lesson 13 — Evacuation']],
   outcome: function (S) { return S.released ? 'Now there are two of you.' : 'The slope never got a second shot at anyone.'; },
 
   scene: {

@@ -98,7 +98,7 @@ window.WFA_SCENARIO = {
     ['nomovie', 'Skipped the movie medicine: no cutting, sucking, tourniquets, ice, or snake wrangling', 'None of it helps, and all of it adds damage or patients. (Lesson 12)'],
     ['watch',   'Monitored his vitals, face, and mouth while waiting', 'Systemic signs change the urgency; you catch them by looking on schedule. (Lessons 2, 12)']
   ],
-  links: [['../lessons/12_Bites_Stings.html', 'Lesson 12 — Bites, Stings & Envenomation'], ['../lessons/13_Evacuation.html', 'Lesson 13 — Evacuation'], ['../lessons/01_Provider_Safety.html', 'Lesson 1 — Provider Safety']],
+  links: [['../lessons/14_Bites_Stings.html', 'Lesson 12 — Bites, Stings & Envenomation'], ['../lessons/06_Evacuation.html', 'Lesson 13 — Evacuation'], ['../lessons/01_Provider_Safety.html', 'Lesson 1 — Provider Safety']],
   outcome: function (S) {
     if (S.crits.nomovie && S.away) return 'The right list was short: still, marked, loosened, called. Nobody got cut, iced, strangled, or bitten twice.';
     if (!S.crits.nomovie) return 'The bite was survivable from the first minute. It was the first aid that needed rescuing.';

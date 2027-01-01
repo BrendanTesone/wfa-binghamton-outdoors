@@ -101,7 +101,7 @@ window.WFA_SCENARIO = {
     ['call911', 'Called 911 early', 'Heat stroke is a hospital problem you start fixing in the field. Make the call while you still have a head start. (Lessons 8, 13)'],
     ['coolfirst', 'Cooled FIRST, then worked the evacuation', 'The car doesn’t treat heat stroke. Water and air do, and you already had both. Cool where they drop, then move. (Lessons 8, 13)']
   ],
-  links: [['../lessons/08_Heat.html', 'Lesson 8 — Heat Illness'], ['../lessons/13_Evacuation.html', 'Lesson 13 — Evacuation'], ['../lessons/02_Patient_Assessment.html', 'Lesson 2 — Patient Assessment']],
+  links: [['../lessons/08_Heat.html', 'Lesson 8 — Heat Illness'], ['../lessons/06_Evacuation.html', 'Lesson 13 — Evacuation'], ['../lessons/02_Patient_Assessment.html', 'Lesson 2 — Patient Assessment']],
   outcome: function (S) {
     if (S.decided === 'walk') return 'He seized at the half-mile mark, still ten minutes from the car.';
     if (S.improved) return 'You brought him back with a wet shirt, a foam pad, and moving air.';

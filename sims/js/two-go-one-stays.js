@@ -95,7 +95,7 @@ window.WFA_SCENARIO = {
     ['watch',  'Monitored through the wait: CSM, warmth, food, water', 'A long wait is a series of small checks, and the trend is the truth. (Lessons 2, 6)'],
     ['plan',   'Made a sound go/stay decision', 'The evac decision is the medicine. Spend electrons before people, and spend people in pairs. (Lesson 13)']
   ],
-  links: [['../lessons/13_Evacuation.html', 'Lesson 13 — Evacuation'], ['../lessons/06_Musculoskeletal.html', 'Lesson 6 — Musculoskeletal Injuries'], ['../lessons/15_Kits_Preparation.html', 'Lesson 15 — Kits & Preparation']],
+  links: [['../lessons/06_Evacuation.html', 'Lesson 13 — Evacuation'], ['../lessons/05_Musculoskeletal.html', 'Lesson 6 — Musculoskeletal Injuries'], ['../lessons/16_Kits_Preparation.html', 'Lesson 15 — Kits & Preparation']],
   outcome: function (S) {
     if (S.crits.two && S.note) return 'Hours from now, a ranger reads exactly where you are and exactly what you need, in your handwriting.';
     if (S.tylerGone) return 'Tyler ran without the information rescuers need. Next time, write the note and send two.';

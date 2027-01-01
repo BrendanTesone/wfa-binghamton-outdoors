@@ -89,7 +89,7 @@ window.WFA_SCENARIO = {
     ['send',    'Sent your partner to call while you stayed', 'Spend the runner, keep the rescuer. The patient is never left alone while there are two of you. (Lesson 13)'],
     ['evac',    'Held with the patient until EMS arrived', 'An unresponsive patient gets a full evacuation. Your job is keeping the airway open until the handoff. (Lesson 13)']
   ],
-  links: [['../lessons/03_Airway.html', 'Lesson 3 — Airway'], ['../lessons/02_Patient_Assessment.html', 'Lesson 2 — Patient Assessment'], ['../lessons/13_Evacuation.html', 'Lesson 13 — Evacuation']],
+  links: [['../lessons/10_Airway.html', 'Lesson 3 — Airway'], ['../lessons/02_Patient_Assessment.html', 'Lesson 2 — Patient Assessment'], ['../lessons/06_Evacuation.html', 'Lesson 13 — Evacuation']],
   outcome: function (S) {
     if (S.breathing === 'none') return 'The snoring was an airway that needed one minute of attention, and it didn’t get it. Next run, position it first.';
     if (S.arrested) return 'He stopped breathing, and you brought him back. Position the airway first, and you never have to.';

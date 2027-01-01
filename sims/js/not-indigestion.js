@@ -102,7 +102,7 @@ window.WFA_SCENARIO = {
     ['cpr',     'If he went down: compressions without delay', 'Unresponsive and not breathing means start now. There’s no pulse check at this level. (Lesson 3)'],
     ['steady',  'Uninterrupted compressions', 'Hands off the chest is blood not moving. Swap rescuers; don’t pause to hunt for a pulse. (Lesson 3)']
   ],
-  links: [['../lessons/11_Medical.html', 'Lesson 11 — Medical Emergencies'], ['../lessons/03_Airway.html', 'Lesson 3 — Airway & Breathing'], ['../lessons/13_Evacuation.html', 'Lesson 13 — Evacuation']],
+  links: [['../lessons/13_Medical.html', 'Lesson 11 — Medical Emergencies'], ['../lessons/10_Airway.html', 'Lesson 3 — Airway & Breathing'], ['../lessons/06_Evacuation.html', 'Lesson 13 — Evacuation']],
   outcome: function (S) {
     if (S.decided === 'drive') return 'Maybe you made it to town, but it was a gamble you didn’t need to take.';
     if (S.collapsed && S.cprOn) return S.called ? 'He went down, but compressions were moving blood and help knew the way. You gave him his chance.' : 'He went down and you pumped, but nobody had called. Compressions buy time, and the call is what that time is for.';

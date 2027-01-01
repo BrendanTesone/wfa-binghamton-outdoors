@@ -77,7 +77,7 @@ window.WFA_SCENARIO = {
     ['shock',   'Kept him flat, warm and still to treat for shock', 'You can’t stop internal bleeding in the field, but you can stop spending the blood he has left. (Lesson 5)'],
     ['evac',    'Called 911 early with a clear report', 'Suspected internal bleeding needs a surgeon, and the clock is running. The call is the treatment. (Lesson 13)']
   ],
-  links: [['../lessons/02_Patient_Assessment.html', 'Lesson 2 — Patient Assessment'], ['../lessons/05_Shock.html', 'Lesson 5 — Shock'], ['../lessons/13_Evacuation.html', 'Lesson 13 — Evacuation']],
+  links: [['../lessons/02_Patient_Assessment.html', 'Lesson 2 — Patient Assessment'], ['../lessons/12_Shock.html', 'Lesson 5 — Shock'], ['../lessons/06_Evacuation.html', 'Lesson 13 — Evacuation']],
   outcome: function (S) {
     if (S.decided === 'walk') return 'His legs worked. His blood pressure didn’t.';
     if (!S.crits.serial) return 'The trend was there the whole time, but nobody took a second set.';

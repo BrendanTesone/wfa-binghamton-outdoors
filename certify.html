@@ -243,8 +243,8 @@
   <div class="wrap">
     <a class="brand" href="./"><img class="brand-logo" src="assets/img/boc-logo.png" alt="Binghamton Outdoors Club logo"><span>Binghamton Outdoors Club</span><span class="brand-sub">Leader &amp; Field Training</span></a>
     <nav class="nav-links" aria-label="Site">
-      <a href="./">Field Medicine</a>
-      <a href="leadership">Trail Leadership</a>
+      <a href="leadership">NOLS Leadership Course</a>
+      <a href="./">WFA Field Medicine Course</a>
       <a href="sim">Field Sims</a>
       <a href="travel-reimbursement">Trip Forms</a>
     </nav>
@@ -274,9 +274,9 @@
     <div class="status-grid">
       <div class="status-box" id="lessons-box">
         <div class="label">Lessons completed</div>
-        <div class="value" id="lessons-value">0 / 15</div>
+        <div class="value" id="lessons-value">0 / 16</div>
         <div class="detail" id="lessons-detail">Reading progress…</div>
-        <div class="mini-bar" role="progressbar" aria-valuemin="0" aria-valuemax="15" aria-valuenow="0" aria-label="Lessons completed"><span id="lessons-bar"></span></div>
+        <div class="mini-bar" role="progressbar" aria-valuemin="0" aria-valuemax="16" aria-valuenow="0" aria-label="Lessons completed"><span id="lessons-bar"></span></div>
       </div>
 
       <div class="status-box" id="exam-box">
@@ -373,19 +373,20 @@
   var LESSONS = [
     { id: "01", href: "lessons/01_Provider_Safety", title: "1. Provider Safety" },
     { id: "02", href: "lessons/02_Patient_Assessment", title: "2. Patient Assessment" },
-    { id: "03", href: "lessons/03_Airway", title: "3. Airway & Breathing" },
+    { id: "16", href: "lessons/03_Other_Common_Issues", title: "3. Other Common Issues" },
     { id: "04", href: "lessons/04_Bleeding_Wounds", title: "4. Bleeding & Wounds" },
-    { id: "05", href: "lessons/05_Shock", title: "5. Shock" },
-    { id: "06", href: "lessons/06_Musculoskeletal", title: "6. Musculoskeletal" },
-    { id: "07", href: "lessons/07_Spine", title: "7. Head, Neck & Spine" },
+    { id: "06", href: "lessons/05_Musculoskeletal", title: "5. Musculoskeletal" },
+    { id: "13", href: "lessons/06_Evacuation", title: "6. Evacuation" },
+    { id: "10", href: "lessons/07_Anaphylaxis", title: "7. Anaphylaxis" },
     { id: "08", href: "lessons/08_Heat", title: "8. Heat" },
     { id: "09", href: "lessons/09_Cold", title: "9. Cold" },
-    { id: "10", href: "lessons/10_Anaphylaxis", title: "10. Anaphylaxis" },
-    { id: "11", href: "lessons/11_Medical", title: "11. Medical" },
-    { id: "12", href: "lessons/12_Bites_Stings", title: "12. Bites & Stings" },
-    { id: "13", href: "lessons/13_Evacuation", title: "13. Evacuation" },
-    { id: "14", href: "lessons/14_Water_Lightning", title: "14. Water & Lightning" },
-    { id: "15", href: "lessons/15_Kits_Preparation", title: "15. Kits & Preparation" }
+    { id: "03", href: "lessons/10_Airway", title: "10. Airway & Breathing" },
+    { id: "07", href: "lessons/11_Spine", title: "11. Head, Neck & Spine" },
+    { id: "05", href: "lessons/12_Shock", title: "12. Shock" },
+    { id: "11", href: "lessons/13_Medical", title: "13. Medical" },
+    { id: "12", href: "lessons/14_Bites_Stings", title: "14. Bites & Stings" },
+    { id: "14", href: "lessons/15_Water_Lightning", title: "15. Water & Lightning" },
+    { id: "15", href: "lessons/16_Kits_Preparation", title: "16. Kits & Preparation" }
   ];
 
   function getItem(k) {
